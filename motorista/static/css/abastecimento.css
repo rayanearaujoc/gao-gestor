@@ -1,0 +1,28 @@
+/* Abastecimento: sheet de registro, lista e pergunta do check-out. Só tokens já existentes. */
+.ab-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+.ab-two .in-label{margin-bottom:var(--space-2)}
+.ab-sheet .pthumb.ph{display:grid;place-items:center;background:var(--row);border:1px solid var(--line);color:var(--muted)}
+.ab-sheet .photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ab-sheet select.sup-select{width:100%;appearance:none;-webkit-appearance:none;background-repeat:no-repeat;background-position:right 12px center;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>")}
+
+/* check-out: resumo do que foi registrado */
+.ab-it{display:flex;align-items:center;gap:var(--space-3);width:100%;margin-top:var(--space-3);padding:var(--space-3) var(--space-4);border:1px solid var(--line);border-radius:var(--radius-md);background:var(--card);font:inherit;color:inherit;text-align:left;cursor:pointer}
+.ab-it:hover{background:var(--row)}
+.ab-it .ab-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ab-it .ab-tx b{font-size:13px;line-height:20px;font-weight:600}
+.ab-it .ab-tx small{font-size:12px;line-height:16px;color:var(--muted)}
+.ab-it .ab-v{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;flex:none}
+.ab-more{margin-top:var(--space-3)}
+
+/* página Abastecimentos */
+.p-abast .htbl th:nth-child(1){width:14%}
+.p-abast .htbl th:nth-child(2){width:26%}
+.p-abast .htbl th:nth-child(3){width:16%}
+.p-abast .htbl th:nth-child(4){width:12%}
+.p-abast .htbl th:nth-child(5){width:16%}
+.p-abast .htbl th:nth-child(6){width:16%}
+.p-abast .htbl td.num{text-align:center}
+.p-abast .tr-v{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;flex:none}
+.p-abast .content{padding-bottom:96px}
+.ab-sheet h2,.ab-sheet .sub{text-align:left}
+.ab-sheet .cta.cta-danger{margin-top:var(--space-3)}

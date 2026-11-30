@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>GAO · Abastecimentos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<script>try{if(JSON.parse(localStorage.getItem('gao_theme')||'null')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="stylesheet" href="../static/css/kit.css">
+<link rel="stylesheet" href="../static/css/app.css">
+<link rel="stylesheet" href="static/css/home.css">
+<link rel="stylesheet" href="static/css/carregar.css">
+<link rel="stylesheet" href="static/css/historico.css">
+<link rel="stylesheet" href="static/css/gk-app.css">
+<link rel="stylesheet" href="static/css/abastecimento.css">
+</head>
+<body class="p-historico p-abast" data-page="abastecimentos" data-top-title="Abastecimentos" data-top-sub="Seus abastecimentos registrados">
+
+<div class="app">
+  <div class="content">
+    <div class="gk-page-head"><div><h1 class="gk-h1">Abastecimentos</h1></div></div>
+    <button class="gk-btn gk-btn-secondary gk-back" id="backBtn" type="button" onclick="location.href='index.html'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Voltar</button>
+    <div id="tableArea"></div>
+    <button class="proto-toggle" id="protoToggle" type="button">Protótipo: ver estado vazio</button>
+  </div>
+</div>
+
+<button class="fab" id="fabAb" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Registrar abastecimento</button>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.60.0/dist/umd/lucide.min.js"></script>
+<script src="static/js/shell.js"></script>
+<script src="static/js/abastecimento.js"></script>
+<script>
+(function(){
+  var A=window.GAO_ABAST, EMPTY=false;
+  var ICO_PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+  var CHEV='<svg class="tr-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';
+  function render(){
+    var rows=EMPTY?[]:A.list(), area=document.getElementById('tableArea');
+    if(!rows.length){
+      area.innerHTML='<div class="empty"><div class="re-ic"><i data-lucide="fuel"></i></div><h4>Nenhum abastecimento registrado</h4><p>Registre o abastecimento com a foto do recibo para o reembolso.</p></div>';
+      if(window.lucide) lucide.createIcons(); return;
+    }
+    var body=rows.map(function(e){
+      return '<tr class="clickable" data-id="'+e.id+'">'
+        +'<td class="data" data-label="Data">'+A.dmy(e.d)+'</td>'
+        +'<td class="rota" data-label="Veículo"><b>'+e.veh+'</b></td>'
+        +'<td class="num" data-label="Combustível">'+e.tipo+'</td>'
+        +'<td class="num" data-label="Litros">'+A.lit(e.lit)+'</td>'
+        +'<td class="num" data-label="Valor">'+A.brl(e.valor)+'</td>'
+        +'<td class="acts" data-label="Ações"><button type="button" class="act-eye" aria-label="Editar abastecimento">'+ICO_PEN+'</button></td></tr>'; }).join('');
+    var list=rows.map(function(e){
+      return '<div class="trip-row clickable" data-id="'+e.id+'"><div class="tr-main"><div class="tr-rota">'+e.veh+'</div>'
+        +'<div class="tr-sub">'+A.dmy(e.d)+'<span class="gk-sep"></span>'+e.tipo+'<span class="gk-sep"></span>'+A.lit(e.lit)+'</div></div>'
+        +'<span class="tr-v">'+A.brl(e.valor)+'</span>'+CHEV+'</div>'; }).join('');
+    area.innerHTML='<div class="tbl-wrap"><div class="tbl-scroll"><table class="htbl"><thead><tr><th>Data</th><th>Veículo</th><th class="r">Combustível</th><th class="r">Litros</th><th class="r">Valor</th><th class="acts">Ações</th></tr></thead><tbody>'+body+'</tbody></table></div></div><div class="trip-list">'+list+'</div>';
+    [].forEach.call(area.querySelectorAll('[data-id]'),function(r){ r.addEventListener('click',function(){
+      var id=r.getAttribute('data-id'), e=A.list().filter(function(x){ return x.id===id; })[0]; if(e) A.open({entry:e,onSave:render,onDelete:render}); }); });
+  }
+  document.getElementById('fabAb').addEventListener('click',function(){ EMPTY=false; A.open({onSave:render}); });
+  document.getElementById('protoToggle').addEventListener('click',function(){ EMPTY=!EMPTY; this.textContent=EMPTY?'Protótipo: ver com abastecimentos':'Protótipo: ver estado vazio'; render(); });
+  render();
+})();
+</script>
+</body>
+</html>

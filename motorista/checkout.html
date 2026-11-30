@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="static/css/entrega.css">
 <link rel="stylesheet" href="static/css/checkout.css">
 <link rel="stylesheet" href="static/css/gk-app.css">
+<link rel="stylesheet" href="static/css/abastecimento.css">
 </head>
 <body class="p-checkout" data-page="home" data-flow-step="checkout">
 
@@ -75,6 +76,16 @@
         </div>
       </div>
     </div>
+
+    <!-- 5. Abastecimento -->
+    <div class="sec">
+      <div class="sec-head"><div class="sec-num">5</div><div><h4>Abastecimento</h4><p>Abasteceu o veículo nesta viagem?</p></div></div>
+      <div class="seg" id="abSeg"><button data-ab="nao" class="sel">Não</button><button data-ab="sim">Sim</button></div>
+      <div id="abInfo" hidden>
+        <div id="abItens"></div>
+        <button type="button" class="photo-add ab-more" id="abOutro"><i data-lucide="plus"></i> Registrar outro abastecimento</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -95,6 +106,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.60.0/dist/umd/lucide.min.js"></script>
 <script src="static/js/shell.js"></script>
+<script src="static/js/abastecimento.js"></script>
 <script>
   const slots={};
   const tipo='terminal';
@@ -154,6 +166,23 @@
     checkValid();
   }));
   avDesc.addEventListener('input',()=>{ avDesc.classList.remove('err'); const lb=avDesc.previousElementSibling; if(lb)lb.classList.remove('err'); checkValid(); });
+
+  /* ---------- abastecimento (pergunta opcional; abre o mesmo sheet da página Abastecimentos) ---------- */
+  let abLista=[];
+  const abSeg=document.getElementById('abSeg'), abInfo=document.getElementById('abInfo'), abItens=document.getElementById('abItens');
+  function abMarca(v){ abSeg.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b.dataset.ab===v)); }
+  function abRender(){
+    abInfo.hidden=abLista.length===0;
+    abItens.innerHTML=abLista.map((e,i)=>`<button type="button" class="ab-it" data-i="${i}"><span class="ab-tx"><b>${e.tipo}, ${GAO_ABAST.lit(e.lit)}</b><small>${GAO_ABAST.dmy(e.d)}, ${e.veh}</small></span><span class="ab-v">${GAO_ABAST.brl(e.valor)}</span></button>`).join('');
+    abItens.querySelectorAll('.ab-it').forEach(b=>b.addEventListener('click',()=>{ const i=+b.dataset.i;
+      GAO_ABAST.open({entry:abLista[i],onSave:e=>{ abLista[i]=e; abRender(); },onDelete:()=>{ abLista.splice(i,1); abRender(); if(!abLista.length) abMarca('nao'); }}); }));
+  }
+  function abNovo(){ GAO_ABAST.open({onSave:e=>{ abLista.push(e); abMarca('sim'); abRender(); },onClose:()=>{ if(!abLista.length) abMarca('nao'); }}); }
+  abSeg.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.ab==='sim'){ abMarca('sim'); abNovo(); }
+    else if(abLista.length){ showToast('Você já registrou um abastecimento. Para remover, abra o item e exclua.'); }
+    else abMarca('nao'); });
+  document.getElementById('abOutro').addEventListener('click',abNovo);
 
   /* ---------- GPS / geofence ---------- */
   const geoChip=document.getElementById('geoChip'), toast=document.getElementById('toast'), toastMsg=document.getElementById('toastMsg');

@@ -97,8 +97,29 @@
 .cc-lg i{width:10px;height:10px;border-radius:50%}
 .cc-lg i.is-ln{width:16px;height:0;border-radius:0;border-top:2px dashed var(--ph)}
 @media (max-width:600px){.cc-cat{grid-template-columns:minmax(0,1fr) auto 36px}.cc-cat .cc-bar{display:none}}
+.dp-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.dp-c{min-width:0;padding:0 var(--space-7,32px)}
+.dp-c:first-child{padding-left:0}.dp-c:last-child{padding-right:0}
+.dp-c+.dp-c{border-left:1px solid var(--line)}
+.dp-t{display:flex;align-items:center;gap:var(--space-2);font-size:15px;line-height:22px;font-weight:600}
+.dp-t .gk-ic{width:14px;height:14px;color:var(--muted)}
+.dp-s{margin-top:var(--space-1);font-size:13px;line-height:18px;color:var(--muted)}
+.dp-ch,.dp-lb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3);max-width:340px}
+.dp-ch{align-items:end;height:156px;margin-top:var(--space-5);border-bottom:1px solid var(--line)}
+.dp-b{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:var(--space-1);min-width:0;padding-bottom:var(--space-1)}
+.dp-bv{font-size:12px;line-height:16px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;animation:gk-row .35s ease backwards .3s}
+.dp-b i{display:block;width:min(60px,88%);border-radius:var(--radius-md);background:var(--primary);transform-origin:bottom;animation:dp-up .6s cubic-bezier(.2,.7,.2,1) backwards}
+.dp-b:nth-child(2) i{opacity:.45;animation-delay:.08s}.dp-b:nth-child(3) i{opacity:.22;animation-delay:.16s}
+.dp-b:nth-child(1) .dp-bv{font-weight:700}
+.dp-lb{margin-top:var(--space-3)}
+.dp-lb span{font-size:12px;line-height:16px;color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes dp-up{from{transform:scaleY(0)}}
+@media (max-width:600px){#hv .gk-chart-h{flex-wrap:wrap;gap:var(--space-2)}#hv .gk-stat-h{white-space:nowrap}#hv .cc-all{margin-left:calc(var(--space-2) * -1)}}
+.dp-empty{padding:var(--space-6) 0;font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.dp-b i,.dp-bv{animation:none}}
+@media (max-width:899px){.dp-g{grid-template-columns:minmax(0,1fr)}.dp-c{padding:var(--space-5) 0;border-left:0!important}.dp-c+.dp-c{border-top:1px solid var(--line)}.dp-c:first-child{padding-top:0}.dp-c:last-child{padding-bottom:0}}
 .gk-charts{gap:var(--space-5);margin-bottom:var(--space-6)}
-#pGeral .gk-chart{padding:var(--space-6) var(--space-7,32px)}
+#pGeral .gk-chart,#pDesemp .gk-chart{padding:var(--space-6) var(--space-7,32px)}
 #pGeral .gk-charts .gk-chart{display:flex;flex-direction:column}
 #cMes{flex:1;display:flex;flex-direction:column;min-height:0}
 #cMes .gk-bc-plot,#cMes:has(.has-plan) .gk-bc-plot{flex:1;height:auto;min-height:120px}
@@ -173,10 +194,21 @@ button.dm-c:hover,button.dm-c:focus-visible{background:var(--row);outline:none}
 .dm-who .dm-inl{display:flex;align-items:baseline;gap:var(--space-2);min-width:0}
 .dm-who .dm-inl b,.dm-who .dm-inl .gk-sub{display:block}
 .dm-who .gk-sub{display:block;font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-c{min-height:108px}
+.dm-c .cc-pn-k,.dm-c .cc-pn-k.is-warn,.dm-c .cc-pn-k.is-good{font-size:13px;line-height:18px}
+.dm-c .dm-who{gap:var(--space-4)}
+.dm-c .dm-who>.gk-avatar,.dm-c .dm-who>.cc-ic{width:44px;height:44px;font-size:14px}
+.dm-c .dm-who>.cc-ic .gk-ic{width:20px;height:20px}
+.dm-c .dm-who b{font-size:16px;line-height:22px}
+.dm-c .dm-who .gk-sub{font-size:13px;line-height:18px}
+.dm-dt-n.dm-who{gap:var(--space-4)}
+.dm-dt-n.dm-who>.gk-avatar{width:40px;height:40px;font-size:13px}
+.dm-dt-n.dm-who b{font-size:15px;line-height:22px}
+.dm-dt-n.dm-who .gk-sub{font-size:13px;line-height:18px}
 .dm-h{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);min-height:32px;margin-bottom:var(--space-2);padding:0 var(--space-2) 0 var(--space-4);font-size:13px;color:var(--muted)}
 .dm-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-6);align-items:start;padding-top:var(--space-5);border-top:1px solid var(--line)}
-.dm-left{display:flex;flex-direction:column;height:360px;min-width:0}
-.dm-rk{display:grid;align-content:start;gap:var(--space-1);flex:1;min-height:0;overflow-y:auto;padding-right:var(--space-2)}
+.dm-left{display:flex;flex-direction:column;min-width:0}
+.dm-rk{display:grid;align-content:start;gap:var(--space-1);max-height:404px;overflow-y:auto;padding-right:var(--space-2)}
 .dm-r{display:block;width:100%;margin:0;padding:var(--space-3) var(--space-4);border:0;border-radius:var(--radius-md);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .dm-r:hover,.dm-r:focus-visible{background:var(--row);outline:none}
 .dm-r.is-sel{background:var(--row)}
@@ -341,7 +373,7 @@ button.dm-c:hover,button.dm-c:focus-visible{background:var(--row);outline:none}
   #pGeral .gk-charts{grid-template-columns:minmax(0,1fr)!important}
 }
 @media (max-width:899px){
-  #pGeral .gk-chart{padding:var(--space-5)}
+  #pGeral .gk-chart,#pDesemp .gk-chart{padding:var(--space-5)}
   .gk-page-head{flex-wrap:wrap}
   .gk-page-head .gk-actions,.gk-page-head>div:last-child:not(:first-child){display:flex;flex-wrap:wrap;gap:var(--space-2)}
   .cc-cmp-h .gk-seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
@@ -389,7 +421,7 @@ button.dm-c:hover,button.dm-c:focus-visible{background:var(--row);outline:none}
       </div>
     </div>
 
-    <div class="gk-tabs" id="tabs" style="margin-bottom:var(--space-5)"><button class="gk-tab is-active" data-t="geral" type="button">Visão geral</button><button class="gk-tab" data-t="desp" type="button">Despesas <span class="gk-count" id="cntTab"></span></button></div>
+    <div class="gk-tabs" id="tabs" style="margin-bottom:var(--space-5)"><button class="gk-tab is-active" data-t="geral" type="button">Visão geral</button><button class="gk-tab" data-t="desem" type="button">Análise</button><button class="gk-tab" data-t="desp" type="button">Despesas <span class="gk-count" id="cntTab"></span></button></div>
 
     <!-- visão geral -->
     <div id="pGeral">
@@ -405,9 +437,22 @@ button.dm-c:hover,button.dm-c:focus-visible{background:var(--row);outline:none}
         <div class="gk-card gk-chart"><div class="gk-chart-h"><div class="gk-stat-h"><span class="gk-stat-ic"><i data-lucide="chart-column" class="gk-ic"></i></span>Gasto por mês</div><span class="gk-chart-m" id="ovMm"></span></div><div id="cMes"></div><div class="gk-tl-lg" id="ovLg" style="margin:var(--space-3) 0 0"></div></div>
         <div class="gk-card gk-chart"><div class="gk-chart-h"><div class="gk-stat-h"><span class="gk-stat-ic"><i data-lucide="layers" class="gk-ic"></i></span>Por categoria</div><button class="gk-btn gk-btn-ghost gk-btn-sm cc-all" type="button" id="catMore">Ver todas<i data-lucide="arrow-right" class="gk-ic"></i></button></div><div class="cc-cats" id="cCat"></div></div>
       </section>
+
+      <section class="gk-card gk-chart" id="hv">
+        <div class="gk-chart-h"><div class="gk-stat-h"><span class="gk-stat-ic"><i data-lucide="chart-column" class="gk-ic"></i></span>Análise operacional</div><button class="gk-btn gk-btn-ghost gk-btn-sm cc-all" type="button" id="dpMore">Ver análise completa<i data-lucide="arrow-right" class="gk-ic"></i></button></div>
+        <div class="dp-g">
+          <div class="dp-c"><div class="dp-t"><i data-lucide="truck" class="gk-ic"></i>Veículos</div><div class="dp-s">Custo acumulado</div><div class="dp-ch" id="dpC_vei"></div><div class="dp-lb" id="dpL_vei"></div></div>
+          <div class="dp-c"><div class="dp-t"><i data-lucide="users" class="gk-ic"></i>Motoristas</div><div class="dp-s">Rendimento de combustível</div><div class="dp-ch" id="dpC_mot"></div><div class="dp-lb" id="dpL_mot"></div></div>
+          <div class="dp-c"><div class="dp-t"><i data-lucide="route" class="gk-ic"></i>Rotas</div><div class="dp-s">Custo por atendimento</div><div class="dp-ch" id="dpC_rot"></div><div class="dp-lb" id="dpL_rot"></div></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- análise -->
+    <div id="pDesemp" hidden>
       <section class="gk-card gk-chart" id="dsm">
         <div class="cc-cmp-h">
-          <div class="gk-stat-h"><span class="gk-stat-ic"><i data-lucide="chart-bar-big" class="gk-ic"></i></span><span>Desempenho operacional</span><button class="cc-q" type="button" id="qCmp" aria-label="Como é calculado"><i data-lucide="circle-help" class="gk-ic"></i></button></div>
+          <div class="gk-stat-h"><span class="gk-stat-ic"><i data-lucide="chart-bar-big" class="gk-ic"></i></span><span>Análise operacional</span><button class="cc-q" type="button" id="qCmp" aria-label="Como é calculado"><i data-lucide="circle-help" class="gk-ic"></i></button></div>
           <div class="gk-tabs" id="dim" role="tablist" style="border-bottom:0;margin-left:auto"><button type="button" class="gk-tab is-active" data-d="vei">Veículos</button><button type="button" class="gk-tab" data-d="mot">Motoristas</button><button type="button" class="gk-tab" data-d="rot">Rotas</button></div>
         </div>
         
@@ -578,7 +623,7 @@ button.dm-c:hover,button.dm-c:focus-visible{background:var(--row);outline:none}
 
   /* ---------- categorias (vêm de Configurações) ---------- */
   var CATS=[
-    {n:'Combustível',s:['Diesel','Gasolina','Arla 32']},
+    {n:'Combustível',s:['Diesel','Gasolina','Etanol']},
     {n:'Manutenção',s:['Revisão preventiva','Óleo e filtros','Freios','Suspensão e direção','Elétrica e bateria','Motor e câmbio','Funilaria e pintura','Corretiva']},
     {n:'Pneus',s:['Troca','Recapagem','Alinhamento e balanceamento','Rodízio']},
     {n:'Peças e insumos',s:['Peças','Lubrificantes','Produtos de limpeza']},
@@ -620,7 +665,7 @@ button.dm-c:hover,button.dm-c:focus-visible{background:var(--row);outline:none}
       v.mot.forEach(function(mo){ var kmM=km*mo[1], kml=v.kml*DRV[mo[0]]; v.rt.forEach(function(r){ var k=kmM*r[1]; TR.push({m:m,vi:vi,mot:mo[0],rota:r[0],km:k,l:k/kml,par:0}); }); });
       /* abastecimentos lançados no app pelo motorista */
       v.mot.forEach(function(mo,mi){ var litros=km*mo[1]/(v.kml*DRV[mo[0]]), n=Math.max(1,Math.round(litros/90));
-        for(var a=0;a<n;a++){ var l=litros/n; add({cat:'Combustível',sub:v.t==='Utilitário'?'Gasolina':'Diesel',vi:vi,data:dia(m,Math.min(m===5?25:28,3+a*Math.floor(24/n)+mi*2+vi%3)),por:mo[0],app:true,rc:((vi+m+a)%7===0?0:((vi+m+a)%5===0?2:1)),val:Math.round(l*PRECO[m]*100)/100,lit:Math.round(l*10)/10}); } });
+        for(var a=0;a<n;a++){ var l=litros/n; add({cat:'Combustível',sub:v.t==='Utilitário'?'Gasolina':'Diesel',vi:vi,data:dia(m,Math.min(m===5?25:28,3+a*Math.floor(24/n)+mi*2+vi%3)),por:mo[0],app:true,rc:((vi+m+a)%5===0?2:1),val:Math.round(l*PRECO[m]*100)/100,lit:Math.round(l*10)/10}); } });
       /* recorrentes */
       if(v.seg) add({cat:'Seguro',sub:'Seguro do veículo',vi:vi,data:dia(m,5),por:GESTOR,rec:'Todo mês',val:v.seg});
       add({cat:'Equipamentos',sub:'Rastreador',vi:vi,data:dia(m,10),por:GESTOR,rec:'Todo mês',val:89.9,pausa:vi===5&&m===5});
@@ -648,9 +693,9 @@ button.dm-c:hover,button.dm-c:focus-visible{background:var(--row);outline:none}
   D.sort(function(a,b){ return a.data<b.data?1:(a.data>b.data?-1:b.id-a.id); });
   var MULTAS=[{m:5,v:195.23,mot:'Bruno Castro'},{m:5,v:293.47,mot:'Paulo Ribeiro'},{m:5,v:195.23,mot:'Diego Martins'},{m:5,v:130.16,mot:'Ronaldo Araújo'},{m:5,v:130.16,mot:'Diego Martins'},{m:5,v:195.23,mot:'Paulo Ribeiro'},{m:5,v:195.23,mot:'Ronaldo Araújo'},{m:4,v:293.47,mot:'Gustavo Cardoso'},{m:4,v:130.16,mot:'Bruno Castro'},{m:3,v:195.23,mot:'Diego Martins'},{m:2,v:130.16,mot:'Paulo Ribeiro'},{m:1,v:293.47,mot:'Ronaldo Araújo'},{m:0,v:195.23,mot:'Bruno Castro'}];
   function mesDe(d){ return +d.slice(5,7)-6; }
-  /* reembolsos: a GAO paga o combustível lançado no app junto com o salário. Os meses fechados já foram pagos (dia 5 do mês seguinte); ficam pendentes o mês atual e os abastecimentos de outubro sem recibo */
+  /* reembolsos: a GAO paga o combustível lançado no app junto com o salário. Os meses fechados já foram pagos (dia 5 do mês seguinte); fica pendente o mês atual; o recibo é obrigatório no app */
   var RB=[], rbSeq=1;
-  (function(){ var g={}; D.forEach(function(d){ if(!d.app) return; var m=mesDe(d.data); if(m<=3||(m===4&&d.rc>0)){ var k=d.por+'|'+m; if(!g[k]){ g[k]={id:rbSeq++,mot:d.por,m:m,data:dia(m+1,5)}; RB.push(g[k]); } d.re=g[k].id; } }); })();
+  (function(){ var g={}; D.forEach(function(d){ if(!d.app) return; var m=mesDe(d.data); if(m<=4){ var k=d.por+'|'+m; if(!g[k]){ g[k]={id:rbSeq++,mot:d.por,m:m,data:dia(m+1,5)}; RB.push(g[k]); } d.re=g[k].id; } }); })();
   function rbDe(id){ return RB.filter(function(b){ return b.id===id; })[0]; }
   function pend(){ return D.filter(function(d){ return d.app&&!d.re; }); }
   function pl(n,a,b){ return n+' '+(n===1?a:b); }
@@ -717,11 +762,11 @@ button.dm-c:hover,button.dm-c:focus-visible{background:var(--row);outline:none}
     var md=mediaRef(function(){ return true; }); $('kK').textContent=md.v==null?'—':brl(md.v,0); $('kKl').textContent=mediaTxt(md); var nm=Math.max(1,st.b-st.a), cur=R.tot/nm, kt=$('kTd'); if(md.v){ delta(kt,cur,md.v); var pt=Math.round((cur-md.v)/md.v*100); GK.tip.bind(kt,(pt>0?'+':(pt<0?'−':''))+Math.abs(pt)+'%','Gasto típico: '+brl(md.v,0)+(nm>1?' por mês':''),nm>1?'Período: '+brl(cur,0)+' por mês':''); $('kTl').textContent+=', vs gasto típico'; } else { kt.textContent=''; kt.className='gk-delta'; }
     $('kP').textContent=brl(R.tot/R.par); $('kPl').textContent=num(R.par)+' atendimentos'; var kd=$('kPd'); if(Q) delta(kd,R.tot/R.par,Q.tot/Q.par); else { kd.textContent=''; kd.className='gk-delta'; }
     var PR=pend(), PRm={}; PR.forEach(function(d){ PRm[d.por]=1; }); $('kR').textContent=brl(PR.reduce(function(t,d){ return t+d.val; },0)); $('kRl').textContent=PR.length?pl(PR.length,'despesa','despesas')+', '+pl(Object.keys(PRm).length,'motorista','motoristas'):'Tudo reembolsado';
-    comparar(); GK.icons();
+    comparar(); hibrido(); GK.icons();
   }
 
 
-  /* ---------- desempenho operacional: veículos, motoristas e rotas ---------- */
+  /* ---------- análise operacional: veículos, motoristas e rotas ---------- */
   var CMP={
     vei:{t:'Custo acumulado',h:'Soma das despesas lançadas para o veículo no período: combustível, manutenção, pneus, seguro e as demais. A soma de todos os veículos é igual ao custo total. Escolhendo uma categoria, soma só ela. Média mensal por veículo = soma dos veículos ÷ meses do período ÷ número de veículos.'},
     mot:{t:'Rendimento de combustível',h:'Rendimento = total de km ÷ total de litros do período. Os litros de cada viagem são os km ÷ o km/L que o motorista informa no check-out. Não é a média simples dos km/L, porque as viagens têm distâncias diferentes. Exemplo: 180 km a 8,5 km/L (21,2 L), 300 km a 7,5 km/L (40 L) e 120 km a 10 km/L (12 L) somam 600 km ÷ 73,2 L = 8,2 km/L.'},
@@ -730,6 +775,19 @@ button.dm-c:hover,button.dm-c:focus-visible{background:var(--row);outline:none}
   var RCLI={'Rota Hospitalar':3,'Rota Centro':2,'Rota Norte':4,'Rota Sul':1,'Rota Leste':2,'Rota Oeste':1};
   var fsel=[], dasc=false, PERFIL={'Ronaldo Araújo':'Padrão','Gustavo Cardoso':'Padrão','Bruno Castro':'Folguista','Diego Martins':'Padrão','Paulo Ribeiro':'Padrão'};
   var cp={a:0,b:6}, fc=[], dsel={vei:null,mot:null,rot:null}, PERC={'5,6':'Mês atual','4,5':'Mês anterior','3,6':'Últimos 3 meses','0,6':'Últimos 6 meses'};
+  /* visão geral: atalho com o top 3 de veículos, motoristas e rotas no período global */
+  function hibrido(){
+    var R=agg(st.a,st.b), G={vei:[],mot:[],rot:[]};
+    VEI.forEach(function(v,i){ if(R.vei[i].c>0) G.vei.push({n:v.m,l:v.m.split(' ').pop(),v:R.vei[i].c,t:brl0(R.vei[i].c)}); });
+    Object.keys(R.mot).forEach(function(n){ var mo=R.mot[n]; if(mo.l) G.mot.push({n:n,l:n.split(' ')[0],v:mo.km/mo.l,t:num(mo.km/mo.l,1)+' km/L'}); });
+    Object.keys(R.rot).forEach(function(n){ var r=R.rot[n]; if(r.par) G.rot.push({n:n,l:n.replace(/^Rota /,'').replace(/^./,function(c){ return c.toUpperCase(); }),v:r.c/r.par,t:brl(r.c/r.par)}); });
+    ['vei','mot','rot'].forEach(function(d){ var L=G[d].sort(function(a,b){ return b.v-a.v; }).slice(0,3), ch=$('dpC_'+d), lb=$('dpL_'+d);
+      if(!L.length){ ch.innerHTML='<div class="dp-empty">Sem dados no período</div>'; lb.innerHTML=''; return; }
+      var mx=L[0].v;
+      ch.innerHTML=L.map(function(r){ return '<div class="dp-b" title="'+r.n+'"><span class="dp-bv">'+r.t+'</span><i style="height:'+Math.max(24,Math.round(r.v/mx*104))+'px"></i></div>'; }).join('');
+      lb.innerHTML=L.map(function(r){ return '<span title="'+r.n+'">'+r.l+'</span>'; }).join(''); });
+  }
+  $('dpMore').addEventListener('click',function(){ dim('vei'); aba('desem'); });
   function valV(R,i){ return fc.length?fc.reduce(function(t,c){ return t+(R.vcat[i][c]||0); },0):R.vei[i].c; }
   function ico(r){ return r.av?GK.mot(r.n):'<span class="cc-ic"><i data-lucide="'+r.ic+'" class="gk-ic"></i></span>'; }
   function brl0(v){ return brl(v,0); }
@@ -770,7 +828,7 @@ button.dm-c:hover,button.dm-c:focus-visible{background:var(--row);outline:none}
   }
   function comparaReal(){
     var R=agg(cp.a,cp.b), o=itens(R), L=o.L, d=st.dim, nm=Math.max(1,cp.b-cp.a);
-    ajuda($('qCmp'),'Desempenho operacional',CMP[d].h);
+    ajuda($('qCmp'),'Análise operacional',CMP[d].h);
     $('fCatBox').hidden=d!=='vei'; $('fCmpSI').innerHTML='<i data-lucide="'+NSEL[d][2]+'" class="gk-ic"></i>';
     if(!L.length){ animDt=false; $('dmSum').innerHTML=''; $('dmH').textContent=''; $('dmRk').innerHTML='<div class="dm-empty">Sem dados no período</div>'; $('dmDt').innerHTML=''; return; }
     if(dsel[d]==null||!L.some(function(r){ return r.k===dsel[d]; })) dsel[d]=L[0].k;
@@ -792,12 +850,12 @@ button.dm-c:hover,button.dm-c:focus-visible{background:var(--row);outline:none}
       big=brl0(cur.v);
       dl='<div class="dm-dl">'+cats.map(function(x){ return '<div class="dm-bar"><div class="dm-it"><span>'+x[0]+'</span><b>'+brl0(x[1])+'</b></div><div class="dm-trk"><i style="width:'+(x[1]/cm*100)+'%"></i></div></div>'; }).join('')+'</div>'; }
     if(d==='mot'){ var mo=cur.mo, mf=MULTAS.filter(function(x){ return x.mot===cur.n&&x.m>=cp.a&&x.m<cp.b; }), mv=mf.reduce(function(t,x){ return t+x.v; },0);
-      h='<div class="dm-dt-k">Detalhamento</div><div class="dm-dt-n dm-who">'+GK.mot(cur.n)+'<div style="min-width:0"><b>'+cur.n+'</b></div></div>';
+      h='<div class="dm-dt-k">Detalhamento</div><div class="dm-dt-n dm-who">'+GK.mot(cur.n)+'<div style="min-width:0"><b>'+cur.n+'</b><span class="gk-sub">'+cur.s+'</span></div></div>';
       big=num(cur.v,1)+' km/L';
       function it(l,v){ return '<div class="dm-it"><span>'+l+'</span><b>'+v+'</b></div>'; }
       dl='<div class="dm-dl">'+it('Distância percorrida',num(mo.km,0)+' km')+it('Consumo estimado',num(mo.l,0)+' L')+it('Atendimentos realizados',num(mo.par,0))+it('Abastecimentos registrados',brl0(R.mcf[cur.n]||0))+it('Multas',brl0(mv))+'</div>'; }
     if(d==='rot'){ var ro=cur.r;
-      h='<div class="dm-dt-k">Detalhamento</div><div class="dm-dt-n"><b style="font-size:13px;font-weight:600">'+cur.n+'</b></div>';
+      h='<div class="dm-dt-k">Detalhamento</div><div class="dm-dt-n"><b style="font-size:15px;line-height:22px;font-weight:600">'+cur.n+'</b></div>';
       big=brl(cur.v);
       var fixo=RCLI[cur.n], nc=fixo||Math.round(ro.par/Math.max(1,ro.via));
       function it(l,v){ return '<div class="dm-it"><span>'+l+'</span><b>'+v+'</b></div>'; }
@@ -855,7 +913,7 @@ button.dm-c:hover,button.dm-c:focus-visible{background:var(--row);outline:none}
 
   /* ---------- abas ---------- */
   var perAnc=$('fPer').parentNode, perHome=perAnc.parentNode;
-  function aba(t){ document.querySelectorAll('#tabs .gk-tab').forEach(function(x){ x.classList.toggle('is-active',x.getAttribute('data-t')===t); }); $('pGeral').hidden=t!=='geral'; $('pDesp').hidden=t!=='desp';
+  function aba(t){ document.querySelectorAll('#tabs .gk-tab').forEach(function(x){ x.classList.toggle('is-active',x.getAttribute('data-t')===t); }); $('pGeral').hidden=t!=='geral'; $('pDesemp').hidden=t!=='desem'; $('pDesp').hidden=t!=='desp'; perAnc.hidden=t==='desem';
     /* o período fica no topo na visão geral e na barra da tabela em Despesas */
     if(t==='desp'){ $('clearAll').parentNode.insertBefore(perAnc,$('clearAll')); $('popPer').classList.remove('is-right'); }
     else { perHome.insertBefore(perAnc,perHome.firstChild); $('popPer').classList.add('is-right'); } }
@@ -938,8 +996,8 @@ button.dm-c:hover,button.dm-c:focus-visible{background:var(--row);outline:none}
   /* navegação: #cat=Combustível, #vei=2, #mot=Nome, #rot=Rota Norte */
   function go(k,v){ location.hash=k+'='+encodeURIComponent(v); }
   function enter(k,v){
-    if(!sc) scPrev={a:st.a,b:st.b,de:st.de,ate:st.ate,txt:$('perTxt').textContent,tab:$('pDesp').hidden?'geral':'desp'};
-    var rb=k==='reemb'; ['pHead','tabs','pGeral','pDesp'].forEach(function(i){ $(i).hidden=true; }); $('pSub').hidden=rb; $('pReemb').hidden=!rb;
+    if(!sc) scPrev={a:st.a,b:st.b,de:st.de,ate:st.ate,txt:$('perTxt').textContent,tab:!$('pDesemp').hidden?'desem':($('pDesp').hidden?'geral':'desp')};
+    var rb=k==='reemb'; ['pHead','tabs','pGeral','pDesemp','pDesp'].forEach(function(i){ $(i).hidden=true; }); perAnc.hidden=false; $('pSub').hidden=rb; $('pReemb').hidden=!rb;
     $(rb?'rbPer':'subPer').appendChild(perAnc); $('popPer').classList.add('is-right'); fechaPer();
     var muda=!sc||sc.k!==k||sc.v!==v;
     if(k!=='rot'&&!sc) periodo('5,6');   /* ao entrar numa página de despesas o padrão é o mês atual; o período de antes volta ao sair */
@@ -980,9 +1038,9 @@ button.dm-c:hover,button.dm-c:focus-visible{background:var(--row);outline:none}
     $('rbClear').hidden=!fr.mot.length;
     var pd=rbTab==='pend', rows, n, pg=1, np=1, s0=0;
     if(pd){
-      $('rbHead').innerHTML='<tr><th>Motorista</th><th>Despesas</th><th>Mais antiga</th><th>Recibos</th><th>Total</th><th class="gk-col-actions" style="width:150px">Ações</th></tr>';
-      rows=nomes.map(function(m){ var L=g[m], sr=L.filter(function(d){ return !d.rc; }).length, ant=L.reduce(function(a,d){ return d.data<a?d.data:a; },L[0].data);
-        return '<tr class="gk-row-link" data-m="'+m+'"><td><div class="gk-cell-main">'+GK.mot(m)+'<span class="gk-strong">'+m+'</span></div></td><td>'+L.length+'<span class="rb-m"> despesas</span></td><td><span class="rb-m">desde </span>'+fdata(ant)+'</td><td>'+(sr?'<span class="rb-warn">'+sr+' sem recibo</span>':'<span class="gk-muted">Todos com recibo</span>')+'</td><td class="gk-strong">'+brl(somaD(L))+'</td><td class="gk-col-actions"><button class="gk-btn gk-btn-primary gk-btn-sm" data-a="pay" type="button">Reembolsar</button></td></tr>'; });
+      $('rbHead').innerHTML='<tr><th>Motorista</th><th>Despesas</th><th>Mais antiga</th><th>Total</th><th class="gk-col-actions" style="width:150px">Ações</th></tr>';
+      rows=nomes.map(function(m){ var L=g[m], ant=L.reduce(function(a,d){ return d.data<a?d.data:a; },L[0].data);
+        return '<tr class="gk-row-link" data-m="'+m+'"><td><div class="gk-cell-main">'+GK.mot(m)+'<span class="gk-strong">'+m+'</span></div></td><td>'+L.length+'<span class="rb-m"> despesas</span></td><td><span class="rb-m">desde </span>'+fdata(ant)+'</td><td class="gk-strong">'+brl(somaD(L))+'</td><td class="gk-col-actions"><button class="gk-btn gk-btn-primary gk-btn-sm" data-a="pay" type="button">Reembolsar</button></td></tr>'; });
       n=rows.length;
       $('rbEmpty').innerHTML='<i data-lucide="circle-check" class="gk-ic"></i><b>Nenhum reembolso pendente</b>Todos os abastecimentos lançados no app já foram reembolsados.';
       $('rbCnt').innerHTML=n?pl(n,'motorista','motoristas')+GK.sep+'Total '+brl(somaD(P)):'';
@@ -1001,7 +1059,7 @@ button.dm-c:hover,button.dm-c:focus-visible{background:var(--row);outline:none}
     GK.icons();
   }
   $('rbBody').addEventListener('click',function(e){ var tr=e.target.closest('tr'); if(!tr) return; abreRb(tr.getAttribute('data-m'),+tr.getAttribute('data-b')||0); });
-  function rbLi(d,i,ro){ var inf=fdata(d.data)+GK.sep+(d.rc?Array.apply(null,Array(d.rc)).map(function(x,k){ return '<a class="gk-link rb-rc" href="#" data-i="'+i+'" data-n="'+(k+1)+'">Recibo '+(k+1)+'</a>'; }).join(', '):'<span class="rb-warn">Sem recibo</span>');
+  function rbLi(d,i,ro){ var inf=fdata(d.data)+GK.sep+(Array.apply(null,Array(d.rc)).map(function(x,k){ return '<a class="gk-link rb-rc" href="#" data-i="'+i+'" data-n="'+(k+1)+'">Recibo '+(k+1)+'</a>'; }).join(', '));
     var tx='<div><b>'+d.sub+', '+VEI[d.vi].p+'</b><span class="gk-sub">'+inf+'</span></div><span class="rb-v">'+brl(d.val)+'</span>';
     return ro?'<div class="rb-li is-ro">'+tx+'</div>':'<label class="gk-check rb-li"><input type="checkbox" data-i="'+i+'"'+(d.rc?' checked':'')+'>'+tx+'</label>'; }
   function abreRb(mot,bid){
@@ -1105,7 +1163,7 @@ button.dm-c:hover,button.dm-c:focus-visible{background:var(--row);outline:none}
     R.push(['Lançamento',d.rec?(d.pausa?'Recorrente ('+d.rec.toLowerCase()+'), pausada':'Recorrente, '+d.rec.toLowerCase()):'Única']);
     R.push(['Lançada por',d.por+(d.app?', pelo app do motorista':'')]);
     if(d.app) R.push(['Reembolso',d.re?'Reembolsado em '+fdata(rbDe(d.re).data):'A reembolsar']);
-    R.push(['Recibos',d.app&&d.rc?Array.apply(null,Array(d.rc)).map(function(x,i){ return '<a class="gk-link rb-rc" href="#" data-n="'+(i+1)+'">Recibo '+(i+1)+'</a>'; }).join(', '):'<span class="gk-muted">'+(d.app?'Sem recibo':'Sem anexo')+'</span>']);
+    R.push(['Recibos',d.app&&d.rc?Array.apply(null,Array(d.rc)).map(function(x,i){ return '<a class="gk-link rb-rc" href="#" data-n="'+(i+1)+'">Recibo '+(i+1)+'</a>'; }).join(', '):'<span class="gk-muted">Sem anexo</span>']);
     $('vDl').innerHTML=R.map(function(r){ return '<div class="gk-dl-row"><span class="gk-dl-l">'+r[0]+'</span><span>'+r[1]+'</span></div>'; }).join('');
     GK.open('ovVer'); }
   function excluir(d){ alvo=d; $('delTxt').textContent=(d.cat==='Outros'?d.desc:d.sub)+' de '+fdata(d.data)+', '+brl(d.val)+', no '+vl(VEI[d.vi])+'. Ela sai do Centro de custo e dos cálculos. '+(d.rec?'As próximas da recorrência também deixam de ser lançadas.':'Não dá para desfazer.'); GK.open('ovDel'); }
@@ -1172,13 +1230,13 @@ button.dm-c:hover,button.dm-c:focus-visible{background:var(--row);outline:none}
     geral(); lista();
   });
 
-  periodo('5,6'); if(/nova/.test(location.search)) abrir(null); if(/despesas/.test(location.hash)) aba('desp'); route();
+  periodo('5,6'); if(/nova/.test(location.search)) abrir(null); if(/despesas/.test(location.hash)) aba('desp'); if(/desempenho|analise/.test(location.hash)) aba('desem'); route();
   /* sem dados: explica o que a tela é (os blocos reais aparecem depois da primeira despesa) */
   if(window.GAO_VAZIO){
-    var itv=[['layers','Por categoria','Para onde vai o dinheiro: combustível, manutenção, pneus e as categorias que você criar.'],['chart-column','Gasto por mês','A evolução mês a mês, comparada com o gasto típico da operação.'],['truck','Desempenho operacional','Veículos, motoristas e rotas lado a lado, para ver quem gasta mais e quem rende mais.']];
+    var itv=[['layers','Por categoria','Para onde vai o dinheiro: combustível, manutenção, pneus e as categorias que você criar.'],['chart-column','Gasto por mês','A evolução mês a mês, comparada com o gasto típico da operação.'],['truck','Análise operacional','Veículos, motoristas e rotas lado a lado, para ver quem gasta mais e quem rende mais.']];
     var ex=document.createElement('section'); ex.className='gk-card gk-explain';
     ex.innerHTML='<div class="gk-explain-h"><b>Acompanhe para onde vai o dinheiro</b><p>O Centro de custo mostra quanto a operação gasta e em quê. Ele começa a se preencher quando as despesas são lançadas e os motoristas registram os abastecimentos no app.</p><button class="gk-btn" id="exNova" type="button"><i data-lucide="plus" class="gk-ic"></i>Lançar despesa</button></div><div class="gk-explain-g">'+itv.map(function(x){ return '<div class="gk-explain-i"><i data-lucide="'+x[0]+'" class="gk-ic"></i><b>'+x[1]+'</b><span>'+x[2]+'</span></div>'; }).join('')+'</div>';
-    ['tabs','pGeral','pDesp','pSub'].forEach(function(i){ $(i).hidden=true; }); $('fPer').parentNode.hidden=true;
+    ['tabs','pGeral','pDesemp','pDesp','pSub'].forEach(function(i){ $(i).hidden=true; }); $('fPer').parentNode.hidden=true;
     $('tabs').parentNode.insertBefore(ex,$('tabs')); $('exNova').addEventListener('click',function(){ abrir(null); });
   }
   GK.popovers(); GK.icons();

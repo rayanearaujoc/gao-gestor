@@ -344,3 +344,8 @@ button.gao-pop-item{width:100%;background:none;border:0;cursor:pointer;text-alig
 body.gao-crumb{padding-top:0}
 @media(min-width:900px){body.gao-crumb .gao-topbar{display:none}}
 .gf-name{font-size:10.5px}
+
+/* botão de excluir: outline vermelho, texto vermelho e lixeira (padrão para qualquer exclusão no app) */
+.cta.cta-danger{display:flex;align-items:center;justify-content:center;gap:var(--space-2);background:var(--card);color:var(--bad-ink);border:1px solid var(--bad)}
+.cta.cta-danger svg{width:16px;height:16px;flex:none}
+.cta.cta-danger.arm{background:var(--bad);color:#fff}
