@@ -15,14 +15,23 @@
 .ab-more{margin-top:var(--space-3)}
 
 /* página Abastecimentos */
-.p-abast .htbl th:nth-child(1){width:14%}
-.p-abast .htbl th:nth-child(2){width:26%}
-.p-abast .htbl th:nth-child(3){width:16%}
-.p-abast .htbl th:nth-child(4){width:12%}
-.p-abast .htbl th:nth-child(5){width:16%}
-.p-abast .htbl th:nth-child(6){width:16%}
+.p-abast .htbl th:nth-child(1){width:12%}
+.p-abast .htbl th:nth-child(2){width:20%}
+.p-abast .htbl th:nth-child(3){width:13%}
+.p-abast .htbl th:nth-child(4){width:11%}
+.p-abast .htbl th:nth-child(5){width:14%}
+.p-abast .htbl th:nth-child(6){width:18%}
+.p-abast .htbl th:nth-child(7){width:12%}
 .p-abast .htbl td.num{text-align:center}
 .p-abast .tr-v{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;flex:none}
 .p-abast .content{padding-bottom:96px}
 .ab-sheet h2,.ab-sheet .sub{text-align:left}
 .ab-sheet .cta.cta-danger{margin-top:var(--space-3)}
+.hpill.wait{background:var(--warn-bg);color:var(--warn-ink)}
+.ab-locked #abSave,.ab-locked #abMore,.ab-locked #abBig,.ab-locked .prm{display:none}
+.ab-locked .txt:disabled,.ab-locked select:disabled{opacity:1;background:var(--row);color:var(--fg);-webkit-text-fill-color:var(--fg)}
+.p-abast .tr-end{display:flex;flex-direction:column;align-items:flex-end;gap:var(--space-1);flex:none}
+
+/* card único de resumo (A reembolsar) */
+.sum-grid.sum-1{grid-template-columns:minmax(0,320px)}
+@media(max-width:640px){.sum-grid.sum-1{grid-template-columns:1fr}}

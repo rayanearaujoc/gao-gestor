@@ -333,3 +333,33 @@ document.addEventListener('click',function(e){
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();
+
+/* Acessibilidade das abas (.gk-tabs) e dos toggles (.gk-seg): papéis ARIA, estado e setas do teclado */
+(function(){
+  function sync(list){
+    var tabs=[].slice.call(list.querySelectorAll('.gk-tab'));
+    tabs.forEach(function(t){ var on=t.classList.contains('is-active'); t.setAttribute('aria-selected',on?'true':'false'); t.tabIndex=on?0:-1; });
+  }
+  function setup(list){
+    if(list.__a11y) return; list.__a11y=1;
+    list.setAttribute('role','tablist');
+    [].forEach.call(list.querySelectorAll('.gk-tab'),function(t){ t.setAttribute('role','tab'); });
+    sync(list);
+    new MutationObserver(function(){ sync(list); }).observe(list,{subtree:true,attributes:true,attributeFilter:['class']});
+    list.addEventListener('keydown',function(e){
+      var k=e.key; if(k!=='ArrowLeft'&&k!=='ArrowRight'&&k!=='Home'&&k!=='End') return;
+      var tabs=[].slice.call(list.querySelectorAll('.gk-tab')).filter(function(t){ return !t.disabled; });
+      var i=tabs.indexOf(document.activeElement); if(i<0) return;
+      var n=k==='Home'?0:k==='End'?tabs.length-1:(i+(k==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+      e.preventDefault(); tabs[n].focus(); tabs[n].click();
+    });
+  }
+  function setupSeg(seg){
+    if(seg.__a11y) return; seg.__a11y=1;
+    seg.setAttribute('role','group');
+    var upd=function(){ [].forEach.call(seg.querySelectorAll('button'),function(b){ b.setAttribute('aria-pressed',b.classList.contains('is-active')?'true':'false'); }); };
+    upd(); new MutationObserver(upd).observe(seg,{subtree:true,attributes:true,attributeFilter:['class']});
+  }
+  function start(){ document.querySelectorAll('.gk-tabs').forEach(setup); document.querySelectorAll('.gk-seg').forEach(setupSeg); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();

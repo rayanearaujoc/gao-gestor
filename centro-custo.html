@@ -101,7 +101,7 @@
 .dp-c{min-width:0;padding:0 var(--space-7,32px)}
 .dp-c:first-child{padding-left:0}.dp-c:last-child{padding-right:0}
 .dp-c+.dp-c{border-left:1px solid var(--line)}
-.dp-t{display:flex;align-items:center;gap:var(--space-2);font-size:15px;line-height:22px;font-weight:600}
+.dp-t{display:flex;align-items:center;gap:var(--space-2);font-size:14px;line-height:20px;font-weight:600}
 .dp-t .gk-ic{width:14px;height:14px;color:var(--muted)}
 .dp-s{margin-top:var(--space-1);font-size:13px;line-height:18px;color:var(--muted)}
 .dp-ch,.dp-lb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3);max-width:340px}
@@ -194,11 +194,23 @@ button.dm-c:hover,button.dm-c:focus-visible{background:var(--row);outline:none}
 .dm-who .dm-inl{display:flex;align-items:baseline;gap:var(--space-2);min-width:0}
 .dm-who .dm-inl b,.dm-who .dm-inl .gk-sub{display:block}
 .dm-who .gk-sub{display:block;font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dm-c{min-height:108px}
+.dm-c{min-height:92px}
 .dm-seg{flex:none;margin-left:auto}
-.dm-seg button{height:32px;padding:0 var(--space-4);font-weight:600}
+.dm-seg button{height:28px;padding:0 var(--space-3);font-size:12px;font-weight:600}
 .dm-seg button.is-active{background:var(--read);color:#fff;box-shadow:none}
-@media (max-width:600px){.dm-seg{width:100%;margin-left:0}.dm-seg button{flex:1;height:40px;padding:0 var(--space-2)}}
+.dm-c .cc-pn-k,.dm-c .cc-pn-k.is-warn,.dm-c .cc-pn-k.is-good{font-size:12px;line-height:16px}
+.dm-c .dm-who{gap:var(--space-3)}
+.dm-c .dm-who>.gk-avatar,.dm-c .dm-who>.cc-ic{width:36px;height:36px;font-size:12px}
+.dm-c .dm-who>.cc-ic .gk-ic{width:16px;height:16px}
+.dm-c .dm-who b{font-size:14px;line-height:20px}
+.dm-c .dm-who .gk-sub{font-size:12px;line-height:16px}
+.dm-dt-n.dm-who{gap:var(--space-3)}
+.dm-dt-n.dm-who>.gk-avatar{width:36px;height:36px;font-size:12px}
+.dm-dt-n.dm-who b{font-size:14px;line-height:20px}
+.dm-dt-n.dm-who .gk-sub{font-size:12px;line-height:16px}
+@media (min-width:1680px){
+.dm-c{min-height:108px}
+.dm-seg button{height:32px;padding:0 var(--space-4);font-size:13px}
 .dm-c .cc-pn-k,.dm-c .cc-pn-k.is-warn,.dm-c .cc-pn-k.is-good{font-size:13px;line-height:18px}
 .dm-c .dm-who{gap:var(--space-4)}
 .dm-c .dm-who>.gk-avatar,.dm-c .dm-who>.cc-ic{width:44px;height:44px;font-size:14px}
@@ -209,6 +221,8 @@ button.dm-c:hover,button.dm-c:focus-visible{background:var(--row);outline:none}
 .dm-dt-n.dm-who>.gk-avatar{width:40px;height:40px;font-size:13px}
 .dm-dt-n.dm-who b{font-size:15px;line-height:22px}
 .dm-dt-n.dm-who .gk-sub{font-size:13px;line-height:18px}
+}
+@media (max-width:600px){.dm-seg{width:100%;margin-left:0}.dm-seg button{flex:1;height:40px;padding:0 var(--space-2);font-size:13px}}
 .dm-h{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);min-height:32px;margin-bottom:var(--space-2);padding:0 var(--space-2) 0 var(--space-4);font-size:13px;color:var(--muted)}
 .dm-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-6);align-items:start;padding-top:var(--space-5);border-top:1px solid var(--line)}
 .dm-left{display:flex;flex-direction:column;min-width:0}
@@ -425,7 +439,7 @@ button.dm-c:hover,button.dm-c:focus-visible{background:var(--row);outline:none}
       </div>
     </div>
 
-    <div class="gk-tabs" id="tabs" style="margin-bottom:var(--space-5)"><button class="gk-tab is-active" data-t="geral" type="button">Visão geral</button><button class="gk-tab" data-t="desem" type="button">Análise</button><button class="gk-tab" data-t="desp" type="button">Despesas <span class="gk-count" id="cntTab"></span></button></div>
+    <div class="gk-tabs" id="tabs" style="margin-bottom:var(--space-5)"><button class="gk-tab is-active" data-t="geral" type="button">Visão geral</button><button class="gk-tab" data-t="desem" type="button">Análise operacional</button><button class="gk-tab" data-t="desp" type="button">Despesas <span class="gk-count" id="cntTab"></span></button></div>
 
     <!-- visão geral -->
     <div id="pGeral">
@@ -837,8 +851,8 @@ button.dm-c:hover,button.dm-c:focus-visible{background:var(--row);outline:none}
     if(dsel[d]==null||!L.some(function(r){ return r.k===dsel[d]; })) dsel[d]=L[0].k;
     var cur=L.filter(function(r){ return r.k===dsel[d]; })[0], mx=Math.max.apply(null,L.map(function(r){ return r.v; })), nav=d!=='rot';
     var maior=L[0], menor=L[L.length-1];
-    function card(lbl,r,bom){ var cls=bom?'is-good':'is-warn', cor=bom?'var(--ok)':'var(--warn)'; return '<'+(nav?'button type="button"':'div')+' class="dm-c" '+(nav?'data-go="'+L.indexOf(r)+'"':'')+'><span class="cc-pn-k '+cls+'"><i style="background:'+cor+'"></i>'+lbl+'</span>'+(nav?'<i data-lucide="chevron-right" class="gk-ic gk-caret-r"></i>':'')+'<div class="dm-who">'+(r.av?ico(r):'<span class="cc-ic '+cls+'"><i data-lucide="'+r.ic+'" class="gk-ic"></i></span>')+'<div style="min-width:0"><b>'+r.n+'</b>'+(r.s?'<span class="gk-sub">'+r.s+'</span>':'')+'</div></div></'+(nav?'button':'div')+'>'; }
-    $('dmSum').innerHTML='<div class="dm-c"><span class="dm-c-l">'+o.med.l+'</span><div class="dm-c-v">'+o.med.v+'</div></div>'+card(o.med.t[0],maior,d==='mot')+card(o.med.t[1],menor,d!=='mot');
+    function card(lbl,r){ return '<'+(nav?'button type="button"':'div')+' class="dm-c" '+(nav?'data-go="'+L.indexOf(r)+'"':'')+'><span class="cc-pn-k">'+lbl+'</span>'+(nav?'<i data-lucide="chevron-right" class="gk-ic gk-caret-r"></i>':'')+'<div class="dm-who">'+(r.av?ico(r):'<span class="cc-ic"><i data-lucide="'+r.ic+'" class="gk-ic"></i></span>')+'<div style="min-width:0"><b>'+r.n+'</b>'+(r.s?'<span class="gk-sub">'+r.s+'</span>':'')+'</div></div></'+(nav?'button':'div')+'>'; }
+    $('dmSum').innerHTML='<div class="dm-c"><span class="dm-c-l">'+o.med.l+'</span><div class="dm-c-v">'+o.med.v+'</div></div>'+card(o.med.t[0],maior)+card(o.med.t[1],menor);
     var V=dasc?L.slice().reverse():L;
     $('dmH').innerHTML='<span>'+CMP[d].t+'</span><button type="button" class="gk-btn gk-btn-ghost gk-btn-icon gk-btn-sm" id="dmSort" aria-label="'+(dasc?'Menor primeiro':'Maior primeiro')+'" title="'+(dasc?'Menor primeiro':'Maior primeiro')+'"><i data-lucide="'+(dasc?'arrow-up-narrow-wide':'arrow-down-wide-narrow')+'" class="gk-ic"></i></button>';
     $('dmRk').innerHTML=V.map(function(r,i){ var sel=r.k===cur.k;

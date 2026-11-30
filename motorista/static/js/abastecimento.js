@@ -6,15 +6,15 @@
    Os lançamentos ficam no navegador (protótipo, sem back-end).
    ============================================================ */
 (function(){
-  var KEY='gao_abast3', TODAY='2026-10-26';
+  var KEY='gao_abast4', TODAY='2026-10-26';
   var VEICULOS=['Iveco Daily','VW Delivery 9.170','Mercedes Accelo','Hyundai HR','Ford Cargo 816','Renault Master'];
   var TIPOS=['Diesel','Gasolina','Etanol'];
   var SEED=[
-    {id:'s1',d:'2026-10-24',veh:'Iveco Daily',tipo:'Diesel',valor:318.40,lit:51.4,rc:1},
-    {id:'s2',d:'2026-10-20',veh:'Iveco Daily',tipo:'Diesel',valor:296.80,lit:48.0,rc:1},
-    {id:'s3',d:'2026-10-15',veh:'Iveco Daily',tipo:'Diesel',valor:341.20,lit:55.0,rc:2},
-    {id:'s4',d:'2026-10-09',veh:'Iveco Daily',tipo:'Diesel',valor:287.60,lit:46.4,rc:1},
-    {id:'s5',d:'2026-10-03',veh:'Iveco Daily',tipo:'Diesel',valor:304.50,lit:49.0,rc:1}
+    {id:'s1',d:'2026-10-24',veh:'Iveco Daily',tipo:'Diesel',valor:318.40,lit:51.4,rc:1,status:'pend'},
+    {id:'s2',d:'2026-10-20',veh:'Iveco Daily',tipo:'Diesel',valor:296.80,lit:48.0,rc:1,status:'pend'},
+    {id:'s3',d:'2026-10-15',veh:'Iveco Daily',tipo:'Diesel',valor:341.20,lit:55.0,rc:2,status:'pago',paid:'2026-10-21'},
+    {id:'s4',d:'2026-10-09',veh:'Iveco Daily',tipo:'Diesel',valor:287.60,lit:46.4,rc:1,status:'pago',paid:'2026-10-14'},
+    {id:'s5',d:'2026-10-03',veh:'Iveco Daily',tipo:'Diesel',valor:304.50,lit:49.0,rc:1,status:'pago',paid:'2026-10-09'}
   ];
   var fotos={};   /* id -> [dataURL]; só na sessão (não cabe no localStorage) */
 
@@ -40,7 +40,7 @@
     wrap.innerHTML=
       '<div class="sheet ab-sheet">'
       +'<div class="sheet-top"><div class="ico">'+IC_FUEL+'</div><button class="sheet-x" id="abClose" type="button" aria-label="Fechar">'+IC_X+'</button></div>'
-      +'<h2 id="abTitle">Registrar abastecimento</h2><p class="sub">Fotografe o recibo e confira os dados</p>'
+      +'<h2 id="abTitle">Registrar abastecimento</h2><p class="sub" id="abSub">Fotografe o recibo e confira os dados</p>'
       +'<p class="in-label" style="margin-top:20px">Foto do recibo <span class="req-tag">(obrigatória)</span></p>'
       +'<input type="file" accept="image/*" multiple id="abFile" hidden>'
       +'<div class="photo-grid" id="abGrid"></div>'
@@ -98,7 +98,7 @@
   }
   function salvar(){
     var $=function(i){ return document.getElementById(i); };
-    var e={id:st.id||('a'+Date.now()),d:$('abData').value,veh:$('abVeh').value,tipo:st.tipo,valor:num($('abValor').value),lit:num($('abLit').value),rc:st.fotos.length};
+    var e={id:st.id||('a'+Date.now()),d:$('abData').value,veh:$('abVeh').value,tipo:st.tipo,valor:num($('abValor').value),lit:num($('abLit').value),rc:st.fotos.length,status:st.entry?st.entry.status:'pend',paid:st.entry?st.entry.paid:undefined};
     var a=read(), i=-1; a.forEach(function(x,k){ if(x.id===e.id) i=k; });
     if(i>=0) a[i]=e; else a.push(e);
     write(a); fotos[e.id]=st.fotos.filter(Boolean);
@@ -112,15 +112,19 @@
     var $=function(i){ return document.getElementById(i); }, e=o.entry||null;
     st={entry:e,id:e&&e.id,onSave:o.onSave,onDelete:o.onDelete,onClose:o.onClose,closed:false,tipo:e?e.tipo:null,
         fotos:e?((fotos[e.id]||[]).concat(new Array(Math.max(0,e.rc-(fotos[e.id]||[]).length)).fill(null))):[]};
-    $('abTitle').textContent=e?'Editar abastecimento':'Registrar abastecimento';
+    var lock=!!(e&&e.status==='pago');
+    wrap.classList.toggle('ab-locked',lock);
+    [].forEach.call(wrap.querySelectorAll('input.txt,select'),function(x){ x.disabled=lock; });
+    $('abTitle').textContent=lock?'Abastecimento':(e?'Editar abastecimento':'Registrar abastecimento');
+    $('abSub').textContent=lock?('Reembolsado em '+dmy(e.paid)):'Fotografe o recibo e confira os dados';
     $('abValor').value=e?e.valor.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):'';
     $('abLit').value=e?String(e.lit).replace('.',','):'';
     $('abData').value=e?e.d:TODAY; $('abVeh').value=e?e.veh:veiculoPadrao();
-    var del=$('abDel'); del.hidden=!e; del.classList.remove('arm'); document.getElementById('abDelT').textContent='Excluir abastecimento';
+    var del=$('abDel'); del.hidden=!e||lock; del.classList.remove('arm'); document.getElementById('abDelT').textContent='Excluir abastecimento';
     marcaTipo(); renderFotos(); valida();
     wrap.classList.add('open'); wrap.querySelector('.sheet').scrollTop=0;
     if(window.lucide&&lucide.createIcons) lucide.createIcons();
   }
 
-  window.GAO_ABAST={open:open,list:function(){ return sorted(read()); },brl:brl,lit:lit,dmy:dmy,today:TODAY};
+  window.GAO_ABAST={status:function(e){ return e.status==='pago'?'<span class="hpill ok">Reembolsado</span>':'<span class="hpill wait">A reembolsar</span>'; },open:open,list:function(){ return sorted(read()); },brl:brl,lit:lit,dmy:dmy,today:TODAY};
 })();
