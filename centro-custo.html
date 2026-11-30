@@ -195,11 +195,15 @@ button.dm-c:hover,button.dm-c:focus-visible{background:var(--row);outline:none}
 .dm-who .dm-inl b,.dm-who .dm-inl .gk-sub{display:block}
 .dm-who .gk-sub{display:block;font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dm-c{min-height:108px}
+.dm-seg{flex:none;margin-left:auto}
+.dm-seg button{height:32px;padding:0 var(--space-4);font-weight:600}
+.dm-seg button.is-active{background:var(--read);color:#fff;box-shadow:none}
+@media (max-width:600px){.dm-seg{width:100%;margin-left:0}.dm-seg button{flex:1;height:40px;padding:0 var(--space-2)}}
 .dm-c .cc-pn-k,.dm-c .cc-pn-k.is-warn,.dm-c .cc-pn-k.is-good{font-size:13px;line-height:18px}
 .dm-c .dm-who{gap:var(--space-4)}
 .dm-c .dm-who>.gk-avatar,.dm-c .dm-who>.cc-ic{width:44px;height:44px;font-size:14px}
 .dm-c .dm-who>.cc-ic .gk-ic{width:20px;height:20px}
-.dm-c .dm-who b{font-size:16px;line-height:22px}
+.dm-c .dm-who b{font-size:15px;line-height:22px}
 .dm-c .dm-who .gk-sub{font-size:13px;line-height:18px}
 .dm-dt-n.dm-who{gap:var(--space-4)}
 .dm-dt-n.dm-who>.gk-avatar{width:40px;height:40px;font-size:13px}
@@ -453,9 +457,8 @@ button.dm-c:hover,button.dm-c:focus-visible{background:var(--row);outline:none}
       <section class="gk-card gk-chart" id="dsm">
         <div class="cc-cmp-h">
           <div class="gk-stat-h"><span class="gk-stat-ic"><i data-lucide="chart-bar-big" class="gk-ic"></i></span><span>Análise operacional</span><button class="cc-q" type="button" id="qCmp" aria-label="Como é calculado"><i data-lucide="circle-help" class="gk-ic"></i></button></div>
-          <div class="gk-tabs" id="dim" role="tablist" style="border-bottom:0;margin-left:auto"><button type="button" class="gk-tab is-active" data-d="vei">Veículos</button><button type="button" class="gk-tab" data-d="mot">Motoristas</button><button type="button" class="gk-tab" data-d="rot">Rotas</button></div>
+          <div class="gk-seg dm-seg" id="dim" role="tablist"><button type="button" class="is-active" data-d="vei">Veículos</button><button type="button" data-d="mot">Motoristas</button><button type="button" data-d="rot">Rotas</button></div>
         </div>
-        
         <div class="cc-tb">
           <div class="gk-pop-anchor"><button class="gk-btn gk-btn-secondary gk-btn-sm" id="fCmpP" data-pop="popCmpP" type="button"><i data-lucide="calendar" class="gk-ic"></i><span id="fCmpPL">Últimos 6 meses</span><i data-lucide="chevron-down" class="gk-ic gk-caret"></i></button>
             <div class="gk-pop gk-menu" id="popCmpP"><button class="gk-menu-item" type="button" data-cp="5,6">Mês atual</button><button class="gk-menu-item" type="button" data-cp="4,5">Mês anterior</button><button class="gk-menu-item" type="button" data-cp="3,6">Últimos 3 meses</button><button class="gk-menu-item is-selected" type="button" data-cp="0,6">Últimos 6 meses</button></div></div>
