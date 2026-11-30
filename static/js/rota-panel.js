@@ -7,7 +7,7 @@
   function dados(){
     var R=[
     {nome:'Rota Norte',cli:6,lib:2,tot:5,col:1,par:[0,6],st:'Carregando',m:[{n:'Felipe Moraes',c:3,e:0}]},
-    {nome:'Rota Hospitalar',cli:8,lib:1,tot:6,col:2,par:[5,8],st:'Em andamento',m:[{n:'Ronaldo Araújo',c:3,e:2,cl:[0]},{n:'Gustavo Lima',c:2,e:1,cl:[0]}]},
+    {nome:'Rota Hospitalar',cli:8,lib:1,tot:6,col:2,par:[5,8],st:'Em andamento',m:[{n:'Ronaldo Araújo',c:3,e:2,cl:[0]},{n:'Gustavo Cardoso',c:2,e:1,cl:[0]}]},
     {nome:'Rota Centro',cli:5,lib:0,tot:4,col:1,par:[3,5],st:'Em andamento',m:[{n:'Carlos Henrique',c:2,e:1,cl:[0]},{n:'Rodrigo Alves',c:2,e:1,cl:[],pmin:130}]},
     {nome:'Rota Jardins',cli:4,lib:0,tot:3,col:1,par:[1,4],st:'Em andamento',m:[{n:'Bruno Castro',c:3,e:1,cl:[0],pmin:45}]},
     {nome:'Rota Sul',cli:4,lib:0,tot:3,col:0,par:[4,4],st:'Concluída',m:[{n:'Mariana Lopes',c:3,e:3}]},

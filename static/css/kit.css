@@ -489,6 +489,8 @@ svg.lucide,.gk-ic{width:var(--icon-md);height:var(--icon-md);stroke-width:1.75;f
 .gk-menu .gk-menu-item.is-selected,.gk-ss-list .gk-menu-item.is-selected{background:var(--primary-soft);color:var(--primary-ink);font-weight:600}
 .gk-avatar:has(img){border:1px solid var(--line)}
 .gk-stats.is-2{grid-template-columns:repeat(2,minmax(0,320px))}
+/* relatórios: os cards dividem a largura toda (sem o limite de 320px) */
+.gk-stats.is-full{grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
 
 /* ---------- Multas: envio de PDF + análise ---------- */
 .gk-dropzone{position:relative;overflow:hidden;display:flex;align-items:center;gap:var(--space-4);padding:var(--space-5) var(--space-6);background:var(--card);border:1.5px dashed var(--line-strong);border-radius:var(--radius-lg);cursor:pointer;transition:border-color .15s,background .15s}
@@ -1214,7 +1216,7 @@ body.gk-login-page{padding:0;background:var(--card)}
 
 /* ===== Responsivo (mobile/tablet): o desktop não muda ===== */
 @media (max-width:899px){
-  .gk-stats,.gk-stats.is-3,.gk-stats.is-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gk-stats,.gk-stats.is-3,.gk-stats.is-2,.gk-stats.is-full{grid-template-columns:repeat(2,minmax(0,1fr))}
   .gk-stat{padding:var(--space-4)}
   .gk-stat-h{gap:8px;font-size:13px}
   .gk-stat .gk-stat-v{margin-top:var(--space-2);font-size:18px;line-height:24px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px}
@@ -1308,4 +1310,29 @@ body.gk-login-page{padding:0;background:var(--card)}
   .gk-table tbody td.gk-col-actions .gk-act .gk-ic,.gk-table tbody td.gk-col-actions .gk-act svg{width:16px;height:16px}
   .gk-table tbody td .gk-meter{min-width:120px}
   .gk-pager{flex-wrap:wrap;gap:var(--space-2) var(--space-3);justify-content:center}
+}
+
+/* colunas pareadas: a referência (média ou período anterior) em cinza ao lado da coluna atual (GK.barChart com pair:true) */
+.gk-bc-c.is-pair i{transform:none}
+.gk-bc-c.is-pair i.is-p{left:calc(50% - 10px);opacity:1;border-radius:var(--radius-full)}
+.gk-bc-c.is-pair i:not(.is-p){left:calc(50% + 2px)}
+
+.gk-bc-c.is-pick{cursor:pointer}
+.gk-bc.has-sel .gk-bc-c:not(.is-sel)>i:not(.is-p){opacity:.4}
+.gk-bc-c.is-hi>i:not(.is-p){background:var(--warn)}
+
+/* ---------- Tabela larga: Ações fixa à direita, sombra quando há mais colunas escondidas ---------- */
+@media (min-width:900px){
+  .gk-table-wrap{--gk-sh:0 0 0 0 transparent;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
+  .gk-table-wrap.has-more{--gk-sh:-10px 0 8px -8px rgba(15,23,42,.16)}
+  .gk-table-wrap::-webkit-scrollbar{height:8px}
+  .gk-table-wrap::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:var(--radius-full)}
+  .gk-table th.gk-col-actions,.gk-table td.gk-col-actions{position:sticky;right:0;z-index:1;background:var(--card);border-bottom-color:transparent;box-shadow:var(--gk-sh),inset 0 -1px 0 var(--line)}
+  .gk-table thead th.gk-col-actions{background:var(--row);border-bottom-color:var(--line);box-shadow:var(--gk-sh)}
+  .gk-table tbody tr:last-child td.gk-col-actions{box-shadow:var(--gk-sh)}
+  .gk-table tbody tr:hover td.gk-col-actions{background:var(--row)}
+  .gk-table tbody tr.is-selected td.gk-col-actions{background:var(--primary-soft)}
+  /* barra de filtros e rodapé não andam para o lado junto com a tabela */
+  .gk-table-wrap>.gk-toolbar,.gk-table-wrap>.gk-tfoot,.gk-table-wrap>.gk-empty{position:sticky;left:0}
+  .gk-table-wrap>.gk-toolbar{z-index:3}
 }

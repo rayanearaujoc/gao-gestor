@@ -108,12 +108,12 @@
 <script>
 (function(){
   var $=function(id){ return document.getElementById(id); };
-  var ATIVOS=['Ronaldo Araújo','Gustavo Lima','Carlos Henrique','Mariana Lopes','Felipe Moraes','Paulo César','Rodrigo Alves','Anderson Souza','Bruno Castro'];
+  var ATIVOS=['Ronaldo Araújo','Gustavo Cardoso','Carlos Henrique','Mariana Lopes','Felipe Moraes','Paulo César','Rodrigo Alves','Anderson Souza','Bruno Castro'];
   var FOLG=['Paulo César','Anderson Souza','Bruno Castro'];
   // rotas de hoje: m = motoristas do dia (c = carregou, e = entregou, hoje = designado só hoje)
   var RP=window.RotaPanel, R=RP.dados();
   if(window.GAO_VAZIO) R.length=0;
-  var TEL={'Ronaldo Araújo':'(62) 99982-4510','Gustavo Lima':'(62) 99874-3321','Carlos Henrique':'(62) 99655-1208','Mariana Lopes':'(62) 99731-9046','Felipe Moraes':'(62) 98812-7743','Paulo César':'(62) 99420-5518','Rodrigo Alves':'(62) 99841-2207','Anderson Souza':'(62) 98563-1190','Bruno Castro':'(62) 99317-6602'};
+  var TEL={'Ronaldo Araújo':'(62) 99982-4510','Gustavo Cardoso':'(62) 99874-3321','Carlos Henrique':'(62) 99655-1208','Mariana Lopes':'(62) 99731-9046','Felipe Moraes':'(62) 98812-7743','Paulo César':'(62) 99420-5518','Rodrigo Alves':'(62) 99841-2207','Anderson Souza':'(62) 98563-1190','Bruno Castro':'(62) 99317-6602'};
   var PEND=[
     {id:42352,rota:'Rota Leste',cli:'Hospital Dia',g:4,h:'1 dia e 3 h'},{id:42351,rota:'Rota Leste',cli:'Laboratório Central',g:3,h:'1 dia e 1 h'},{id:42347,rota:'Rota Leste',cli:'Hospital Dia',g:2,h:'1 dia'},
     {id:42349,rota:'Rota Oeste',cli:'HEMU',g:6,h:'1 dia e 5 h'},{id:42344,rota:'Rota Oeste',cli:'HEMU',g:4,h:'1 dia e 2 h'}
