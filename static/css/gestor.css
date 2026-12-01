@@ -80,7 +80,7 @@ button.gao-pop-item{width:100%;background:none;border:0;cursor:pointer;text-alig
 @media(max-width:620px){.gstat-row{grid-template-columns:1fr 1fr}}
 
 /* bloco de dados (detalhe) */
-.gcard{margin-top:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:6px 18px}
+.gcard{margin-top:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:6px 18px;box-shadow:var(--shadow-card)}
 .gcard h3{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px}
 .grow{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
 .grow:last-child{border-bottom:0}
@@ -340,7 +340,7 @@ button.gao-pop-item{width:100%;background:none;border:0;cursor:pointer;text-alig
 .gp-crumb-top a{color:var(--muted);text-decoration:none}
 .gp-crumb-top .sep{margin:0 6px;opacity:.6}
 
-.gcard-table{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,.04);margin-top:20px}
+.gcard-table{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-card);margin-top:20px}
 
 /* header do card */
 .gct-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px 18px;flex-wrap:wrap}
@@ -496,15 +496,27 @@ button.gao-pop-item{width:100%;background:none;border:0;cursor:pointer;text-alig
 .ginput:focus,.gsel:focus,.gsel-full:focus{outline:none;border-color:var(--line);box-shadow:none}
 .gct-search input:focus{outline:none;border-color:var(--line);box-shadow:none}
 
-/* ===== scrollbar fininha azul (sempre) ===== */
+/* ===== barra de rolagem ===== */
+/* toque (celular e tablet): sem barra. Mouse comum: barra fina e discreta, sempre visivel e arrastavel */
 *{scrollbar-width:none}
 *::-webkit-scrollbar{width:0;height:0;display:none}
-/* menu lateral: barrinha azul clara fininha, avisa que tem mais itens */
-nav.gao-navwrap{scrollbar-width:auto}
-@-moz-document url-prefix(){nav.gao-navwrap{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--primary) 20%,transparent) transparent}}
-nav.gao-navwrap::-webkit-scrollbar{display:block;width:3px;height:auto}
-nav.gao-navwrap::-webkit-scrollbar-track{background:transparent}
-nav.gao-navwrap::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--primary) 20%,transparent);border-radius:999px}
+@media (hover:hover) and (pointer:fine){
+  *{scrollbar-width:thin;scrollbar-color:#C5CBD6 transparent}
+  *::-webkit-scrollbar{display:block;width:8px;height:8px}
+  *::-webkit-scrollbar-track{background:transparent}
+  *::-webkit-scrollbar-button{display:none;width:0;height:0}
+  *::-webkit-scrollbar-thumb{background:#C5CBD6;border-radius:999px;border:2px solid transparent;background-clip:content-box}
+  *::-webkit-scrollbar-thumb:hover{background:#A9B1C0;background-clip:content-box}
+  /* modais e menu lateral (o kit esconde a barra deles por padrao) */
+  :root .gk-modal-body{scrollbar-width:thin}
+  :root .gk-modal-body::-webkit-scrollbar{display:block;width:8px}
+  /* menu lateral: so uma barrinha azul clara fininha, discreta (avisa que tem mais itens) */
+  :root nav.gao-navwrap{scrollbar-width:auto;scrollbar-color:auto}
+  :root nav.gao-navwrap::-webkit-scrollbar{display:block;width:3px;height:auto}
+  :root nav.gao-navwrap::-webkit-scrollbar-track{background:transparent}
+  :root nav.gao-navwrap::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--primary) 20%,transparent);border:0;background-clip:border-box;border-radius:999px}
+  :root nav.gao-navwrap::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--primary) 20%,transparent);background-clip:border-box}
+}
 
 /* label "Rota:" fixa dentro do select, com peso/cor proprios */
 .gct-rota svg,.gsel-ic{position:absolute;left:30px;top:50%;transform:translateY(-50%);width:13px !important;height:13px !important;color:var(--muted);pointer-events:none;z-index:1}

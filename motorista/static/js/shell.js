@@ -18,8 +18,7 @@
   ];
   var SECTIONS = [
     {name:'Operação', items:[
-      {label:'Histórico de viagens', icon:'route', href:'historico.html', key:'historico'},
-      {label:'Abastecimentos', icon:'fuel', href:'abastecimentos.html', key:'abastecimentos'}
+      {label:'Histórico de viagens', icon:'route', href:'historico.html', key:'historico'}
     ]}
   ];
   var NAV_BOTTOM = [
