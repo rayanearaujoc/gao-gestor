@@ -19,7 +19,6 @@
 <div class="app">
   <div class="content">
     <div class="gk-page-head"><div><h1 class="gk-h1">Abastecimentos</h1></div></div>
-    <div id="summary"></div>
     <div class="fil-bar">
       <div class="ph-controls">
         <button class="fil-clear" id="clearBtn" hidden>Limpar</button>
@@ -28,11 +27,6 @@
           <option value="passado">Mês passado</option>
           <option value="todos">Todo o período</option>
           <option value="custom">Personalizado</option>
-        </select></div>
-        <div class="fil-pill"><span class="fp-k">Status:</span><select id="statusSel">
-          <option value="todos" selected>Todos</option>
-          <option value="pend">A reembolsar</option>
-          <option value="pago">Reembolsado</option>
         </select></div>
         <div class="fil-pill" id="deField" hidden><span class="fp-k">De:</span><input type="date" id="deInput"></div>
         <div class="fil-pill" id="ateField" hidden><span class="fp-k">Até:</span><input type="date" id="ateInput"></div>
@@ -50,9 +44,8 @@
 <script src="static/js/abastecimento.js"></script>
 <script>
 (function(){
-  var A=window.GAO_ABAST, EMPTY=false, curP='mes', curS='todos';
+  var A=window.GAO_ABAST, EMPTY=false, curP='mes';
   var $=function(i){ return document.getElementById(i); };
-  var ICO_CASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>';
   function ym(d){ return d.slice(0,7); }
   function prevYm(){ var y=+A.today.slice(0,4), m=+A.today.slice(5,7)-1; if(m<1){ m=12; y--; } return y+'-'+String(m).padStart(2,'0'); }
   function inPeriod(e){
@@ -61,24 +54,15 @@
     if(curP==='custom'){ var de=$('deInput').value, ate=$('ateInput').value; return (!de||e.d>=de)&&(!ate||e.d<=ate); }
     return true;
   }
-  function inStatus(e){ return curS==='todos' ? true : e.status===curS; }
-  // card fixo: total de tudo que ainda falta reembolsar, não responde a período/status
-  function renderSummary(){
-    var el=$('summary'), all=EMPTY?[]:A.list(), pend=all.filter(function(e){ return e.status!=='pago'; });
-    if(!all.length){ el.innerHTML=''; return; }
-    var tot=pend.reduce(function(s,e){ return s+e.valor; },0);
-    el.innerHTML='<div class="sum-grid sum-1"><div class="sc aprov"><div class="sc-ic">'+ICO_CASH+'</div><small>A reembolsar</small><b>'+A.brl(tot)+'</b><div class="sub">'+pend.length+' abastecimento'+(pend.length!==1?'s':'')+'</div></div></div>';
-  }
   var ICO_PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
   var CHEV='<svg class="tr-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';
   function render(){
-    renderSummary();
     var total=EMPTY?[]:A.list(), area=$('tableArea');
-    var rows=total.filter(function(e){ return inPeriod(e)&&inStatus(e); });
-    $('clearBtn').hidden=(curP==='mes'&&curS==='todos');
+    var rows=total.filter(function(e){ return inPeriod(e); });
+    $('clearBtn').hidden=(curP==='mes');
     if(!rows.length){
       var none=!total.length;
-      area.innerHTML='<div class="empty"><div class="re-ic"><i data-lucide="fuel"></i></div><h4>'+(none?'Nenhum abastecimento registrado':'Nenhum abastecimento no período')+'</h4><p>'+(none?'Registre o abastecimento com a foto do recibo para o reembolso.':'Ajuste os filtros acima para ver seus abastecimentos.')+'</p></div>';
+      area.innerHTML='<div class="empty"><div class="re-ic"><i data-lucide="fuel"></i></div><h4>'+(none?'Nenhum abastecimento registrado':'Nenhum abastecimento no período')+'</h4><p>'+(none?'Registre o abastecimento com a foto do recibo.':'Ajuste os filtros acima para ver seus abastecimentos.')+'</p></div>';
       if(window.lucide) lucide.createIcons(); return;
     }
     var body=rows.map(function(e){
@@ -88,22 +72,20 @@
         +'<td class="num" data-label="Combustível">'+e.tipo+'</td>'
         +'<td class="num" data-label="Litros">'+A.lit(e.lit)+'</td>'
         +'<td class="num" data-label="Valor">'+A.brl(e.valor)+'</td>'
-        +'<td data-label="Status">'+A.status(e)+'</td>'
-        +'<td class="acts" data-label="Ações"><button type="button" class="act-eye" aria-label="'+(e.status==='pago'?'Ver':'Editar')+' abastecimento">'+ICO_PEN+'</button></td></tr>'; }).join('');
+                +'<td class="acts" data-label="Ações"><button type="button" class="act-eye" aria-label="Editar abastecimento">'+ICO_PEN+'</button></td></tr>'; }).join('');
     var list=rows.map(function(e){
       return '<div class="trip-row clickable" data-id="'+e.id+'"><div class="tr-main"><div class="tr-rota">'+e.veh+'</div>'
         +'<div class="tr-sub">'+A.dmy(e.d)+'<span class="gk-sep"></span>'+e.tipo+'<span class="gk-sep"></span>'+A.lit(e.lit)+'</div></div>'
-        +'<div class="tr-end"><span class="tr-v">'+A.brl(e.valor)+'</span>'+A.status(e)+'</div>'+CHEV+'</div>'; }).join('');
-    area.innerHTML='<div class="tbl-wrap"><div class="tbl-scroll"><table class="htbl"><thead><tr><th>Data</th><th>Veículo</th><th class="r">Combustível</th><th class="r">Litros</th><th class="r">Valor</th><th>Status</th><th class="acts">Ações</th></tr></thead><tbody>'+body+'</tbody></table></div></div><div class="trip-list">'+list+'</div>';
+        +'<div class="tr-end"><span class="tr-v">'+A.brl(e.valor)+'</span></div>'+CHEV+'</div>'; }).join('');
+    area.innerHTML='<div class="tbl-wrap"><div class="tbl-scroll"><table class="htbl"><thead><tr><th>Data</th><th>Veículo</th><th class="r">Combustível</th><th class="r">Litros</th><th class="r">Valor</th><th class="acts">Ações</th></tr></thead><tbody>'+body+'</tbody></table></div></div><div class="trip-list">'+list+'</div>';
     [].forEach.call(area.querySelectorAll('[data-id]'),function(r){ r.addEventListener('click',function(){
       var id=r.getAttribute('data-id'), e=A.list().filter(function(x){ return x.id===id; })[0]; if(e) A.open({entry:e,onSave:render,onDelete:render}); }); });
   }
   document.getElementById('fabAb').addEventListener('click',function(){ EMPTY=false; A.open({onSave:render}); });
   document.getElementById('protoToggle').addEventListener('click',function(){ EMPTY=!EMPTY; this.textContent=EMPTY?'Protótipo: ver com abastecimentos':'Protótipo: ver estado vazio'; render(); });
   $('periodSel').addEventListener('change',function(){ curP=this.value; var c=(curP==='custom'); $('deField').hidden=!c; $('ateField').hidden=!c; render(); });
-  $('statusSel').addEventListener('change',function(){ curS=this.value; render(); });
   $('deInput').addEventListener('change',render); $('ateInput').addEventListener('change',render);
-  $('clearBtn').addEventListener('click',function(){ curP='mes'; curS='todos'; $('periodSel').value='mes'; $('statusSel').value='todos'; $('deField').hidden=true; $('ateField').hidden=true; render(); });
+  $('clearBtn').addEventListener('click',function(){ curP='mes'; $('periodSel').value='mes'; $('deField').hidden=true; $('ateField').hidden=true; render(); });
   $('deInput').value=A.today.slice(0,8)+'01'; $('ateInput').value=A.today;
   render();
 })();

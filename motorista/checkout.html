@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="static/css/carregar.css">
 <link rel="stylesheet" href="static/css/entrega.css">
 <link rel="stylesheet" href="static/css/checkout.css">
+<link rel="stylesheet" href="static/css/abastecimento.css">
 <link rel="stylesheet" href="static/css/gk-app.css">
 </head>
 <body class="p-checkout" data-page="home" data-flow-step="checkout">
@@ -75,6 +76,13 @@
         </div>
       </div>
     </div>
+
+    <!-- 5. Abastecimento -->
+    <div class="sec">
+      <div class="sec-head"><div class="sec-num">5</div><div><h4>Abastecimento</h4><p>Registre o que abasteceu na viagem, se houve</p></div></div>
+      <div id="abList"></div>
+      <button type="button" class="photo-add ab-more" id="abNew"><i data-lucide="fuel"></i> Registrar abastecimento</button>
+    </div>
   </div>
 </div>
 
@@ -95,6 +103,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.60.0/dist/umd/lucide.min.js"></script>
 <script src="static/js/shell.js"></script>
+<script src="static/js/abastecimento.js"></script>
 <script>
   const slots={};
   const tipo='terminal';
@@ -154,6 +163,17 @@
     checkValid();
   }));
   avDesc.addEventListener('input',()=>{ avDesc.classList.remove('err'); const lb=avDesc.previousElementSibling; if(lb)lb.classList.remove('err'); checkValid(); });
+
+  /* ---------- abastecimento (opcional) ---------- */
+  function renderAb(){
+    const A=window.GAO_ABAST, l=A.list().filter(e=>e.d===A.today);
+    document.getElementById('abList').innerHTML=l.map(e=>`<button type="button" class="ab-it" data-id="${e.id}"><span class="ab-tx"><b>${e.tipo}</b><small>${A.lit(e.lit)}</small></span><span class="ab-v">${A.brl(e.valor)}</span></button>`).join('');
+    document.querySelectorAll('#abList .ab-it').forEach(b=>b.addEventListener('click',()=>{ const e=A.list().find(x=>x.id===b.dataset.id); if(e&&!geoBlocked()) A.open({entry:e,onSave:renderAb,onDelete:renderAb}); }));
+    document.getElementById('abNew').innerHTML='<i data-lucide="fuel"></i> '+(l.length?'Registrar outro abastecimento':'Registrar abastecimento');
+    if(window.lucide) lucide.createIcons();
+  }
+  document.getElementById('abNew').addEventListener('click',()=>{ if(geoBlocked())return; window.GAO_ABAST.open({onSave:renderAb,onDelete:renderAb}); });
+  renderAb();
 
   /* ---------- GPS / geofence ---------- */
   const geoChip=document.getElementById('geoChip'), toast=document.getElementById('toast'), toastMsg=document.getElementById('toastMsg');
