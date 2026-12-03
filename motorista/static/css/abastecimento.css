@@ -5,6 +5,19 @@
 .ab-sheet .photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ab-sheet select.sup-select{width:100%;appearance:none;-webkit-appearance:none;background-repeat:no-repeat;background-position:right 12px center;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>")}
 
+/* sheet: cabeçalho e botões fixos, só o miolo rola */
+.ab-sheet{display:flex;flex-direction:column;overflow:hidden;padding:0;overscroll-behavior:contain}
+.ab-head{flex:none;padding:var(--space-4) var(--space-5) var(--space-3)}
+.ab-head .sheet-top{margin-bottom:var(--space-3)}
+.ab-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 var(--space-5) var(--space-4)}
+.ab-foot{flex:none;display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-3) var(--space-5) max(var(--space-4),env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--card)}
+.ab-foot .cta{margin:0}
+/* data: o seletor nativo do iOS centraliza e corta o texto */
+.ab-sheet input[type=date].txt{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;text-align:left;line-height:20px;box-sizing:border-box}
+.ab-sheet input[type=date].txt::-webkit-date-and-time-value{text-align:left;margin:0;min-height:20px}
+.ab-sheet input[type=date].txt::-webkit-datetime-edit{padding:0}
+.ab-sheet input[type=date].txt::-webkit-calendar-picker-indicator{margin:0}
+
 /* check-out: resumo do que foi registrado */
 .ab-it{display:flex;align-items:center;gap:var(--space-3);width:100%;margin-top:var(--space-3);padding:var(--space-3) var(--space-4);border:1px solid var(--line);border-radius:var(--radius-md);background:var(--card);font:inherit;color:inherit;text-align:left;cursor:pointer}
 .ab-it:hover{background:var(--row)}

@@ -39,9 +39,10 @@
     wrap=document.createElement('div'); wrap.className='sheet-wrap'; wrap.id='abWrap';
     wrap.innerHTML=
       '<div class="sheet ab-sheet">'
-      +'<div class="sheet-top"><div class="ico">'+IC_FUEL+'</div><button class="sheet-x" id="abClose" type="button" aria-label="Fechar">'+IC_X+'</button></div>'
-      +'<h2 id="abTitle">Registrar abastecimento</h2><p class="sub" id="abSub">Fotografe o recibo e confira os dados</p>'
-      +'<p class="in-label" style="margin-top:20px">Foto do recibo <span class="req-tag">(obrigatória)</span></p>'
+      +'<div class="ab-head"><div class="sheet-top"><div class="ico">'+IC_FUEL+'</div><button class="sheet-x" id="abClose" type="button" aria-label="Fechar">'+IC_X+'</button></div>'
+      +'<h2 id="abTitle">Registrar abastecimento</h2><p class="sub" id="abSub">Fotografe o recibo e confira os dados</p></div>'
+      +'<div class="ab-body">'
+      +'<p class="in-label" style="margin-top:4px">Foto do recibo <span class="req-tag">(obrigatória)</span></p>'
       +'<input type="file" accept="image/*" multiple id="abFile" hidden>'
       +'<div class="photo-grid" id="abGrid"></div>'
       +'<button type="button" class="photo-big" id="abBig"><span class="ph-ic">'+IC_CAM+'</span><span class="pt">Tirar ou adicionar foto</span><span class="ps">fotografe o recibo do abastecimento</span></button>'
@@ -52,13 +53,15 @@
       +  '<div><p class="in-label">Valor (R$) <span class="req">*</span></p><input class="txt" id="abValor" inputmode="numeric" placeholder="0,00" autocomplete="off"></div>'
       +  '<div><p class="in-label">Litros <span class="req">*</span></p><input class="txt" id="abLit" inputmode="decimal" placeholder="0" autocomplete="off"></div>'
       +'</div>'
-      +'<p class="in-label field-gap">Data do abastecimento <span class="req">*</span></p>'
-      +'<input class="txt" type="date" id="abData" max="'+TODAY+'">'
       +'<p class="in-label field-gap">Veículo <span class="req">*</span></p>'
       +'<select class="sup-select" id="abVeh">'+VEICULOS.map(function(v){ return '<option>'+v+'</option>'; }).join('')+'</select>'
+      +'<p class="in-label field-gap">Data do abastecimento <span class="req">*</span></p>'
+      +'<input class="txt" type="date" id="abData" max="'+TODAY+'">'
+      +'</div>'
+      +'<div class="ab-foot">'
       +'<button class="cta" id="abSave" type="button" disabled>Salvar abastecimento</button>'
       +'<button class="cta cta-danger" id="abDel" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg><span id="abDelT">Excluir abastecimento</span></button>'
-      +'</div>';
+      +'</div></div>';
     document.body.appendChild(wrap);
     var $=function(i){ return document.getElementById(i); };
     $('abClose').addEventListener('click',function(){ close(); });

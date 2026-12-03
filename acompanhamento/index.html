@@ -149,9 +149,26 @@ details[open] summary svg{transform:rotate(180deg)}
 .hr .ic.w{background:#E8F7EE}
 .hr small{display:block;font-weight:500;color:var(--muted);font-size:12px}
 .hr svg.ch{margin-left:auto;color:var(--ph)}
-.hp{position:relative}
+.hp{position:relative;max-height:92dvh;overflow-y:auto}
 .hx{position:absolute;right:12px;top:12px;width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:#fff;display:grid;place-items:center;color:var(--fg);padding:0}
 .hp h3{padding-right:44px}
+/* ajuda: formulário de suporte */
+.hl{display:block;margin:14px 0 6px;font-size:12.5px;font-weight:600;color:var(--fg)}
+.hi{display:block;width:100%;box-sizing:border-box;height:44px;padding:0 12px;border:1px solid var(--line-strong,#CBD2DD);border-radius:10px;background:#fff;font:inherit;font-size:13.5px;color:var(--fg);outline:none;box-shadow:none}
+.hi::placeholder{color:var(--ph)}
+.hi:focus{border-color:var(--fg)}
+.ha{height:auto;min-height:96px;padding:11px 12px;resize:none;line-height:20px}
+.hi.err{border-color:#DC2626}
+.he{display:block;margin-top:6px;font-size:12px;color:#DC2626}
+.hs{display:flex;align-items:center;justify-content:center;width:100%;height:50px;margin-top:18px;border:0;border-radius:10px;background:var(--primary);color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.hs:disabled{opacity:.6;cursor:default}
+.hok{text-align:center;padding:8px 0 4px}
+.hok[hidden],.he[hidden],#hf[hidden]{display:none}
+.hok svg.i{width:36px;height:36px;color:var(--ok);stroke-width:2.4;margin:14px 0 6px}
+.hok h3{padding-right:0}
+.hok p{margin:0}
+.hok p b{color:var(--fg);font-weight:600;word-break:break-all}
+@media(min-width:900px){.hi{font-size:13px;height:40px}.ha{height:auto}.hs{height:44px;font-size:13.5px}.hl{font-size:12px}}
 @media(min-width:900px){.ov{align-items:center}.hp{border-radius:16px;max-width:460px;padding:28px 28px 20px}.hp .grab{display:none}.hp h3{font-size:18px;margin-top:0}.hp p{margin-bottom:18px}.hr{height:68px}.hx{right:18px;top:18px}}
 
 /* ===== link expirado: pequeno portal ===== */
@@ -244,9 +261,23 @@ textarea:focus{border-color:var(--primary);box-shadow:none}
   <div class="hp" role="dialog" aria-label="Ajuda">
     <span class="grab"></span>
     <button class="hx" id="hx" type="button" aria-label="Fechar"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-    <h3>Precisa de ajuda?</h3>
-    <p>Fale com a GAO sobre esta entrega.</p>
-    <a class="hr" href="#"><span class="ic w"><img src="static/img/whatsapp.svg" alt="" width="24" height="24"></span><span>Falar com a GAO pelo WhatsApp<small>Resposta por mensagem</small></span><svg class="i ch" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a>
+    <form id="hf" novalidate>
+      <h3>Precisa de ajuda?</h3>
+      <p>Envie sua dúvida e a GAO responde por e-mail.</p>
+      <label class="hl" for="hMail">Seu e-mail</label>
+      <input class="hi" id="hMail" type="email" inputmode="email" autocomplete="email" placeholder="nome@email.com">
+      <span class="he" id="hMailE" hidden>Digite um e-mail válido.</span>
+      <label class="hl" for="hMsg">Sua dúvida</label>
+      <textarea class="hi ha" id="hMsg" rows="4" placeholder="Escreva aqui sua dúvida"></textarea>
+      <span class="he" id="hMsgE" hidden>Escreva sua dúvida.</span>
+      <button class="hs" id="hSend" type="submit">Enviar</button>
+    </form>
+    <div class="hok" id="hok" hidden>
+      <svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+      <h3>Mensagem enviada</h3>
+      <p>Vamos responder para <b id="hokMail"></b>.</p>
+      <button class="hs" id="hDone" type="button">Fechar</button>
+    </div>
   </div>
 </div>
 
@@ -372,9 +403,25 @@ window.addEventListener('resize',function(){map.invalidateSize();reposRec()});
 
 $('stpH').addEventListener('click',function(){$('stp').classList.toggle('col');setTimeout(function(){reposRec();fit(curView,curP)},50)});
 /* ajuda */
-$('helpBtn').addEventListener('click',function(){$('ov').classList.add('on')});
-$('helpBtn2').addEventListener('click',function(){$('ov').classList.add('on')});
-$('hx').addEventListener('click',function(){$('ov').classList.remove('on')});
+function abreAjuda(){ $('hf').hidden=false; $('hok').hidden=true; $('hSend').disabled=false; ['hMail','hMsg'].forEach(function(k){ $(k).classList.remove('err'); }); $('hMailE').hidden=true; $('hMsgE').hidden=true; $('ov').classList.add('on'); }
+function fechaAjuda(){ $('ov').classList.remove('on'); }
+$('helpBtn').addEventListener('click',abreAjuda);
+$('helpBtn2').addEventListener('click',abreAjuda);
+$('hx').addEventListener('click',fechaAjuda);
+$('hDone').addEventListener('click',fechaAjuda);
+$('ov').addEventListener('click',function(e){ if(e.target===this) fechaAjuda(); });
+$('hMail').addEventListener('input',function(){ this.classList.remove('err'); $('hMailE').hidden=true; });
+$('hMsg').addEventListener('input',function(){ this.classList.remove('err'); $('hMsgE').hidden=true; });
+$('hf').addEventListener('submit',function(e){
+  e.preventDefault();
+  var m=$('hMail').value.trim(), t=$('hMsg').value.trim();
+  var okM=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m), okT=t.length>0;
+  $('hMail').classList.toggle('err',!okM); $('hMailE').hidden=okM;
+  $('hMsg').classList.toggle('err',!okT); $('hMsgE').hidden=okT;
+  if(!okM){ $('hMail').focus(); return; } if(!okT){ $('hMsg').focus(); return; }
+  $('hSend').disabled=true;
+  $('hokMail').textContent=m; $('hf').hidden=true; $('hok').hidden=false; $('hMsg').value='';
+});
 $('ov').addEventListener('click',function(e){if(e.target===$('ov'))$('ov').classList.remove('on')});
 
 
