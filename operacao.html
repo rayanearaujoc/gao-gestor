@@ -20,7 +20,7 @@
     </section>
 
     <section class="gk-charts">
-      <div class="gk-card gk-chart"><div class="gk-chart-h"><div class="gk-stat-h"><span class="gk-stat-ic"><i data-lucide="truck" class="gk-ic"></i></span>Entregas e coletas ao longo do dia</div><span class="gk-chart-m" id="chM"></span></div><div id="chBars"></div><div class="gk-tl-lg" style="margin:var(--space-3) 0 0"><span><i class="is-sq" style="background:var(--primary)"></i>Feitas</span><span><i class="is-sq" style="background:var(--line-strong)"></i>Previsto</span></div></div>
+      <div class="gk-card gk-chart"><div class="gk-chart-h"><div class="gk-stat-h"><span class="gk-stat-ic"><i data-lucide="truck" class="gk-ic"></i></span>Entregas e coletas ao longo do dia</div><span class="gk-chart-m" id="chM"></span></div><div id="chBars"></div></div>
       <div class="gk-card gk-chart"><div class="gk-chart-h"><div class="gk-stat-h"><span class="gk-stat-ic"><i data-lucide="package" class="gk-ic"></i></span>Situação das comandas</div><span class="gk-chart-m" id="chD"></span></div><div id="chDonut"></div></div>
     </section>
 
@@ -229,11 +229,11 @@
     if(!R.length){ ['chBars','chDonut'].forEach(function(i){ $(i).innerHTML=GK.emptyHTML({icon:'chart-column',title:'Sem dados ainda',text:'Aparece quando as rotas do dia começarem.'}); }); $('chM').textContent=''; $('chD').textContent=''; var lg=document.querySelector('.gk-charts .gk-tl-lg'); if(lg) lg.hidden=true; GK.icons(); return; }
     var h={}, tot=R.reduce(function(a,r){ return a+r.tot; },0), e=0, tr=0, co=0, ac=R.reduce(function(a,r){ return a+r.col; },0);
     R.forEach(function(r,ri){ r.m.forEach(function(m,mi){ tr+=m.c-m.e; evts(r,mi).forEach(function(x){ if(x.k==='col'||x.k==='ent'){ if(x.k==='col') co++; else e++; var k0=Math.floor(x.t/60); h[k0]=(h[k0]||0)+1; } }); }); });
-    var it=[], T=tot+ac+co, hs=Math.floor(NOW/60), pl=function(k){ return Math.round(T*Math.pow((k-6)/11,1.6)); }, feitas=0, prev=0;
-    for(var k=6;k<=16;k++){ var hh=('0'+k).slice(-2), h2=('0'+(k+1)).slice(-2), p=pl(k+1)-pl(k), o2={l:hh+'h',p:p,t:'Das '+hh+'h às '+h2+'h'};
-      if(k<hs){ o2.v=h[k]||0; feitas+=o2.v; prev+=p; o2.e=o2.v>=p?(o2.v>p?'Previsto '+p+' · '+(o2.v-p)+' a mais':'Previsto '+p+' · no ritmo'):'Previsto '+p+' · faltaram '+(p-o2.v); }
+    var it=[], hs=Math.floor(NOW/60), feitas=0;
+    for(var k=6;k<=16;k++){ var hh=('0'+k).slice(-2), h2=('0'+(k+1)).slice(-2), o2={l:hh+'h',t:'Das '+hh+'h às '+h2+'h'};
+      if(k<hs){ o2.v=h[k]||0; feitas+=o2.v; } else { o2.v=0; o2.tt='–'; }
       it.push(o2); }
-    var dif=prev-feitas; $('chM').textContent=(dif>0?'Atrasado em '+dif+(dif>1?' comandas':' comanda'):dif<0?'Adiantado em '+(-dif)+(dif<-1?' comandas':' comanda'):'No ritmo previsto');
+    $('chM').textContent=feitas+(feitas===1?' concluída':' concluídas');
     GK.barChart($('chBars'),{items:it,unit:'comandas',one:'comanda'});
     var tc=e+tr+ac+co; $('chD').textContent=tc+' comandas';
     GK.donut($('chDonut'),{unit:'comandas',one:'comanda',centro:{v:tc,l:'comandas hoje'},parts:[{n:'Entregues',v:e,c:'var(--ok)'},{n:'Em trânsito',v:tr,c:'var(--primary)'},{n:'Aguardando coleta',v:ac,c:'var(--read)'},{n:'Coletadas',v:co,c:'var(--ph)'}]});

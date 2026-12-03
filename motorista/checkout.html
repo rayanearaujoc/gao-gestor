@@ -40,7 +40,7 @@
     <div class="sec">
       <div class="sec-head"><div class="sec-num">2</div><div><h4>Média de consumo</h4><p>Registre a média e fotografe o painel</p></div></div>
       <p class="in-label">Média alcançada (km/l) <span class="req">*</span></p>
-      <input class="txt" id="consumoInput" placeholder="Ex: 5,0" inputmode="decimal">
+      <input class="txt" id="consumoInput" placeholder="Ex: 5,8" inputmode="decimal" maxlength="4">
       <div class="field-gap"><p class="in-label">Foto do painel de consumo <span class="req-tag">(obrigatória)</span></p>
         <div class="slot-mount" data-key="painel" data-ps="média exibida no painel"></div>
       </div>
@@ -151,7 +151,9 @@
 
   /* ---------- consumo ---------- */
   const consumoInput=document.getElementById('consumoInput');
-  consumoInput.addEventListener('input',()=>{ consumoInput.classList.remove('err'); const lb=consumoInput.previousElementSibling; if(lb)lb.classList.remove('err'); checkValid(); });
+  function parseConsumo(v){ return parseFloat(String(v).replace(',','.')); }
+  function consumoValido(){ const f=parseConsumo(consumoInput.value); return !isNaN(f) && f>=1 && f<=30; }
+  consumoInput.addEventListener('input',()=>{ let v=consumoInput.value.replace('.',',').replace(/[^\d,]/g,''); const i=v.indexOf(','); if(i>=0) v=v.slice(0,i+1)+v.slice(i+1).replace(/,/g,'').slice(0,1); v=(i>=0?v.slice(0,Math.min(i,2))+v.slice(i):v.slice(0,2)); consumoInput.value=v; consumoInput.classList.remove('err'); const lb=consumoInput.previousElementSibling; if(lb)lb.classList.remove('err'); checkValid(); });
 
   /* ---------- avaria ---------- */
   const avExtra=document.getElementById('avExtra'), avDesc=document.getElementById('avDesc');
@@ -188,7 +190,7 @@
   const goBtn=document.getElementById('goBtn');
   function valid(){
     const kmOk = (()=>{ const f=parseKm(kmInput.value); return !isNaN(f) && f>0; })();
-    const consumoOk = consumoInput.value.trim() && slots.painel;
+    const consumoOk = consumoValido() && slots.painel;
     const higOk = itensSelecionados().length>=1 && hzPhotos.length>=1;
     const avOk = avaria==='nao' || (avaria==='sim' && avDesc.value.trim() && slots.avaria);
     return atGao && kmOk && slots.odometro && consumoOk && higOk && avOk;
@@ -202,7 +204,7 @@
     if(!kmOk) m.push({l:kmInput.previousElementSibling, f:kmInput});
     const od=document.querySelector('[data-key="odometro"]');
     if(!slots.odometro) m.push({l:od.previousElementSibling, f:od});
-    if(!consumoInput.value.trim()) m.push({l:consumoInput.previousElementSibling, f:consumoInput});
+    if(!consumoValido()) m.push({l:consumoInput.previousElementSibling, f:consumoInput});
     const pn=document.querySelector('[data-key="painel"]');
     if(!slots.painel) m.push({l:pn.previousElementSibling, f:pn});
     const ht=document.getElementById('htags');
