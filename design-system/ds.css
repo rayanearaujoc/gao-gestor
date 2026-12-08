@@ -108,6 +108,7 @@ a{color:inherit}
 .ds-cmp-h p{margin:var(--space-1) 0 0;color:var(--muted)}
 .ds-cmp-demo{display:flex;flex-direction:column;gap:var(--space-3);min-width:0}
 .ds-stage{display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-5);border:1px solid var(--line);border-radius:var(--radius-md);background:var(--bg)}
+.ds-stage.is-white{background:var(--card)}
 .ds-stage-r{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
 .ds-code{margin:0;padding:var(--space-4);border:1px solid var(--line);border-radius:var(--radius-md);background:var(--row);overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:16px;white-space:pre}
 .ds-uso{display:flex;flex-direction:column;gap:var(--space-4);padding-left:var(--space-5);border-left:1px solid var(--line)}

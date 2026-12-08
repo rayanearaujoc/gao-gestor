@@ -287,13 +287,14 @@
     uso:['Barra fina com o número ao lado, na coluna Paradas.','Barra de envio: azul, cresce da esquerda para a direita.']});
 
   add({id:'lista-dados',group:'Dados',title:'Lista de dados',kw:'dl kv dados detalhe lista definição',
-    desc:'Pares rótulo e valor num detalhe.',
+    desc:'Pares rótulo e valor num detalhe.',white:true,
     rows:[snip('viagem:kv'),snip('motorista:hdr-meta')],
     uso:['Rótulo em cinza, valor em destaque.','Informações na mesma linha separadas pela barrinha cinza, nunca por bolinha.']});
 
   add({id:'estado-vazio',group:'Dados',title:'Estado vazio e alerta',kw:'vazio empty alerta aviso inline',
     desc:'Lista sem nada e avisos inline sobre uma condição da tela.',
-    rows:['<div class="gk-card" style="width:100%">'+vazioBusca()+'</div>',
+    white:true,
+    rows:['<div style="width:100%">'+vazioBusca()+'</div>',
       '<div class="gk-alert gk-alert-info" style="width:100%">'+ic('info')+'<div><b>Informação</b>As comandas de hoje já foram liberadas.</div></div>\n<div class="gk-alert gk-alert-ok" style="width:100%">'+ic('check')+'<div><b>Tudo certo</b>Comprovante enviado ao cliente.</div></div>\n<div class="gk-alert gk-alert-warn" style="width:100%">'+ic('triangle-alert')+'<div><b>Atenção</b>2 viagens estão paradas há mais de 30 minutos.</div></div>\n<div class="gk-alert gk-alert-bad" style="width:100%">'+ic('triangle-alert')+'<div><b>Erro</b>Não foi possível enviar a mensagem.</div></div>'],
     uso:['Estado vazio: ícone em quadrado azul claro, título, uma linha de apoio e a ação principal.','Alerta: uma cor por significado – azul informa, verde confirma, âmbar pede atenção, vermelho é erro.']});
 
@@ -358,7 +359,7 @@
   }
 
   function stageHtml(c){
-    var cls='ds-stage'+(c.msst?' ds-msst':'')+(c.flush?' is-flush':'')+(c.pop?' ds-popst':'')+(c.toast?' ds-toast-s':'');
+    var cls='ds-stage'+(c.white?' is-white':'')+(c.msst?' ds-msst':'')+(c.flush?' is-flush':'')+(c.pop?' ds-popst':'')+(c.toast?' ds-toast-s':'');
     if(c.html) return '<div class="'+cls+'">'+c.html+'</div>';
     if(c.frame) return c.rows.map(function(r,i){ return '<div class="ds-frame" style="height:'+(Array.isArray(c.frame)?c.frame[i]:c.frame)+'px"><div class="gk-overlay"><div class="gk-scrim"></div>'+r+'</div></div>'; }).join('');
     if(c.wide||c.flush) return '<div class="'+cls+'">'+c.rows.map(function(r){ return '<div class="ds-wide-r">'+r+'</div>'; }).join('')+'</div>';
