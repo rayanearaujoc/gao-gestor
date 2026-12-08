@@ -1079,6 +1079,21 @@ body.has-gk-foot>main{width:100%;flex:0 0 auto}
 .gk-drawer .gk-mp{aspect-ratio:5/2}
 .gk-tl-i.is-pend>i{background:var(--card);box-shadow:inset 0 0 0 2px var(--ph)}
 .gk-tl-i.is-pend>div,.gk-tl-i.is-pend time{opacity:.45}
+.gk-lk-b{margin:var(--space-4) 0;padding:var(--space-3) var(--space-4);border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--card)}
+.gk-lk-b>b{display:block;font-size:13px;line-height:20px;font-weight:600}
+.gk-lk-l{margin-top:var(--space-2)}
+.gk-lk-i{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) 0;border-top:1px solid var(--line);font-size:13px;line-height:20px}
+.gk-lk-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gk-lk-u{flex:none;color:var(--primary-ink);font-weight:600}
+.gk-tl-lk{display:inline-flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;padding:0;border:0;border-radius:var(--radius-sm);background:none;color:var(--muted);cursor:pointer}
+.gk-tl-lk:hover{background:var(--card);color:var(--fg)}
+.gk-tl-lk .gk-ic{width:14px;height:14px}
+/* viagem em andamento: o que já foi feito fica em cinza claro; a cor fica só na bolinha do que falta */
+.gk-tl-list.is-live .gk-tl-i:not(.is-now):not(.is-pend){opacity:.5}
+.gk-tl-list.is-live .gk-tl-i:not(.is-now):not(.is-pend)>i{background:var(--ph);box-shadow:none}
+.gk-tl-list.is-live .gk-tl-i.is-col:not(.is-now):not(.is-pend)>i{background:var(--card);box-shadow:inset 0 0 0 2px var(--ph)}
+.gk-tl-list.is-live .gk-tl-i.is-pend>div,.gk-tl-list.is-live .gk-tl-i.is-pend time{opacity:1}
+.gk-tl-list.is-live .gk-tl-i.is-pend>i{box-shadow:inset 0 0 0 2px var(--primary)}
 /* Início: faixa azul que leva à Operação, variação nos cards e título de seção */
 a.gk-hero.is-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-6);padding:var(--space-5) var(--space-6);color:#fff;text-decoration:none;transition:filter .15s}
 a.gk-hero.is-row:hover{filter:brightness(1.06)}
