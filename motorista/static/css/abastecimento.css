@@ -12,11 +12,12 @@
 .ab-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 var(--space-5) var(--space-4)}
 .ab-foot{flex:none;display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-3) var(--space-5) max(var(--space-4),env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--card)}
 .ab-foot .cta{margin:0}
-/* data: o seletor nativo do iOS centraliza e corta o texto */
-.ab-sheet input[type=date].txt{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;text-align:left;line-height:20px;box-sizing:border-box}
-.ab-sheet input[type=date].txt::-webkit-date-and-time-value{text-align:left;margin:0;min-height:20px}
-.ab-sheet input[type=date].txt::-webkit-datetime-edit{padding:0}
-.ab-sheet input[type=date].txt::-webkit-calendar-picker-indicator{margin:0}
+/* data: texto próprio centralizado na altura do campo; o seletor nativo fica por cima, invisível, só para abrir o calendário */
+.ab-date{position:relative}
+.ab-date-v{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);height:var(--ctl-md);padding:0 var(--space-3);border:1px solid var(--line-strong);border-radius:var(--radius-md);background:var(--card);color:var(--fg);font-size:13px;line-height:20px}
+.ab-date-v .ph{color:var(--ph)}
+.ab-date-v svg{width:16px;height:16px;flex:none;color:var(--muted)}
+.ab-date input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;font-size:16px;-webkit-appearance:none;appearance:none;cursor:pointer}
 
 /* check-out: resumo do que foi registrado */
 .ab-it{display:flex;align-items:center;gap:var(--space-3);width:100%;margin-top:var(--space-3);padding:var(--space-3) var(--space-4);border:1px solid var(--line);border-radius:var(--radius-md);background:var(--card);font:inherit;color:inherit;text-align:left;cursor:pointer}

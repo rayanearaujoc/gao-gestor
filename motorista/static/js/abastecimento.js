@@ -47,16 +47,17 @@
       +'<div class="photo-grid" id="abGrid"></div>'
       +'<button type="button" class="photo-big" id="abBig"><span class="ph-ic">'+IC_CAM+'</span><span class="pt">Tirar ou adicionar foto</span><span class="ps">fotografe o recibo do abastecimento</span></button>'
       +'<button type="button" class="photo-add" id="abMore" hidden><i data-lucide="plus"></i> Adicionar outra foto</button>'
-      +'<p class="in-label field-gap">Combustível <span class="req">*</span></p>'
-      +'<select class="sup-select" id="abTipo"><option value="" disabled selected>Selecione o combustível</option>'+TIPOS.map(function(t){ return '<option>'+t+'</option>'; }).join('')+'</select>'
       +'<div class="ab-two field-gap">'
       +  '<div><p class="in-label">Valor (R$) <span class="req">*</span></p><input class="txt" id="abValor" inputmode="numeric" placeholder="0,00" autocomplete="off"></div>'
       +  '<div><p class="in-label">Litros <span class="req">*</span></p><input class="txt" id="abLit" inputmode="decimal" placeholder="0" autocomplete="off"></div>'
       +'</div>'
+      +'<p class="in-label field-gap">Combustível <span class="req">*</span></p>'
+      +'<select class="sup-select" id="abTipo"><option value="" disabled selected>Selecione o combustível</option>'+TIPOS.map(function(t){ return '<option>'+t+'</option>'; }).join('')+'</select>'
       +'<p class="in-label field-gap">Veículo <span class="req">*</span></p>'
       +'<select class="sup-select" id="abVeh">'+VEICULOS.map(function(v){ return '<option>'+v+'</option>'; }).join('')+'</select>'
       +'<p class="in-label field-gap">Data do abastecimento <span class="req">*</span></p>'
-      +'<input class="txt" type="date" id="abData" max="'+TODAY+'">'
+      +'<div class="ab-date"><div class="ab-date-v" aria-hidden="true"><span id="abDataT"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>'
+      +'<input type="date" id="abData" max="'+TODAY+'" aria-label="Data do abastecimento"></div>'
       +'</div>'
       +'<div class="ab-foot">'
       +'<button class="cta" id="abSave" type="button" disabled>Salvar abastecimento</button>'
@@ -76,7 +77,7 @@
     $('abTipo').addEventListener('change',function(){ st.tipo=this.value; valida(); });
     $('abValor').addEventListener('input',function(){ var d=this.value.replace(/\D/g,''); this.value=d?(parseInt(d,10)/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):''; valida(); });
     $('abLit').addEventListener('input',function(){ var v=this.value.replace(/[^\d,]/g,''), i=v.indexOf(','); if(i>=0) v=v.slice(0,i+1)+v.slice(i+1).replace(/,/g,'').slice(0,2); this.value=v; valida(); });
-    $('abData').addEventListener('input',valida); $('abVeh').addEventListener('change',valida);
+    $('abData').addEventListener('input',function(){ dataTxt(); valida(); }); $('abData').addEventListener('change',function(){ dataTxt(); valida(); }); $('abVeh').addEventListener('change',valida);
     $('abSave').addEventListener('click',salvar);
     $('abDel').addEventListener('click',function(){
       var b=this;
@@ -86,6 +87,7 @@
     });
   }
 
+  function dataTxt(){ var v=document.getElementById('abData').value, t=document.getElementById('abDataT'); t.textContent=v?dmy(v):'dd/mm/aaaa'; t.className=v?'':'ph'; }
   function num(v){ return parseFloat(String(v||'').replace(/\./g,'').replace(',','.')); }
   function marcaTipo(){ document.getElementById('abTipo').value=st.tipo||''; }
   function renderFotos(){
@@ -119,7 +121,7 @@
     $('abSub').textContent='Fotografe o recibo e confira os dados';
     $('abValor').value=e?e.valor.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):'';
     $('abLit').value=e?String(e.lit).replace('.',','):'';
-    $('abData').value=e?e.d:TODAY; $('abVeh').value=e?e.veh:veiculoPadrao();
+    $('abData').value=e?e.d:TODAY; dataTxt(); $('abVeh').value=e?e.veh:veiculoPadrao();
     var del=$('abDel'); del.hidden=!e; del.classList.remove('arm'); document.getElementById('abDelT').textContent='Excluir abastecimento';
     marcaTipo(); renderFotos(); valida();
     wrap.classList.add('open'); wrap.querySelector('.sheet').scrollTop=0;
