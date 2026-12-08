@@ -111,7 +111,7 @@
     rows:[snip('veiculos:page-head'),snip('inicio:head-periodo',function(d){ var p=d.querySelector('.gk-pop'); if(p) p.remove(); }),snip('motorista:subhead')+snip('motorista:back')],
     uso:['Um título por página, sem subtítulo explicativo.','Subpágina: Voltar com seta e texto, sempre para a tela de onde a pessoa veio.','Ações da página ficam à direita.']});
 
-  add({id:'abas',group:'Navegação',title:'Abas',kw:'tabs abas contador',
+  add({id:'abas',white:true,group:'Navegação',title:'Abas',kw:'tabs abas contador',
     desc:'Troca de visão dentro da mesma página.',
     rows:['<div class="gk-tabs"><button class="gk-tab is-active" type="button">Resumo</button><button class="gk-tab" type="button">Viagens<span class="gk-count">128</span></button><button class="gk-tab" type="button">Ocorrências<span class="gk-count">3</span></button><button class="gk-tab" type="button">Multas<span class="gk-count">2</span></button></div>'],
     uso:['Rótulo curto; a aba ativa fica em azul.','Contador à direita do rótulo, quando ajuda.','Dentro de um card, no topo, com altura que facilita o clique.'],
@@ -137,7 +137,7 @@
     uso:['Um botão primário por área da tela.','Texto curto, no infinitivo.','Pequeno em tabela e barra de filtros, padrão na maioria das telas, grande no rodapé de painel e modal.','O botão "gordinho" ganha altura, não largura.','No foco só a borda escurece.'],
     evitar:['Dois botões primários lado a lado.','Texto em caixa alta.']});
 
-  add({id:'botao-icone',group:'Ações',title:'Botão de ícone e ação de linha',kw:'ação linha olho lápis lixeira icon editar excluir fechar',
+  add({id:'botao-icone',white:true,group:'Ações',title:'Botão de ícone e ação de linha',kw:'ação linha olho lápis lixeira icon editar excluir fechar',
     desc:'Caixa quadrada com um ícone. Nas linhas de tabela mostra só o ícone, sem texto.',
     rows:[
       '<span class="gk-acts"><button class="gk-act" type="button" aria-label="Ver" title="Ver"><i data-lucide="eye" class="gk-ic"></i></button><button class="gk-act" type="button" aria-label="Editar" title="Editar"><i data-lucide="pencil" class="gk-ic"></i></button><button class="gk-act is-danger" type="button" aria-label="Excluir" title="Excluir"><i data-lucide="trash-2" class="gk-ic"></i></button></span>',
@@ -145,14 +145,14 @@
     uso:['Ordem na linha: ver, editar, por último excluir ou desativar.','Caixa de 32 px com borda fina e ícone cinza de 14 px.','Sempre com aria-label e dica no hover.','Fechar modal e painel: botão de ícone secundário, com contorno.'],
     evitar:['Texto dentro do botão na tabela.','Ícone de outra biblioteca.']});
 
-  add({id:'badge',group:'Ações',title:'Badge de status',kw:'badge selo status situação ativo inativo',
+  add({id:'badge',white:true,group:'Ações',title:'Badge de status',kw:'badge selo status situação ativo inativo',
     desc:'Situação de um registro: fundo claro com texto escuro da mesma cor.',
     rows:[
       '<span class="gk-badge gk-badge-info">Em rota</span>\n<span class="gk-badge gk-badge-ok">Entregue</span>\n<span class="gk-badge gk-badge-warn">Aguardando coleta</span>\n<span class="gk-badge gk-badge-bad">Atrasada</span>\n<span class="gk-badge">Pendente</span>',
       '<span class="gk-badge gk-badge-ok gk-badge-plain">Ativo</span>\n<span class="gk-badge gk-badge-plain">Inativo</span>'],
     uso:['Azul para andamento, verde para concluído, âmbar para espera ou atenção, vermelho para erro, cinza para neutro.','Sem a bolinha (plain) em Ativo e Inativo.','Peso 600, caixa normal.']});
 
-  add({id:'menu-acoes',group:'Ações',title:'Menu de ações',kw:'dropdown menu popover ações editar excluir',
+  add({id:'menu-acoes',white:true,group:'Ações',title:'Menu de ações',kw:'dropdown menu popover ações editar excluir',
     desc:'Lista de ações de um item, aberta por um botão.',pop:true,
     rows:['<div class="gk-pop-anchor"><button class="gk-btn gk-btn-secondary gk-btn-icon" type="button" aria-label="Mais ações"><i data-lucide="ellipsis" class="gk-ic"></i></button><div class="gk-pop gk-menu"><button class="gk-menu-item" type="button"><i data-lucide="pencil" class="gk-ic"></i>Editar</button><button class="gk-menu-item is-danger" type="button"><i data-lucide="trash-2" class="gk-ic"></i>Excluir</button></div></div>'],
     uso:['Ações de uma linha: botão de ícone que abre o menu.','Excluir por último, em vermelho.','Fecha com Esc ou ao clicar fora.']});
@@ -168,18 +168,18 @@
     uso:['Aparece embaixo, no centro, e some em poucos segundos.','Uma frase curta, no passado.']});
 
   /* ===== Formulário ===== */
-  add({id:'campo-texto',group:'Formulário',title:'Campo de texto',kw:'input texto campo label erro textarea',
+  add({id:'campo-texto',white:true,group:'Formulário',title:'Campo de texto',kw:'input texto campo label erro textarea',
     desc:'Rótulo em cima, mensagem embaixo. O erro some quando a pessoa corrige.',
     rows:['<div class="gk-form" style="width:100%"><div class="gk-grid-2"><div class="gk-field"><label class="gk-label">Placa<span class="gk-req">*</span></label><input class="gk-input" placeholder="ABC-1D23"></div><div class="gk-field"><label class="gk-label">Modelo</label><input class="gk-input" value="Fiat Ducato"></div></div><div class="gk-grid-2"><div class="gk-field is-error"><label class="gk-label">Telefone<span class="gk-req">*</span></label><input class="gk-input" value="(62) 9"><span class="gk-error">Informe um telefone válido.</span></div><div class="gk-field"><label class="gk-label">E-mail</label><input class="gk-input" value="rayane@gao.com.br" disabled><span class="gk-help">O e-mail não pode ser alterado.</span></div></div><div class="gk-field"><label class="gk-label">Descrição</label><textarea class="gk-textarea" placeholder="O que aconteceu, em poucas palavras"></textarea></div></div>'],
     uso:['No máximo 2 campos por linha; o campo principal, como a placa, fica sozinho.','Asterisco vermelho em obrigatório.','Texto dentro do campo em 12 px.'],
     evitar:['Placeholder no lugar do rótulo.','Brilho azul no foco.']});
 
-  add({id:'busca',group:'Formulário',title:'Busca',kw:'busca search lupa',
+  add({id:'busca',white:true,group:'Formulário',title:'Busca',kw:'busca search lupa',
     desc:'Campo com lupa, na barra de filtros.',
     rows:['<div class="gk-input-wrap" style="width:320px;max-width:100%"><i data-lucide="search" class="gk-ic"></i><input class="gk-input" placeholder="Busque por placa ou modelo"></div>'],
     uso:['Ocupa o espaço que sobra na barra.','No celular ocupa a linha toda.']});
 
-  add({id:'seletor',group:'Formulário',title:'Seletor',kw:'select dropdown lista escolha',
+  add({id:'seletor',white:true,group:'Formulário',title:'Seletor',kw:'select dropdown lista escolha',
     desc:'Escolha em lista: o seletor do sistema no desktop e o nativo do aparelho no celular.',
     rows:['<div class="gk-form" style="width:100%"><div class="gk-grid-2"><div class="gk-field"><label class="gk-label">Tipo<span class="gk-req">*</span></label><select class="gk-select"><option>Van</option><option>Furgão</option><option>Caminhão</option></select></div><div class="gk-field"><label class="gk-label">Categoria</label><select class="gk-select" disabled><option>Escolha o tipo</option></select></div></div></div>'],
     uso:['Em formulário: rótulo em cima e largura total.','Em filtro: o rótulo vai dentro do botão.'],
@@ -191,12 +191,12 @@
     return '<div class="gk-ms is-up" style="width:100%;max-width:420px"><div class="gk-ms-field">'+(chips.length?chips.map(function(n){ return '<span class="gk-ms-chip">'+n+'<button type="button" aria-label="Remover">'+ic('x')+'</button></span>'; }).join(''):'<span class="gk-ms-ph">Selecione os clientes</span>')+'</div>'+ic('chevron-down','gk-ms-chev')
       +(open?'<div class="gk-pop gk-menu"><div class="gk-ms-search"><div class="gk-input-wrap">'+ic('search')+'<input class="gk-input gk-input-sm" placeholder="Busque o cliente" autocomplete="off"></div></div><div class="gk-ms-list">'+items.map(function(n,i){ return '<label class="gk-check gk-menu-item"><input type="checkbox"'+(i<2?' checked':'')+'>'+n+'</label>'; }).join('')+'</div></div>':'')+'</div>';
   }
-  add({id:'selecao-multipla',group:'Formulário',title:'Seleção múltipla',kw:'multiselect chips busca lista rotas',
+  add({id:'selecao-multipla',white:true,group:'Formulário',title:'Seleção múltipla',kw:'multiselect chips busca lista rotas',
     desc:'Várias opções num campo, com busca e chips.',msst:true,
     rows:[msEx(false),msEx(true)],
     uso:['A lista abre para cima, com a busca no topo e até 4 itens visíveis.','Itens escolhidos viram chips azuis dentro do campo.','Texto de exemplo em 12 px, igual ao dos inputs.']});
 
-  add({id:'controles',group:'Formulário',title:'Checkbox, opção única e interruptor',kw:'checkbox radio switch interruptor segmento seg',
+  add({id:'controles',white:true,group:'Formulário',title:'Checkbox, opção única e interruptor',kw:'checkbox radio switch interruptor segmento seg',
     desc:'Escolhas de marcar, de uma só opção e de ligar e desligar.',
     rows:[
       '<label class="gk-check"><input type="checkbox" checked>Entrega</label>\n<label class="gk-check"><input type="checkbox">Coleta</label>\n<label class="gk-check"><input type="checkbox" disabled>Desabilitado</label>',
@@ -205,12 +205,12 @@
       '<div class="gk-seg"><button type="button" class="is-active">Por gaiola</button><button type="button">Resumo por categoria</button></div>'],
     uso:['Em opção única, até 3 opções com texto curto; mais que isso, use o seletor.','Interruptor com o estado escrito ao lado (Ativo, Inativo).','Segmento para alternar duas visões da mesma lista.']});
 
-  add({id:'senha',group:'Formulário',title:'Campo de senha',kw:'senha password olho regras',
+  add({id:'senha',white:true,group:'Formulário',title:'Campo de senha',kw:'senha password olho regras',
     desc:'Com o olho para mostrar e as regras que ficam verdes ao cumprir.',
     rows:['<div class="gk-form" style="width:100%;max-width:360px"><div class="gk-field"><label class="gk-label">Nova senha<span class="gk-req">*</span></label><div class="gk-input-wrap"><i data-lucide="lock" class="gk-ic"></i><input class="gk-input has-eye" type="password" value="Senha1234"><button class="gk-eye" type="button" aria-label="Mostrar senha"><i data-lucide="eye" class="gk-ic"></i></button></div>'+snip('motoristas:pwrules',function(d){ var u=d.querySelector('.gk-pwrules'); u.classList.add('is-open'); [].forEach.call(u.querySelectorAll('li'),function(l,i){ if(i<3) l.classList.add('ok'); }); })+'</div></div>'],
     uso:['Abre em modal quando é para trocar a senha.','As regras aparecem embaixo do campo.']});
 
-  add({id:'upload',group:'Formulário',title:'Envio de foto e de arquivo',kw:'upload foto arquivo dropzone anexo imagem progresso',
+  add({id:'upload',white:true,group:'Formulário',title:'Envio de foto e de arquivo',kw:'upload foto arquivo dropzone anexo imagem progresso',
     desc:'Foto de perfil, arquivo por arrastar e anexo de imagens numa mensagem.',
     rows:[
       '<div class="gk-photo"><div class="gk-photo-slot"><i data-lucide="user" class="gk-ic gk-ic-lg"></i></div><div class="gk-photo-actions"><div class="gk-btns"><button class="gk-btn gk-btn-secondary gk-btn-sm" type="button"><i data-lucide="upload" class="gk-ic"></i>Enviar foto</button></div><span class="gk-caption">JPG ou PNG, até 5 MB.</span></div></div>',
@@ -218,11 +218,11 @@
       '<div class="gk-attach"><div class="gk-attach-i"><img src="../static/img/le-jardin.jpg" alt=""><span>foto-1.jpg</span><button type="button" class="gk-btn gk-btn-ghost gk-btn-icon gk-btn-sm" aria-label="Remover"><i data-lucide="x" class="gk-ic"></i></button></div></div>\n<button class="gk-btn gk-btn-secondary" type="button"><i data-lucide="image" class="gk-ic"></i>Anexar imagem</button>'],
     uso:['Foto: círculo tracejado com ícone de pessoa, "Enviar foto" e a legenda do formato.','Arquivo: área para arrastar, com barra de andamento durante o envio.','Anexo: miniatura com nome e botão para remover; até 3 por mensagem.']});
 
-  add({id:'quantidade',group:'Formulário',title:'Quantidade',kw:'quantidade qty mais menos',
+  add({id:'quantidade',white:true,group:'Formulário',title:'Quantidade',kw:'quantidade qty mais menos',
     desc:'Campo numérico com botões de menos e mais.',
     rows:[snip('comandas:qty')],uso:['Número centralizado entre os dois botões.']});
 
-  add({id:'secoes-form',group:'Formulário',title:'Seções e registro de criação',kw:'seção grupo status criado editado data',
+  add({id:'secoes-form',white:true,group:'Formulário',title:'Seções e registro de criação',kw:'seção grupo status criado editado data',
     desc:'Agrupa campos e mostra quando o registro foi criado ou editado.',
     rows:['<div class="gk-fgroup" style="width:100%"><h3 class="gk-h3">Dados pessoais</h3><div class="gk-fgrid"><div class="gk-field"><label class="gk-label">Nome</label><input class="gk-input" value="Marina Alves"></div><div class="gk-field"><label class="gk-label">Telefone</label><input class="gk-input" value="(62) 99999-0000"></div></div></div>',snip('veiculos:logrow')],
     uso:['Título de seção em 13 px e peso 600.','Datas de criação e edição no fim do formulário, com ícone de relógio.']});
@@ -281,7 +281,7 @@
     },
     uso:['Área para evolução, rosca para como um total se divide, colunas para volume por dia.','Hover mostra o valor; nunca tooltip fixo.','Em monitor grande a largura interna do gráfico é limitada.','Barra cinza nas colunas é o mesmo dia do período anterior.']});
 
-  add({id:'andamento',group:'Dados',title:'Barra de andamento',kw:'meter prog progresso paradas andamento',
+  add({id:'andamento',white:true,group:'Dados',title:'Barra de andamento',kw:'meter prog progresso paradas andamento',
     desc:'Quanto já foi feito, dentro de uma célula de tabela ou de um envio.',
     rows:['<div class="gk-meter"><span>0 de 6</span><span class="gk-meter-b"><i style="width:0%"></i></span></div>\n<div class="gk-meter"><span>5 de 8</span><span class="gk-meter-b"><i style="width:63%"></i></span></div>\n<div class="gk-meter"><span>8 de 8</span><span class="gk-meter-b"><i style="width:100%"></i></span></div>','<div class="gk-prog" style="width:240px"><i style="width:60%"></i></div>'],
     uso:['Barra fina com o número ao lado, na coluna Paradas.','Barra de envio: azul, cresce da esquerda para a direita.']});

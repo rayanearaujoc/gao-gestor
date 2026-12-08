@@ -6,15 +6,15 @@
    Os lançamentos ficam no navegador (protótipo, sem back-end).
    ============================================================ */
 (function(){
-  var KEY='gao_abast5', TODAY='2026-10-26';
+  var KEY='gao_abast6', TODAY='2026-10-26';
   var VEICULOS=['Iveco Daily','VW Delivery 9.170','Mercedes Accelo','Hyundai HR','Ford Cargo 816','Renault Master'];
   var TIPOS=['Diesel','Gasolina','Etanol'];
   var SEED=[
-    {id:'s1',d:'2026-10-24',veh:'Iveco Daily',tipo:'Diesel',valor:318.40,lit:51.4,rc:1},
-    {id:'s2',d:'2026-10-20',veh:'Iveco Daily',tipo:'Diesel',valor:296.80,lit:48.0,rc:1},
-    {id:'s3',d:'2026-10-15',veh:'Iveco Daily',tipo:'Diesel',valor:341.20,lit:55.0,rc:2},
-    {id:'s4',d:'2026-10-09',veh:'Iveco Daily',tipo:'Diesel',valor:287.60,lit:46.4,rc:1},
-    {id:'s5',d:'2026-10-03',veh:'Iveco Daily',tipo:'Diesel',valor:304.50,lit:49.0,rc:1}
+    {id:'s1',km:151240,d:'2026-10-24',veh:'Iveco Daily',tipo:'Diesel',valor:318.40,lit:51.4,rc:1},
+    {id:'s2',km:150610,d:'2026-10-20',veh:'Iveco Daily',tipo:'Diesel',valor:296.80,lit:48.0,rc:1},
+    {id:'s3',km:150020,d:'2026-10-15',veh:'Iveco Daily',tipo:'Diesel',valor:341.20,lit:55.0,rc:2},
+    {id:'s4',km:149350,d:'2026-10-09',veh:'Iveco Daily',tipo:'Diesel',valor:287.60,lit:46.4,rc:1},
+    {id:'s5',km:148790,d:'2026-10-03',veh:'Iveco Daily',tipo:'Diesel',valor:304.50,lit:49.0,rc:1}
   ];
   var fotos={};   /* id -> [dataURL]; só na sessão (não cabe no localStorage) */
 
@@ -55,6 +55,9 @@
       +'<select class="sup-select" id="abTipo"><option value="" disabled selected>Selecione o combustível</option>'+TIPOS.map(function(t){ return '<option>'+t+'</option>'; }).join('')+'</select>'
       +'<p class="in-label field-gap">Veículo <span class="req">*</span></p>'
       +'<select class="sup-select" id="abVeh">'+VEICULOS.map(function(v){ return '<option>'+v+'</option>'; }).join('')+'</select>'
+      +'<p class="in-label field-gap" id="abKmL">Km do veículo <span class="req">*</span></p>'
+      +'<input class="txt" id="abKm" inputmode="numeric" placeholder="Ex: 150.946" autocomplete="off">'
+      +'<p class="in-err" id="abKmE" hidden></p>'
       +'<p class="in-label field-gap">Data do abastecimento <span class="req">*</span></p>'
       +'<div class="ab-date"><div class="ab-date-v" aria-hidden="true"><span id="abDataT"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>'
       +'<input type="date" id="abData" max="'+TODAY+'" aria-label="Data do abastecimento"></div>'
@@ -77,6 +80,7 @@
     $('abTipo').addEventListener('change',function(){ st.tipo=this.value; valida(); });
     $('abValor').addEventListener('input',function(){ var d=this.value.replace(/\D/g,''); this.value=d?(parseInt(d,10)/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):''; valida(); });
     $('abLit').addEventListener('input',function(){ var v=this.value.replace(/[^\d,]/g,''), i=v.indexOf(','); if(i>=0) v=v.slice(0,i+1)+v.slice(i+1).replace(/,/g,'').slice(0,2); this.value=v; valida(); });
+    $('abKm').addEventListener('input',function(){ this.value=this.value.replace(/\D/g,'').replace(/\B(?=(\d{3})+(?!\d))/g,'.'); valida(); });
     $('abData').addEventListener('input',function(){ dataTxt(); valida(); }); $('abData').addEventListener('change',function(){ dataTxt(); valida(); }); $('abVeh').addEventListener('change',valida);
     $('abSave').addEventListener('click',salvar);
     $('abDel').addEventListener('click',function(){
@@ -97,13 +101,24 @@
     [].forEach.call(g.querySelectorAll('[data-rm]'),function(b){ b.addEventListener('click',function(){ st.fotos.splice(+b.getAttribute('data-rm'),1); renderFotos(); valida(); }); });
     document.getElementById('abBig').hidden=st.fotos.length>0; document.getElementById('abMore').hidden=st.fotos.length===0;
   }
+  function kmInt(v){ return parseInt(String(v||'').replace(/\D/g,''),10); }
+  /* o km não pode ser menor que o do último abastecimento do mesmo veículo (até a data informada) */
+  function kmMinimo(){
+    var veh=document.getElementById('abVeh').value, d=document.getElementById('abData').value, m=0;
+    read().forEach(function(x){ if(x.id!==st.id && x.veh===veh && x.km && (!d||x.d<=d) && x.km>m) m=x.km; });
+    return m;
+  }
   function valida(){
-    var ok=st.fotos.length>0 && st.tipo && num(document.getElementById('abValor').value)>0 && num(document.getElementById('abLit').value)>0 && document.getElementById('abData').value && document.getElementById('abVeh').value;
+    var km=kmInt(document.getElementById('abKm').value), min=kmMinimo(), kmBaixo=!isNaN(km) && km>0 && km<min;
+    var ke=document.getElementById('abKmE'), kin=document.getElementById('abKm');
+    ke.hidden=!kmBaixo; kin.classList.toggle('err',kmBaixo);
+    if(kmBaixo) ke.textContent='Menor que o último registrado ('+min.toLocaleString('pt-BR')+' km)';
+    var ok=!isNaN(km) && km>0 && !kmBaixo && st.fotos.length>0 && st.tipo && num(document.getElementById('abValor').value)>0 && num(document.getElementById('abLit').value)>0 && document.getElementById('abData').value && document.getElementById('abVeh').value;
     document.getElementById('abSave').disabled=!ok;
   }
   function salvar(){
     var $=function(i){ return document.getElementById(i); };
-    var e={id:st.id||('a'+Date.now()),d:$('abData').value,veh:$('abVeh').value,tipo:st.tipo,valor:num($('abValor').value),lit:num($('abLit').value),rc:st.fotos.length};
+    var e={id:st.id||('a'+Date.now()),d:$('abData').value,veh:$('abVeh').value,km:kmInt($('abKm').value),tipo:st.tipo,valor:num($('abValor').value),lit:num($('abLit').value),rc:st.fotos.length};
     var a=read(), i=-1; a.forEach(function(x,k){ if(x.id===e.id) i=k; });
     if(i>=0) a[i]=e; else a.push(e);
     write(a); fotos[e.id]=st.fotos.filter(Boolean);
@@ -121,7 +136,7 @@
     $('abSub').textContent='Fotografe o recibo e confira os dados';
     $('abValor').value=e?e.valor.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):'';
     $('abLit').value=e?String(e.lit).replace('.',','):'';
-    $('abData').value=e?e.d:TODAY; dataTxt(); $('abVeh').value=e?e.veh:veiculoPadrao();
+    $('abKm').value=e&&e.km?e.km.toLocaleString('pt-BR'):''; $('abData').value=e?e.d:TODAY; dataTxt(); $('abVeh').value=e?e.veh:veiculoPadrao();
     var del=$('abDel'); del.hidden=!e; del.classList.remove('arm'); document.getElementById('abDelT').textContent='Excluir abastecimento';
     marcaTipo(); renderFotos(); valida();
     wrap.classList.add('open'); wrap.querySelector('.sheet').scrollTop=0;

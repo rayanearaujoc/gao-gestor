@@ -69,15 +69,16 @@
       return '<tr class="clickable" data-id="'+e.id+'">'
         +'<td class="data" data-label="Data">'+A.dmy(e.d)+'</td>'
         +'<td class="rota" data-label="Veículo"><b>'+e.veh+'</b></td>'
+        +'<td class="num" data-label="Km">'+(e.km?e.km.toLocaleString('pt-BR'):'–')+'</td>'
         +'<td class="num" data-label="Combustível">'+e.tipo+'</td>'
         +'<td class="num" data-label="Litros">'+A.lit(e.lit)+'</td>'
         +'<td class="num" data-label="Valor">'+A.brl(e.valor)+'</td>'
                 +'<td class="acts" data-label="Ações"><button type="button" class="act-eye" aria-label="Editar abastecimento">'+ICO_PEN+'</button></td></tr>'; }).join('');
     var list=rows.map(function(e){
       return '<div class="trip-row clickable" data-id="'+e.id+'"><div class="tr-main"><div class="tr-rota">'+e.veh+'</div>'
-        +'<div class="tr-sub">'+A.dmy(e.d)+'<span class="gk-sep"></span>'+e.tipo+'<span class="gk-sep"></span>'+A.lit(e.lit)+'</div></div>'
+        +'<div class="tr-sub">'+A.dmy(e.d)+'<span class="gk-sep"></span>'+e.tipo+'<span class="gk-sep"></span>'+A.lit(e.lit)+(e.km?'<span class="gk-sep"></span>'+e.km.toLocaleString('pt-BR')+' km':'')+'</div></div>'
         +'<div class="tr-end"><span class="tr-v">'+A.brl(e.valor)+'</span></div>'+CHEV+'</div>'; }).join('');
-    area.innerHTML='<div class="tbl-wrap"><div class="tbl-scroll"><table class="htbl"><thead><tr><th>Data</th><th>Veículo</th><th class="r">Combustível</th><th class="r">Litros</th><th class="r">Valor</th><th class="acts">Ações</th></tr></thead><tbody>'+body+'</tbody></table></div></div><div class="trip-list">'+list+'</div>';
+    area.innerHTML='<div class="tbl-wrap"><div class="tbl-scroll"><table class="htbl"><thead><tr><th>Data</th><th>Veículo</th><th class="r">Km</th><th class="r">Combustível</th><th class="r">Litros</th><th class="r">Valor</th><th class="acts">Ações</th></tr></thead><tbody>'+body+'</tbody></table></div></div><div class="trip-list">'+list+'</div>';
     [].forEach.call(area.querySelectorAll('[data-id]'),function(r){ r.addEventListener('click',function(){
       var id=r.getAttribute('data-id'), e=A.list().filter(function(x){ return x.id===id; })[0]; if(e) A.open({entry:e,onSave:render,onDelete:render}); }); });
   }

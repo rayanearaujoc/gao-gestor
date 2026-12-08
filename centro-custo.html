@@ -680,7 +680,7 @@ button.dm-c:hover,button.dm-c:focus-visible{background:var(--row);outline:none}
       add({cat:'Pedágio',sub:'Tag de pedágio',vi:vi,data:dia(m,15),por:GESTOR,rec:'Todo mês',val:Math.round((v.t==='Caminhão'?260:140)*(1+((vi+m)%4)/10)*100)/100});
       if(m%2===vi%2) add({cat:'Lavagem',sub:'Lavagem completa',vi:vi,data:dia(m,20),por:GESTOR,val:v.t==='Caminhão'?120:80});
       /* manutenção, pelo km acumulado */
-      if((m+vi)%3===0) add({cat:'Manutenção',sub:'Óleo e filtros',vi:vi,data:dia(m,12),por:GESTOR,val:v.t==='Caminhão'?690:420,km:41200+vi*5300+m*3000});
+      if((m+vi)%3===0) add({cat:'Manutenção',sub:'Óleo e filtros',vi:vi,data:dia(m,12),por:GESTOR,val:v.t==='Caminhão'?690:420,km:41200+vi*5300+m*2000});
       if((m+vi)%5===2) add({cat:'Manutenção',sub:'Revisão preventiva',vi:vi,data:dia(m,18),por:GESTOR,val:v.t==='Caminhão'?1850:1180});
       if(v.p==='OLK-9B13'&&(m===1||m===4)) add({cat:'Manutenção',sub:'Freios',vi:vi,data:dia(m,8),por:GESTOR,val:m===1?1460:1980});
       if(v.p==='OLK-9B13'&&m===2) add({cat:'Manutenção',sub:'Motor e câmbio',vi:vi,data:dia(m,22),por:GESTOR,val:4350});
@@ -699,6 +699,11 @@ button.dm-c:hover,button.dm-c:focus-visible{background:var(--row);outline:none}
   var RK={}; TR.forEach(function(t){ var k=t.rota+'|'+t.m; RK[k]=(RK[k]||0)+t.km; });
   TR.forEach(function(t){ var f=t.km/RK[t.rota+'|'+t.m]; t.via=VM(t.rota,t.m)*f; t.par=PPV[t.rota]*t.via; });
   D.sort(function(a,b){ return a.data<b.data?1:(a.data>b.data?-1:b.id-a.id); });
+  /* abastecimentos do app: o motorista informa o km do veículo; daí vêm o km rodado desde o anterior e o consumo */
+  VEI.forEach(function(v,vi){ var odo=40700+vi*5300, prev=null;
+    D.filter(function(d){ return d.app&&d.vi===vi; }).reverse().forEach(function(d){
+      var adv=Math.round(d.lit*v.kml*DRV[d.por]*(1+((d.id%5)-2)*.03)); odo+=adv; d.km=odo;
+      if(prev){ d.rod=adv; d.kml=adv/d.lit; } prev=d; }); });
   /* manutenção: parte de mão de obra por tipo de serviço; o resto são peças */
   var MOP={'Óleo e filtros':.3,'Revisão preventiva':.45,'Freios':.35,'Motor e câmbio':.4,'Elétrica e bateria':.5};
   D.forEach(function(d){ if(d.cat==='Manutenção'){ d.mo=Math.round(d.val*(MOP[d.sub]||.4)*100)/100; d.pc=Math.round((d.val-d.mo)*100)/100; } });
@@ -1095,7 +1100,7 @@ button.dm-c:hover,button.dm-c:focus-visible{background:var(--row);outline:none}
     $('vT').textContent=t;
     var R=[['Categoria',d.cat],['Veículo',vl(VEI[d.vi])],['Valor','<b>'+brl(d.val)+'</b>'],['Data',fdata(d.data)]];
     if(d.mo!=null){ R.splice(3,0,['Mão de obra',brl(d.mo)],['Peças',brl(d.pc)]); }
-    if(d.lit) R.push(['Litros',num(d.lit,1)+' l']); if(d.km) R.push(['Km do veículo',num(d.km)+' km']);
+    if(d.lit) R.push(['Litros',num(d.lit,1)+' l']); if(d.km) R.push(['Km do veículo',num(d.km)+' km']); if(d.rod) R.push(['Rodou desde o anterior',num(d.rod)+' km'],['Consumo',num(d.kml,1)+' km/L']);
     R.push(['Lançamento',d.rec?(d.pausa?'Recorrente ('+d.rec.toLowerCase()+'), pausada':'Recorrente, '+d.rec.toLowerCase()):'Única']);
     R.push(['Lançada por',d.por+(d.app?', pelo app do motorista':'')]);
     R.push(['Recibos',d.app&&d.rc?Array.apply(null,Array(d.rc)).map(function(x,i){ return '<a class="gk-link rb-rc" href="#" data-n="'+(i+1)+'">Recibo '+(i+1)+'</a>'; }).join(', '):'<span class="gk-muted">Sem anexo</span>']);
