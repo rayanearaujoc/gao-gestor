@@ -62,15 +62,16 @@
   function ini(n){ var p=n.split(' ').filter(function(x){ return x&&!/^(de|da|do|das|dos|e)$/i.test(x); }); return (p.length>1?p[0][0]+p[1][0]:n.slice(0,2)).toUpperCase(); }
   function pad(n){ return (n<10?'0':'')+n; }
   function hm(min){ return pad(Math.floor(min/60))+':'+pad(min%60); }
-  /* textos exatamente como no documento "Fluxo de mensagens WhatsApp (Z-API)". Só duas mensagens saem pelo número da GAO:
+  /* textos exatamente como no documento "Fluxo de mensagens WhatsApp (Z-API)". Só duas mensagens saem pelo número da GAO (cada uma é enviada uma única vez por cliente e viagem, sem reenvio):
      "a caminho" e o desfecho (entrega concluída, não foi possível entregar ou, no acidente, entrega reagendada).
      O "cheguei" sai do celular do motorista (link wa.me), não passa pelo sistema e por isso não aparece aqui. */
   var MOTIVOS=['não havia ninguém no local para receber a remessa.','a remessa foi recusada no momento da entrega.','o local estava fechado ou sem acesso no horário da entrega.'];
   var MOTIVOS_C=['não havia ninguém no local para entregar as peças.','as peças não estavam prontas para a coleta.','o local estava fechado ou sem acesso no horário da coleta.'];
+  var LINKA=function(c){ return '<span class="gk-wa-l">gao.app/a/'+c.cod+'</span>'; };
   var LINK=function(c){ return '<span class="gk-wa-l">gao.app/c/'+c.cod+'</span>'; };
   /* o texto muda conforme o tipo da parada: Entrega, Entrega e coleta (a mais comum) ou só Coleta */
   var TXT={
-    'A caminho':function(c){ return 'Olá, '+c.cli+'! O motorista '+c.mot+', da GAO, está a caminho de vocês e em breve chega ao endereço. GAO Logística'; },
+    'A caminho':function(c){ return 'Olá, '+c.cli+'! O motorista '+c.mot+', da GAO, está a caminho de vocês e em breve chega ao endereço. Acompanhe pelo link: '+LINKA(c)+' GAO Logística'; },
     'Entrega concluída':function(c){ return 'Entrega concluída! '+c.cli+', seu enxoval limpo foi entregue'+(c.tipo==='Entrega e coleta'?' e a coleta foi realizada':'')+' hoje ('+c.data+') por '+c.mot+'. O comprovante com as fotos e os itens está aqui: '+LINK(c)+' Obrigado por confiar na GAO.'; },
     'Não foi possível entregar':function(c){ return 'Olá, '+c.cli+'. Infelizmente não foi possível concluir a entrega do seu enxoval hoje ('+c.data+'). Motivo: '+MOTIVOS[c.k%3]+' Nossa equipe já foi avisada e vai entrar em contato para reagendar. GAO Logística'; },
     'Atendimento reagendado':function(c){ return 'Olá, '+c.cli+'. Tivemos um imprevisto com o nosso veículo durante a rota de hoje ('+c.data+') e, por segurança, o atendimento a vocês precisará ser reagendado. Pedimos desculpas pelo transtorno. Nossa equipe já vai entrar em contato para remarcar. GAO Logística'; },

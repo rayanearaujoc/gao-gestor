@@ -73,6 +73,35 @@
   </div>
 </div>
 
+<!-- REPORTAR PROBLEMA NA COLETA -->
+<div class="sheet-wrap" id="reportWrap">
+  <div class="sheet">
+    <div class="sheet-top">
+      <div class="ico bad"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg></div>
+      <button class="sheet-x" id="closeReport" aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div id="reportForm">
+      <h2>Reportar um problema</h2>
+      <p class="sub">Problema com a coleta</p>
+      <p class="f-label">Qual o motivo? <span class="req">*</span></p>
+      <select class="sel-field" id="reportSelect">
+        <option value="">Selecione o motivo</option>
+        <option value="ausente">Cliente ausente</option>
+        <option value="nao-pronta">Peças não estavam prontas</option>
+        <option value="sem-acesso">Endereço sem acesso / fechado</option>
+        <option value="acidente">Acidente com o caminhão</option>
+      </select>
+      <p class="report-note" id="reportNote" hidden></p>
+      <button class="cta" id="reportBtn" disabled>Registrar problema</button>
+    </div>
+    <div id="reportSuccess" hidden>
+      <div class="success"><div class="ring"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h3>Problema registrado</h3><p>Esta coleta não será registrada.</p>
+        <div class="notified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7A8.38 8.38 0 0 1 12.5 3 8.38 8.38 0 0 1 21 11.5z"/></svg><span>O cliente foi avisado no WhatsApp sobre o motivo.</span></div></div>
+    </div>
+  </div>
+</div>
+
 <!-- viagem concluída (placeholder do próximo passo) -->
 <div class="sheet-wrap" id="okWrap">
   <div class="sheet" style="text-align:center">
@@ -106,16 +135,20 @@
   const regData=registradas.map(x=>({name:x.client, id:x.id, lastDelivery:(x.client in TODAY_DELIVERY?TODAY_DELIVERY[x.client]:null), regQty:x.gaiolas||0, isReg:true}));
   const data=base.concat(regData);
 
+  const MSG_CHEGUEI='Olá! Aqui é o Ronaldo Araújo, da GAO. Cheguei para fazer a coleta do enxoval usado de vocês. Pode me orientar onde buscar e com quem falo? Obrigado!';
+  const WA_CHEGUEI='https://wa.me/?text='+encodeURIComponent(MSG_CHEGUEI);
   let orders=[];
   const ordersEl=document.getElementById('orders');
   const goBtn=document.getElementById('goBtn');
 
   function build(){
-    orders=data.map(o=>({...o, done:false, qty:(o.isReg?(o.regQty||0):0), setor:'', photos:[]}));
+    orders=data.map(o=>({...o, done:false, failed:false, failReason:null, qty:(o.isReg?(o.regQty||0):0), setor:'', photos:[]}));
     ordersEl.innerHTML=orders.map((o,i)=>orderHTML(o,i)).join('');
     orders.forEach((o,i)=>{
       ordersEl.querySelector(`[data-confirmopen="${i}"]`).addEventListener('click',()=>{ if(geoBlocked())return; openConfirm(i); });
       ordersEl.querySelector(`[data-revise="${i}"]`).addEventListener('click',()=>openConfirm(i));
+      ordersEl.querySelector(`[data-report="${i}"]`).addEventListener('click',()=>openReport(i));
+      ordersEl.querySelector(`[data-undofail="${i}"]`).addEventListener('click',()=>undoFail(i));
     });
     syncAll();
   }
@@ -128,22 +161,35 @@
         <span class="order-id">${o.id}</span>
       </div>
       <div class="order-pad">
+        <div class="arrive-note" data-arrive="${i}">
+          <div class="an-tx"><b>Avise que você chegou</b><span>Envie a mensagem antes de recolher as gaiolas.</span></div>
+          <a class="an-btn" href="${WA_CHEGUEI}" target="_blank" rel="noopener"><img class="an-wa" src="static/img/whatsapp.svg" alt="">Avisar cliente</a>
+        </div>
         <button class="btn primary" data-confirmopen="${i}">Confirmar coleta ${CHKW}</button>
         <button class="btn-revise" data-revise="${i}" hidden>Revisar coleta</button>
+        <button class="link-report" data-report="${i}">Reportar um problema</button>
+        <div class="reported-note" data-analise="${i}" hidden>
+          <span class="rn-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg> <b data-analbl="${i}">Não coletada</b></span>
+          <button class="undo-report" data-undofail="${i}">Desfazer</button>
+        </div>
       </div>
     </div>`;
   }
   function syncAll(){
     orders.forEach((o,i)=>{
       const el=ordersEl.querySelector(`[data-order="${i}"]`);
-      el.classList.toggle('done',o.done);
+      el.classList.toggle('done',o.done||o.failed); el.classList.toggle('is-fail',o.failed);
       const chip=el.querySelector(`[data-chip="${i}"]`);
-      chip.className='chip '+(o.done?'load':'pend');
-      chip.innerHTML=o.done?`${CHKW} Coletado`:'Pendente';
-      el.querySelector(`[data-confirmopen="${i}"]`).hidden=o.done;
-      el.querySelector(`[data-revise="${i}"]`).hidden=!o.done;
+      chip.className='chip '+(o.failed?'nao':(o.done?'load':'pend'));
+      chip.innerHTML=o.failed?'Não coletada':(o.done?`${CHKW} Coletado`:'Pendente');
+      const _arr=el.querySelector(`[data-arrive="${i}"]`); if(_arr) _arr.hidden=o.done||o.failed;
+      el.querySelector(`[data-confirmopen="${i}"]`).hidden=o.done||o.failed;
+      el.querySelector(`[data-revise="${i}"]`).hidden=!o.done||o.failed;
+      el.querySelector(`[data-report="${i}"]`).hidden=o.done||o.failed;
+      const an=el.querySelector(`[data-analise="${i}"]`); if(an) an.hidden=!o.failed;
+      if(o.failed){ const lbl=el.querySelector(`[data-analbl="${i}"]`); if(lbl) lbl.textContent=o.failReason||'Não coletada'; }
     });
-    const allDone=orders.length>0 && orders.every(o=>o.done);
+    const allDone=orders.length>0 && orders.every(o=>o.done||o.failed);
     goBtn.disabled=!allDone; goBtn.classList.toggle('ready',allDone);
   }
 
@@ -213,6 +259,43 @@
       if(t)t.scrollIntoView({behavior:'smooth',block:'center'});
     },1500);
   });
+
+
+  /* ---------- REPORTAR PROBLEMA (coleta não realizada; a parada sai da lista) ---------- */
+  const reportWrap=document.getElementById('reportWrap'), reportSelect=document.getElementById('reportSelect'), reportBtn=document.getElementById('reportBtn');
+  const FAIL_LABELS={ausente:'Cliente ausente','nao-pronta':'Peças não estavam prontas','sem-acesso':'Endereço sem acesso / fechado'};
+  const NOTE_NOCOL='Isto não conta como coleta. A parada sai da sua lista.';
+  const NOTE_ACIDENTE='Isto encerra a viagem. As paradas restantes não serão realizadas e você vai registrar o acidente.';
+  let reportIdx=0;
+  function openReport(i){ reportIdx=i; reportSelect.value=''; document.getElementById('reportForm').hidden=false; document.getElementById('reportSuccess').hidden=true; renderReport(); reportWrap.classList.add('open'); }
+  function renderReport(){
+    const v=reportSelect.value, note=document.getElementById('reportNote');
+    note.hidden=!v; if(v) note.textContent = v==='acidente' ? NOTE_ACIDENTE : NOTE_NOCOL;
+    reportBtn.textContent = v==='acidente' ? 'Registrar acidente' : 'Registrar problema';
+    reportBtn.disabled=!v;
+  }
+  reportSelect.addEventListener('change',renderReport);
+  function persistFail(o){ try{
+    var d=new Date(), hora=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+    var entry={name:o.name, qty:0, failed:true, failReason:o.failReason, hora:hora, foto:null};
+    var list=(window.GAO&&GAO.load&&GAO.load('gao_coletas'))||[]; var ix=list.findIndex(function(x){return x.name===entry.name;}); if(ix>=0)list[ix]=entry; else list.push(entry); GAO.save&&GAO.save('gao_coletas',list);
+  }catch(e){} }
+  function removeColeta(name){ try{ var list=(window.GAO&&GAO.load&&GAO.load('gao_coletas'))||[]; list=list.filter(function(x){return x.name!==name;}); GAO.save&&GAO.save('gao_coletas',list); }catch(e){} }
+  function undoFail(i){ const o=orders[i]; o.failed=false; o.failReason=null; removeColeta(o.name); syncAll(); }
+  reportBtn.addEventListener('click',()=>{
+    const v=reportSelect.value, o=orders[reportIdx];
+    if(v==='acidente'){
+      orders.forEach(function(x){ if(!x.done && !x.failed){ x.failed=true; x.failReason='Viagem encerrada por acidente'; persistFail(x); } });
+      try{ if(window.GAO&&GAO.setTrip){ var t=(GAO.getTrip&&GAO.getTrip())||{route:0}; t.step='acidente'; GAO.setTrip(t); } }catch(e){}
+      window.location.href='acidente.html'; return;
+    }
+    o.failed=true; o.failReason=FAIL_LABELS[v]||'Não coletada'; persistFail(o); syncAll();
+    document.getElementById('reportForm').hidden=true; document.getElementById('reportSuccess').hidden=false;
+    if(navigator.vibrate)navigator.vibrate(50);
+    setTimeout(()=>reportWrap.classList.remove('open'),1500);
+  });
+  document.getElementById('closeReport').addEventListener('click',()=>reportWrap.classList.remove('open'));
+  reportWrap.addEventListener('click',e=>{if(e.target===reportWrap)reportWrap.classList.remove('open');});
 
   /* ---------- GPS simulado + geofence (raio de 2 km) ---------- */
   const geoChip=document.getElementById('geoChip'), toast=document.getElementById('toast'), toastMsg=document.getElementById('toastMsg');

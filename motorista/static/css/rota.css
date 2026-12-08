@@ -63,3 +63,8 @@
 .wa-count{font-size:12px;color:var(--muted);text-align:center;margin:12px 0 0}
 .avisar-sheet .av-go{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:14px}
 
+
+/* aviso do gatilho da mensagem automática (Z-API) acima do botão de iniciar */
+.trigger-note{display:flex;align-items:flex-start;gap:8px;margin:0 0 10px;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.trigger-note svg{flex:none;margin-top:1px;color:var(--primary)}
+.trigger-note a{color:var(--primary);font-weight:600;text-decoration:none;white-space:nowrap}

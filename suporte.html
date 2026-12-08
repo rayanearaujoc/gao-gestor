@@ -144,6 +144,7 @@
     $('hDone').innerHTML='<div class="gk-done-ic"><i data-lucide="check" class="gk-ic"></i></div><h3 class="gk-h2">Pedido enviado</h3><p>Recebemos sua mensagem sobre <b>'+sel.t.toLowerCase()+'</b>. Nossa equipe responde por e-mail em até 1 dia útil.</p><div class="gk-caption">Protocolo '+p+'</div><button class="gk-btn gk-btn-secondary" data-close="ovH">Fechar</button>';
     GK.icons();
   });
+  var pq=new URLSearchParams(location.search); if(pq.has('assunto')) abrir(pq.get('assunto')||null);
   GK.popovers(); render();
 })();
 </script>

@@ -61,15 +61,14 @@
   for(var i=0;i<N;i++){
     var d=new Date(2026,10,16-(N-1-i)), w=d.getDay();
     V.push(i>=N-13?fixo[i-(N-13)]:Math.max(3,base[w]+((i*37)%5)-2));
-    ENT.push(Math.round(V[i]*.85));
     RATE.push(Math.min(99,Math.max(91,95.2+2.2*Math.sin(i/2.3)+1.2*Math.cos(i/1.1)+(i>N-8?.6:0))));
-    LIB.push(Math.round(ENT[i]/(RATE[i]/100)));
+    LIB.push(V[i]); ENT.push(Math.round(V[i]*RATE[i]/100));
     K.push(Math.round((1.42+0.1*Math.sin(i/3.1)+0.06*Math.cos(i/1.7)+(i>N-30?(i-N+30)*0.0009:0))*100)/100); KMD.push(V[i]*27); CK.push(K[i]*KMD[i]); KL.push(Math.round((7.3+0.45*Math.sin(i*1.3)+0.3*Math.cos(i/2.1))*10)/10);
     MC.push(i%4===1?1:0); MV.push(i%4===1?VALS[i%3]:0);
   }
   function dt(i){ var d=new Date(2026,10,16-(N-1-i)); return WL[d.getDay()]+', '+d.getDate()+' de '+MES[d.getMonth()]; }
   function sum(A,a,b){ var s=0; for(var i=a;i<b;i++) s+=A[i]; return s; }
-  function agg(a,b){ var e=sum(ENT,a,b), l=sum(LIB,a,b); var wr=0; for(var q=a;q<b;q++) wr+=RATE[q]*ENT[q]; return {e:e,l:l,v:sum(V,a,b),rate:wr/e,k:sum(CK,a,b)/sum(KMD,a,b),kl:sum(KMD,a,b)/(function(){ var l=0; for(var q=a;q<b;q++) l+=KMD[q]/KL[q]; return l; })(),c:sum(CK,a,b),mc:sum(MC,a,b),mv:sum(MV,a,b)}; }
+  function agg(a,b){ var e=sum(ENT,a,b), l=sum(LIB,a,b); return {e:e,l:l,v:sum(V,a,b),rate:e/l*100,k:sum(CK,a,b)/sum(KMD,a,b),kl:sum(KMD,a,b)/(function(){ var l=0; for(var q=a;q<b;q++) l+=KMD[q]/KL[q]; return l; })(),c:sum(CK,a,b),mc:sum(MC,a,b),mv:sum(MV,a,b)}; }
   function delta(el,dv,txt,inv){ dv=Math.round(dv*10)/10; if(dv===0) txt=txt.replace(/^[+−]/,''); el.textContent=txt; el.className='gk-delta'+(dv===0?'':((dv>0)!==!!inv?' is-up':' is-down')); }
   function lbl(j,n){ var st=n<=31?5:(n<=62?10:15); return n<=7?W[new Date(2026,10,16-(N-1-j)).getDay()]:((N-1-j)%st===0?String(new Date(2026,10,16-(N-1-j)).getDate()):''); }
   function desenha(a,b){

@@ -307,7 +307,7 @@ textarea:focus{border-color:var(--primary);box-shadow:none}
 </main>
 
 <div class="proto"><select id="st" aria-label="Estado da página (só do protótipo)">
-  <option value="caminho">A caminho</option><option value="socoleta">A caminho, só coleta (sem status)</option><option value="chegando">Chegando</option><option value="chegou">Chegou</option><option value="entregue">Entregue</option><option value="semposicao">Sem posição</option><option value="expirado">Link expirado</option>
+  <option value="caminho">A caminho</option><option value="socoleta">Coleta: a caminho</option><option value="coletachegando">Coleta: chegando</option><option value="coletachegou">Coleta: chegou</option><option value="coletada">Coleta: coletada</option><option value="entregacoleta">Entrega e coleta: coleta a fazer</option><option value="entregacoletada">Entrega e coleta: coletada</option><option value="chegando">Chegando</option><option value="chegou">Chegou</option><option value="entregue">Entregue</option><option value="semposicao">Sem posição</option><option value="expirado">Link expirado</option>
 </select></div>
 
 <script src="static/vendor/leaflet.js"></script>
@@ -321,6 +321,10 @@ var PIN='<svg class="pin" viewBox="0 0 34 44"><path d="M17 1C8.7 1 2 7.5 2 15.6 
 /* ===== dados dos estados ===== */
 var S4=function(n,t){var L=[['Coletado','24/11 16:40'],['Higienizado','25/11 11:20'],['Carregado no caminhão','26/11 12:50'],['Saiu para entrega','26/11 13:12'],['Entregue','26/11 14:08'],['Comprovante','']];
   return L.map(function(x,i){return [i<n?'ok':(i===n?'now':'todo'),x[0],(t&&t[i]!==undefined)?t[i]:(i<=n?x[1]:'')]})};
+var C3=function(n,t){var L=[['Saiu para coleta','13:12'],['Coletado','14:08'],['Comprovante','']];
+  return L.map(function(x,i){return [i<n?'ok':(i===n?'now':'todo'),x[0],(t&&t[i]!==undefined)?t[i]:(i<=n?x[1]:'')]})};
+var EC=function(n,t){var L=[['Coletado','24/11 16:40'],['Higienizado','25/11 11:20'],['Carregado no caminhão','26/11 12:50'],['Saiu para entrega','26/11 13:12'],['Entregue','26/11 14:08'],['Coleta','26/11 15:30'],['Comprovante','']];
+  return L.map(function(x,i){return [i<n?'ok':(i===n?'now':'todo'),x[0],(t&&t[i]!==undefined)?t[i]:(i<=n?x[1]:'')]})};
 var STATES={
   caminho:{st:'A caminho',h:'O motorista está a caminho',sub:'2 paradas antes da sua',bar:55,p:.3,view:'route',steps:S4(3)},
   chegando:{call:true,st:'Chegando',h:'O motorista está chegando',sub:'Você é a próxima parada',bar:92,p:.965,view:'near',steps:S4(3)},
@@ -329,7 +333,12 @@ var STATES={
   previsao:{st:'A caminho',h:'Previsão entre 14:00 e 15:00',sub:'2 paradas antes da sua',bar:55,p:.3,view:'route',steps:S4(3)},
   atrasada:{st:'A caminho',warn:true,h:'Levando mais tempo que o previsto',sub:'O motorista segue a caminho.',p:.45,view:'route',steps:S4(3)},
   semposicao:{st:'A caminho',h:'O motorista está a caminho',sub:'2 paradas antes da sua',bar:55,p:.3,view:'route',stale:true,steps:S4(3)},
-  socoleta:{st:'A caminho',h:'O motorista está a caminho',sub:'2 paradas antes da sua',bar:55,p:.3,view:'route',noSteps:true,steps:[]},
+  socoleta:{coleta:true,st:'A caminho',h:'O motorista está a caminho',sub:'2 paradas antes da sua',bar:55,p:.3,view:'route',steps:C3(0)},
+  coletachegando:{coleta:true,call:true,st:'Chegando',h:'O motorista está chegando',sub:'Você é a próxima parada',bar:92,p:.965,view:'near',steps:C3(0)},
+  coletachegou:{coleta:true,st:'Chegou',ok:true,h:'O motorista chegou',sub:'Está no seu endereço',bar:100,call:true,p:.99,view:'near',steps:C3(1,{1:'Chegou 14:03'})},
+  entregacoleta:{lbl:'Status do atendimento',hd:'Atendimento em',st:'Entregue',ok:true,h:'Entrega concluída',sub:'A coleta será feita nesta viagem.',p:1,view:'dest',hideTruck:true,delivered:true,steps:EC(5,{5:'Aguardando'})},
+  entregacoletada:{lbl:'Status do atendimento',hd:'Atendimento em',st:'Coletada',ok:true,h:'Coleta concluída',sub:'O comprovante chega pelo WhatsApp em breve.',p:1,view:'dest',hideTruck:true,delivered:true,steps:EC(6,{6:'Em preparação'})},
+  coletada:{coleta:true,st:'Coletada',ok:true,h:'Coleta concluída',sub:'O comprovante chega pelo WhatsApp em breve.',p:1,view:'dest',hideTruck:true,delivered:true,steps:C3(2,{2:'Em preparação'})},
   expirado:{}
 };
 
@@ -388,6 +397,8 @@ function render(k){
   $('h1').textContent=s.h;$('sub').textContent=s.sub;
   $('rb').style.display=s.call?'flex':'none';$('rcp').style.display=s.rcp?'flex':'none';
   $('stp').style.display=s.noSteps?'none':'';
+  $('stpH').firstChild.nodeValue=s.lbl||(s.coleta?'Status da coleta':'Status da entrega');
+  document.querySelector('.p-head small').textContent=s.hd||(s.coleta?'Coleta em':'Entrega para');
   $('steps').innerHTML=s.steps.map(function(r){return '<div class="sp '+r[0]+'"><span class="nd">'+(r[0]==='ok'?CHECK:'')+'</span><div class="tx"><b>'+r[1]+'</b><em>'+r[2]+'</em></div></div>'}).join('');
   $('notice').classList.toggle('on',!!s.stale);
   var tk=$('tkEl');if(tk){tk.classList.toggle('stale',!!s.stale);tk.style.display=s.hideTruck?'none':''}

@@ -78,7 +78,7 @@
     var cs={}; list.forEach(function(c){ cs[c.cli]=1; });
     document.getElementById('stT').textContent=list.length; document.getElementById('stC').textContent=Object.keys(cs).length;
     var total=list.length, pages=Math.max(1,Math.ceil(total/PAGE)); if(state.page>pages) state.page=pages;
-    var start=(state.page-1)*PAGE; shown=list.slice(start,start+PAGE);
+    cur=list; var start=(state.page-1)*PAGE; shown=list.slice(start,start+PAGE);
     tbody.innerHTML=shown.map(row).join('');
     var zero=COMP.length===0; empty.hidden=zero||total>0; tbody.closest('table').hidden=total===0;
     GK.firstUse(zero,{icon:'file-check',title:'Nenhum comprovante ainda',text:'Os comprovantes aparecem aqui conforme os motoristas entregam e coletam.'});
@@ -92,10 +92,11 @@
     contagem(); GK.icons();
   }
   function ids(){ return Object.keys(sel).filter(function(k){ return sel[k]; }); }
-  function sels(){ return COMP.filter(function(c){ return sel[c.id]; }); }
+  var cur=[];
+  function sels(){ return cur.filter(function(c){ return sel[c.id]; }); }
   function contagem(){
     var ch=sels(), n=ch.length, un={}; ch.forEach(function(c){ un[c.cli]=1; }); var mult=Object.keys(un).length>1;
-    document.getElementById('btnEnviar').disabled=!n||mult; var sc=document.getElementById('selCount'); sc.hidden=!n; sc.textContent=n+(n===1?' selecionado':' selecionados')+(mult?' · de um só cliente':'');
+    document.getElementById('btnEnviar').disabled=!n||mult; var sc=document.getElementById('selCount'); sc.hidden=!n; sc.textContent=mult?'Selecione comprovantes de um só cliente':n+(n===1?' selecionado':' selecionados');
     var all=document.getElementById('selAll'), nv=shown.filter(function(c){ return sel[c.id]; }).length; all.checked=shown.length>0&&nv===shown.length; all.indeterminate=nv>0&&nv<shown.length;
   }
   document.getElementById('q').addEventListener('input',function(){ state.q=this.value.toLowerCase().trim(); state.page=1; apply(); });

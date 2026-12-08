@@ -207,6 +207,7 @@
     entregas = sEnt.map(entFromSaved);
     var base = entregas.length;
     coletas = (Array.isArray(sCol)?sCol:[]).map(function(e,i){
+      if(e.failed) return {c:base+i, name:e.name, failed:true, total:0, failReason:e.failReason||'', failText:'', hora:e.hora||'', q:0, ocorrencias:[]};
       return {c:base+i, name:e.name, q:(e.qty||0), setor:e.setor||'—', hora:e.hora||'', foto:e.foto||null, ocorrencias:[]};
     });
     var ck=sload('gao_checkin'); veiculoOcc=[];
