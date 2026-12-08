@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GAO – Design System</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<script>try{if(JSON.parse(localStorage.getItem('gao_theme')||'null')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="stylesheet" href="../static/css/kit.css">
+<link rel="stylesheet" href="ds.css">
+</head>
+<body>
+<div class="ds">
+  <aside class="ds-side" id="dsSide">
+    <a class="ds-brand" href="#topo"><span class="ds-brand-m"><img src="../static/img/flor.svg" alt=""></span><span><b>GAO</b><small>Design System</small></span></a>
+    <div class="gk-input-wrap ds-search"><i data-ic="search" class="gk-ic"></i><input class="gk-input" id="dsQ" type="search" placeholder="Pesquisar componente" autocomplete="off" aria-label="Pesquisar componente"></div>
+    <nav class="ds-nav" id="dsNav" aria-label="Seções"></nav>
+    <div class="ds-side-foot">
+      <button class="ds-foot-btn" id="dsTheme" type="button"><i data-ic="moon" class="gk-ic"></i><span>Modo escuro</span></button>
+      <a class="ds-foot-btn" href="../inicio.html"><i data-ic="chevron-left" class="gk-ic"></i><span>Voltar para a plataforma</span></a>
+    </div>
+  </aside>
+  <div class="ds-scrim" id="dsScrim" hidden></div>
+  <div style="min-width:0">
+    <div class="ds-bar"><button class="gk-btn gk-btn-secondary gk-btn-icon gk-btn-sm" id="dsMenu" type="button" aria-label="Abrir menu"><i data-ic="layout-grid" class="gk-ic"></i></button><b>GAO – Design System</b></div>
+    <main class="ds-main" id="topo"><div class="ds-wrap" id="dsRoot"></div></main>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.60.0/dist/umd/lucide.min.js"></script>
+<script src="../static/js/kit-icons.js"></script>
+<script src="../static/js/kit-ui.js"></script>
+<script src="ds-tokens.js"></script>
+<script src="ds-snips.js"></script>
+<script src="ds.js"></script>
+</body>
+</html>
