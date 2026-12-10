@@ -167,7 +167,7 @@ textarea.f-area::placeholder{color:var(--ph)}
 
 /* escolha de clientes (entre a confirmação do veículo e o check-in) */
 .cl-card{display:block;width:100%;text-align:left;font-family:inherit;color:var(--fg);background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;cursor:pointer}
-.cl-card.sel{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 6%,var(--card))}
+.cl-card.sel{}   /* selecionado: fundo branco e borda iguais aos do não selecionado; quem marca é só o check azul (.cl-cb) */
 .cl-card.taken{cursor:default}
 .cl-card.taken .cl-head > :not(.cl-tag),.cl-card.taken .cl-rows{opacity:.55}
 .cl-head{display:flex;align-items:center;gap:12px}
@@ -186,7 +186,7 @@ textarea.f-area::placeholder{color:var(--ph)}
 .cl-tag{flex:none;font-size:11px;font-weight:600;border-radius:20px;padding:5px 12px;white-space:nowrap;background:var(--row);color:var(--muted)}
 .cl-cb{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;color:#fff}
 .cl-cb svg{width:13px;height:13px;display:none}
-.cl-card.sel .cl-cb{background:var(--primary);border-color:var(--primary)}
+.cl-card.sel .cl-cb{background:var(--primary);border-color:transparent}
 .cl-card.sel .cl-cb svg{display:block}
 .cta.cta-2{background:var(--card);color:var(--fg);border:1px solid var(--line);margin-top:10px}
 .cl-all{border:none;background:none;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--read);cursor:pointer;padding:4px 0}

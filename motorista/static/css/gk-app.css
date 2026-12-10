@@ -346,10 +346,10 @@ body.gao-crumb{padding-top:0}
 /* menu de etapas em abas, com ícone pequeno em cada etapa (substitui a linha de pontos) */
 .gao-flow{padding:0}
 .gf-track{align-items:stretch;gap:0}
-.gf-step{flex:none;flex-direction:row;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 14px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.gf-step{flex:none;flex-direction:row;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 14px;border-bottom:2px solid transparent;margin-bottom:0}
 .gf-step::after{display:none!important}
 .gf-mk{width:16px;height:16px;flex:none;border-radius:50%;display:grid;place-items:center;box-sizing:border-box;font-size:9.5px;font-weight:600;line-height:1;background:var(--card);color:var(--muted);border:1.5px solid var(--line)}
-.gf-track{overscroll-behavior-x:contain}   /* não dá para puxar o menu além das pontas */
+.gf-track{overflow-x:auto;overflow-y:hidden;overscroll-behavior:none;touch-action:pan-x}   /* o menu só rola na horizontal (nunca na vertical) e não dá para puxar além das pontas */
 .gf-step:first-child{margin-left:auto}.gf-step:last-child{margin-right:auto}   /* poucas etapas: ficam centralizadas; muitas: rolam sem deixar vão nas pontas */
 .gf-mk svg{width:8px;height:8px;fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
 .gf-step.done .gf-mk{background:var(--read);border-color:var(--read);color:#fff}
