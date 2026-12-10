@@ -166,7 +166,7 @@ textarea.f-area::placeholder{color:var(--ph)}
    o cabeçalho agora é só o breadcrumb, então não duplica a data na section-row */
 
 /* escolha de clientes (entre a confirmação do veículo e o check-in) */
-.cl-card{display:block;width:100%;text-align:left;font-family:inherit;color:var(--fg);background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;cursor:pointer}
+.cl-card{display:block;width:100%;text-align:left;font-family:inherit;color:var(--fg);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px;margin-bottom:18px;cursor:pointer}
 .cl-card.sel{}   /* selecionado: fundo branco e borda iguais aos do não selecionado; quem marca é só o check azul (.cl-cb) */
 .cl-card.taken{cursor:default}
 .cl-card.taken .cl-head > :not(.cl-tag),.cl-card.taken .cl-rows{opacity:.55}
