@@ -49,16 +49,37 @@
   function remove(k){ try{ localStorage.removeItem(k); }catch(e){} }
 
   // ----- stepper / mapa de orientação do fluxo (read-only) -----
-  var FLOW_KEYS   = ['checkin','carregamento','rota','entregas','coleta','checkout','resumo'];
-  var FLOW_LABELS = ['Check-in','Carregamento','Rota','Entregas','Coleta','Check-out','Resumo'];
-  var FLOW_HREF = {checkin:'index.html',rota:'rota.html',carregamento:'carregar.html',entregas:'entrega.html',coleta:'coleta-rota.html',checkout:'checkout.html',resumo:'resumo.html'};
-  function flowHTML(activeKey){
-    var cur = FLOW_KEYS.indexOf(activeKey); if(cur<0) cur=0;
-    var steps='';
+  var FLOW_KEYS   = ['clientes','inicio','checkin','carregamento','rota','entregas','coleta','checkout','resumo'];
+  var FLOW_LABELS = ['Clientes','Início','Check-in','Carregamento','Rota','Entregas','Coleta','Check-out','Resumo'];
+  var FLOW_HREF = {clientes:'index.html#clientes',inicio:'index.html#inicio',checkin:'index.html#checkin',rota:'rota.html',carregamento:'carregar.html',entregas:'entrega.html',coleta:'coleta-rota.html',checkout:'checkout.html',resumo:'resumo.html'};
+  /* NOTA PARA O DEV: o menu de etapas muda conforme as comandas escolhidas na "Escolha do cliente".
+     - nenhuma comanda de ENTREGA escolhida (rota só de coleta): somem Carregamento, Rota e Entregas
+     - nenhuma comanda de COLETA (nem existente, nem criada ao confirmar uma entrega): some a etapa Coleta
+     A regra lê gao_selecao (e gao_extras, as coletas criadas nas entregas); opt={entrega:bool,coleta:bool} força o resultado antes da seleção ser salva. */
+  function flowPlan(opt, activeKey){
+    var hasE=true, hasC=true;
+    if(opt && opt.entrega!=null){ hasE=!!opt.entrega; hasC=!!opt.coleta; }
+    else { try{
+      var sl=load('gao_selecao');
+      if(sl && sl.clientes && sl.clientes.length){ hasE=sl.clientes.some(function(c){return !!c.entrega;}); hasC=sl.clientes.some(function(c){return !!c.coleta;}); var ex=load('gao_extras')||[]; if(ex.length) hasC=true; }
+    }catch(e){} }
+    var keys=[], labels=[];
     for(var i=0;i<FLOW_KEYS.length;i++){
+      var k=FLOW_KEYS[i], hide=(!hasE && (k==='carregamento'||k==='rota'||k==='entregas')) || (!hasC && k==='coleta');
+      if(hide && k!==activeKey) continue;
+      keys.push(k); labels.push(FLOW_LABELS[i]);
+    }
+    return {keys:keys, labels:labels};
+  }
+  function flowHTML(activeKey, opt){
+    var plan=flowPlan(opt, activeKey), KEYS=plan.keys, LABELS=plan.labels;
+    var cur = KEYS.indexOf(activeKey); if(cur<0) cur=0;
+    var steps='';
+    for(var i=0;i<KEYS.length;i++){
       var cls = i<cur ? 'done' : (i===cur ? 'cur' : 'pending');
-      var inner = '<span class="gf-dotwrap"><span class="gf-d"></span></span><span class="gf-name">'+FLOW_LABELS[i]+'</span>';
-      if(i<cur){ steps += '<a class="gf-step '+cls+'" href="'+(FLOW_HREF[FLOW_KEYS[i]]||'#')+'">'+inner+'</a>'; }
+      var mk = i<cur ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>' : String(i+1);   /* concluída = check, as outras = número */
+      var inner = '<span class="gf-mk">'+mk+'</span><span class="gf-name">'+LABELS[i]+'</span>';
+      if(i<cur){ steps += '<a class="gf-step '+cls+'" href="'+(FLOW_HREF[KEYS[i]]||'#')+'">'+inner+'</a>'; }
       else { steps += '<div class="gf-step '+cls+'">'+inner+'</div>'; }
     }
     return '<div class="gf-track">'+steps+'</div>';
@@ -74,10 +95,27 @@
   function centerFlow(root){
     if(!root) return;
     var track=root.querySelector('.gf-track'), curEl=root.querySelector('.gf-step.cur');
-    if(track && curEl){ try{ track.scrollLeft = Math.max(0, curEl.offsetLeft - (track.clientWidth/2) + (curEl.offsetWidth/2)); }catch(e){} }
+    if(track && curEl){ try{ var tr=track.getBoundingClientRect(), cr=curEl.getBoundingClientRect(); track.scrollLeft += (cr.left+cr.width/2)-(tr.left+tr.width/2); }catch(e){} }   /* etapa atual no centro sempre que dá; nas pontas o menu não deixa vão (não dá para puxar além da primeira e da última) */
   }
-  function afterFlow(root){ centerFlow(root); if(root) enableDrag(root.querySelector('.gf-track')); }
-  function renderFlow(el, activeKey){ if(!el) return; el.innerHTML = flowHTML(activeKey); (window.requestAnimationFrame||setTimeout)(function(){ afterFlow(el); }, 0); }
+  function afterFlow(root){
+    if(!root) return;
+    var track=root.querySelector('.gf-track');
+    centerFlow(root); enableDrag(track);
+    /* se o menu foi montado com a tela ainda escondida (largura 0, ex.: view do check-in), centraliza assim que ela aparecer */
+    if(track && !track.clientWidth && window.ResizeObserver){
+      var ro=new ResizeObserver(function(){ if(track.clientWidth){ ro.disconnect(); centerFlow(root); } });
+      ro.observe(track);
+    }
+  }
+  function renderFlow(el, activeKey, opt){ if(!el) return; el.innerHTML = flowHTML(activeKey, opt); (window.requestAnimationFrame||setTimeout)(function(){ afterFlow(el); }, 0); }
+
+  /* o mapa de etapas aparece em todas as telas do fluxo (abaixo do cabeçalho); as etapas já feitas são links para voltar */
+  (function autoFlow(){
+    var MAP={'carregar.html':'carregamento','rota.html':'rota','entrega.html':'entregas','coleta-rota.html':'coleta','checkout.html':'checkout'};
+    var f=(location.pathname.split('/').pop()||'').toLowerCase(), key=MAP[f]; if(!key) return;
+    function mount(){ if(document.querySelector('.gao-flow')) return; var nav=document.querySelector('.nav'); if(!nav||!nav.parentNode) return; var d=document.createElement('div'); d.className='gao-flow'; nav.parentNode.insertBefore(d, nav.nextSibling); renderFlow(d,key); }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+  })();
 
   function icons(){ if(window.lucide && lucide.createIcons) lucide.createIcons(); }
 
@@ -284,7 +322,7 @@
     var fstep = document.body.getAttribute('data-flow-step');
     if(fstep){
       var nav = document.querySelector('.nav');
-      if(nav){
+      if(nav && !document.querySelector('.gao-flow')){   /* o autoFlow já pode ter montado o mapa: não duplica */
         var fb=document.createElement('div'); fb.className='gao-flow'; fb.innerHTML=flowHTML(fstep);
         nav.parentNode.insertBefore(fb, nav.nextSibling);
         (window.requestAnimationFrame||setTimeout)(function(){ afterFlow(fb); }, 0);
@@ -410,7 +448,7 @@
   }
 
   /* avatar do cliente: foto quando o cadastro tem, senão as iniciais */
-  var FOTOS={'Hospital Albert Einstein':'../static/img/albert-einstein.jpg','Hotel Le Jardin':'../static/img/le-jardin.jpg'};
+  var FOTOS={'Hospital Albert Einstein':'../static/img/albert-einstein.jpg','HMAP':'../static/img/hmap.png','HEAPA':'../static/img/heapa.jpg'};
   function cliAvatar(nome){ var f=FOTOS[nome]; if(f) return '<img src="'+f+'" alt="">'; var p=String(nome||'').split(' ').filter(function(x){ return x&&!/^(de|da|do|das|dos|e)$/i.test(x); }); return '<span class="ini">'+((p.length>1?p[0][0]+p[1][0]:String(nome||'').slice(0,2)).toUpperCase())+'</span>'; }
   window.GAO = { cliAvatar:cliAvatar, open:openMenu, close:closeMenu, icons:icons, renderFlow:renderFlow, flowHTML:flowHTML, getTrip:getTrip, setTrip:setTrip, clearTrip:clearTrip, save:save, load:load, remove:remove, shrink:shrink, startCamera:startCamera, truck:TRUCK_SVG };
 

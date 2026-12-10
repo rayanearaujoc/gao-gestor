@@ -343,7 +343,23 @@ a.gf-step:active{opacity:.7}
 button.gao-pop-item{width:100%;background:none;border:0;cursor:pointer;text-align:left}
 body.gao-crumb{padding-top:0}
 @media(min-width:900px){body.gao-crumb .gao-topbar{display:none}}
-.gf-name{font-size:10.5px}
+/* menu de etapas em abas, com ícone pequeno em cada etapa (substitui a linha de pontos) */
+.gao-flow{padding:0}
+.gf-track{align-items:stretch;gap:0}
+.gf-step{flex:none;flex-direction:row;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 14px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.gf-step::after{display:none!important}
+.gf-mk{width:16px;height:16px;flex:none;border-radius:50%;display:grid;place-items:center;box-sizing:border-box;font-size:9.5px;font-weight:600;line-height:1;background:var(--card);color:var(--muted);border:1.5px solid var(--line)}
+.gf-track{overscroll-behavior-x:contain}   /* não dá para puxar o menu além das pontas */
+.gf-step:first-child{margin-left:auto}.gf-step:last-child{margin-right:auto}   /* poucas etapas: ficam centralizadas; muitas: rolam sem deixar vão nas pontas */
+.gf-mk svg{width:8px;height:8px;fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.gf-step.done .gf-mk{background:var(--read);border-color:var(--read);color:#fff}
+.gf-step.cur .gf-mk{background:var(--primary);border-color:var(--primary);color:#fff}
+.gf-name{margin-top:0;font-size:12.5px;line-height:1;color:inherit;font-weight:500}
+.gf-step.done .gf-name{color:var(--fg)}
+.gf-step.cur{border-bottom-color:var(--primary)}
+.gf-step.cur .gf-name{color:var(--fg);font-weight:600}
+.gf-step.pending .gf-name{color:var(--muted)}
+@media(min-width:700px){.gf-step{flex:1 1 0;justify-content:center}}
 
 /* botão de excluir: outline vermelho, texto vermelho e lixeira (padrão para qualquer exclusão no app) */
 .cta.cta-danger{display:flex;align-items:center;justify-content:center;gap:var(--space-2);background:var(--card);color:var(--bad-ink);border:1px solid var(--bad)}

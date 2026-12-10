@@ -24,7 +24,8 @@
   function brl(n){ return 'R$ '+Number(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
   function lit(n){ return Number(n).toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:2})+' L'; }
   function dmy(s){ var p=s.split('-'); return p[2]+'/'+p[1]+'/'+p[0]; }
-  function veiculoPadrao(){ try{ var v=window.GAO&&GAO.load&&GAO.load('gao_vehicle'); if(v&&v.model) return v.model; }catch(e){} return 'Iveco Daily'; }
+  /* veículo da viagem: o motorista já escolheu no início (gao_veiculo); o abastecimento feito no check-out usa esse veículo, sem pedir de novo */
+  function veiculoPadrao(){ try{ var v=window.GAO&&GAO.load&&(GAO.load('gao_veiculo')||GAO.load('gao_vehicle')); if(v&&(v.model||v.plate)) return v.model||v.plate; }catch(e){} return 'Iveco Daily'; }
 
   var IC_X='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>';
   var IC_RM='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>';
@@ -53,7 +54,7 @@
       +'</div>'
       +'<p class="in-label field-gap">Combustível <span class="req">*</span></p>'
       +'<select class="sup-select" id="abTipo"><option value="" disabled selected>Selecione o combustível</option>'+TIPOS.map(function(t){ return '<option>'+t+'</option>'; }).join('')+'</select>'
-      +'<p class="in-label field-gap">Veículo <span class="req">*</span></p>'
+      +'<p class="in-label field-gap" id="abVehL">Veículo <span class="req">*</span></p>'
       +'<select class="sup-select" id="abVeh">'+VEICULOS.map(function(v){ return '<option>'+v+'</option>'; }).join('')+'</select>'
       +'<p class="in-label field-gap" id="abKmL">Km do veículo <span class="req">*</span></p>'
       +'<input class="txt" id="abKm" inputmode="numeric" placeholder="Ex: 150.946" autocomplete="off">'
@@ -136,7 +137,7 @@
     $('abSub').textContent='Fotografe o recibo e confira os dados';
     $('abValor').value=e?e.valor.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):'';
     $('abLit').value=e?String(e.lit).replace('.',','):'';
-    $('abKm').value=e&&e.km?e.km.toLocaleString('pt-BR'):''; $('abData').value=e?e.d:TODAY; dataTxt(); $('abVeh').value=e?e.veh:veiculoPadrao();
+    $('abKm').value=e&&e.km?e.km.toLocaleString('pt-BR'):''; $('abData').value=e?e.d:TODAY; dataTxt(); (function(){ var vv=e?e.veh:veiculoPadrao(), sel=$('abVeh'); if(vv&&![].some.call(sel.options,function(op){return op.value===vv;})){ var op=document.createElement('option'); op.textContent=vv; sel.appendChild(op); } sel.value=vv; var hv=!!o.hideVeh; sel.style.display=hv?'none':''; $('abVehL').style.display=hv?'none':''; })();   /* hideVeh: no check-out o veículo vem da viagem e o campo não aparece */
     var del=$('abDel'); del.hidden=!e; del.classList.remove('arm'); document.getElementById('abDelT').textContent='Excluir abastecimento';
     marcaTipo(); renderFotos(); valida();
     wrap.classList.add('open'); wrap.querySelector('.sheet').scrollTop=0;

@@ -94,10 +94,7 @@
     ]},
     {c:1, name:'Hospital Albert Einstein', q:4, setor:'Rouparia', hora:'08:40', ocorrencias:[]},
   ];
-  var DEMO_COLETAS=[
-    {c:2, name:'Hospital São Marcos', q:6, setor:'Rouparia',   hora:'10:05', ocorrencias:[]},
-    {c:3, name:'SJ Hotel',            q:5, setor:'Governança', hora:'10:52', ocorrencias:[]},
-  ];
+  var DEMO_COLETAS=[];   // por enquanto só entregas
 
   function photoTile(src){ return src ? '<span class="thumb"><img src="'+src+'" alt="Foto"></span>' : '<span class="thumb">'+IMG+'</span>'; }
   function thumbs(n, src){ var t=''; for(var i=0;i<n;i++) t+=photoTile(src); return '<div class="thumbs">'+t+'</div>'; }
@@ -221,7 +218,7 @@
   var acid = dynamic ? sload('gao_acidente') : null;
   if(acid){
     var doneCol = coletas.map(function(x){return x.name;});
-    ['Hospital São Marcos','SJ Hotel'].forEach(function(nm,ix){ if(doneCol.indexOf(nm)<0) coletas.push({c:900+ix, name:nm, failed:true, failReason:'Viagem encerrada por acidente', total:0, hora:'', q:0, ocorrencias:[]}); });
+    [].forEach(function(nm,ix){ if(doneCol.indexOf(nm)<0) coletas.push({c:900+ix, name:nm, failed:true, failReason:'Viagem encerrada por acidente', total:0, hora:'', q:0, ocorrencias:[]}); });
     veiculoOcc=[];
   }
 
@@ -242,6 +239,7 @@
     document.getElementById('stGaiolas').textContent=gai;
     document.getElementById('entCount').textContent=entregas.length+(entregas.length===1?' cliente':' clientes');
     document.getElementById('colCount').textContent=coletas.length+(coletas.length===1?' cliente':' clientes');
+    document.getElementById('colCount').closest('.r-sec-h').style.display=coletas.length?'':'none'; document.getElementById('coletas').style.display=coletas.length?'':'none';
   }catch(e){} })();
 
   if(acid){

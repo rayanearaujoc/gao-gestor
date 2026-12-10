@@ -31,6 +31,8 @@
   <button class="go-btn" id="goBtn" disabled><span id="goLbl">Calcular rota</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
 </div>
 
+<div class="toast" id="toast"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span id="toastMsg"></span></div>
+
 <div class="sheet-wrap" id="sheetWrap">
   <div class="sheet">
     <div class="sheet-top">
@@ -149,6 +151,9 @@
     try{ var ex=window.GAO&&GAO.load&&GAO.load('gao_active_extra');
       if(ex&&ex.clientes&&ex.clientes.length) return ex.clientes.map(function(c,i){ return {name:c.cliente, id:c.comanda?('#'+c.comanda):('#'+(1000+i)), n:c.gaiolas}; });
     }catch(e){}
+    try{ var sl=window.GAO&&GAO.load&&GAO.load('gao_selecao');   // clientes que o motorista escolheu antes do check-in
+      if(sl&&sl.clientes){ var es=sl.clientes.filter(function(c){ return c.entrega; }); if(es.length) return es.map(function(c){ return {name:c.name, id:c.entrega.id, n:c.entrega.n}; }); }
+    }catch(e){}
     return DATA_DEMO;
   })();
   let orders=[], activeIdx=0, busy=false;
@@ -241,8 +246,9 @@
     });
     /* basta 1 cliente carregado para seguir; a rota é calculada só com os carregados */
     const nConf=orders.filter(o=>o.confirmed).length, nTot=orders.filter(o=>!o.reported).length;
-    const ready=nConf>=1;
-    goBtn.disabled=!ready; goBtn.classList.toggle('ready',ready);
+    const pendAll=orders.filter(o=>!o.confirmed&&!o.reported);
+    const ready=nConf>=1&&pendAll.length===0;   /* todo cliente escolhido precisa ser carregado */
+    goBtn.disabled=false; goBtn.classList.toggle('ready',ready);
     document.getElementById('goLbl').textContent = 'Calcular rota';
     saveCargo();
   }
@@ -433,7 +439,14 @@
     },1500);
   });
 
-  goBtn.addEventListener('click',()=>{ if(!goBtn.disabled){ if(window.GAO&&GAO.setTrip){var t=(GAO.getTrip&&GAO.getTrip())||{route:0};t.step='rota';GAO.setTrip(t);} window.location.href='rota.html'; } });
+  let _tt=null;
+  function showToast(msg){ const t=document.getElementById('toast'); document.getElementById('toastMsg').textContent=msg; t.classList.add('show'); clearTimeout(_tt); _tt=setTimeout(()=>t.classList.remove('show'),4200); }
+  goBtn.addEventListener('click',()=>{
+    const pend=orders.filter(o=>!o.confirmed&&!o.reported);
+    if(pend.length){ showToast('Falta carregar '+pend.map(o=>o.name).join(', ')+'. Carregue o cliente ou desmarque-o na escolha de clientes.'); return; }
+    if(!orders.some(o=>o.confirmed)){ showToast('Nenhum cliente carregado. Volte e escolha os clientes da rota.'); return; }
+    if(window.GAO&&GAO.setTrip){var t=(GAO.getTrip&&GAO.getTrip())||{route:0};t.step='rota';GAO.setTrip(t);} window.location.href='rota.html';
+  });
   document.getElementById('backBtn').addEventListener('click',()=>{window.location.href='index.html';});
   build();
 </script>

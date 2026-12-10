@@ -170,11 +170,11 @@
   function renderAb(){
     const A=window.GAO_ABAST, l=A.list().filter(e=>e.d===A.today);
     document.getElementById('abList').innerHTML=l.map(e=>`<button type="button" class="ab-it" data-id="${e.id}"><span class="ab-tx"><b>${e.tipo}</b><small>${A.lit(e.lit)}</small></span><span class="ab-v">${A.brl(e.valor)}</span></button>`).join('');
-    document.querySelectorAll('#abList .ab-it').forEach(b=>b.addEventListener('click',()=>{ const e=A.list().find(x=>x.id===b.dataset.id); if(e&&!geoBlocked()) A.open({entry:e,onSave:renderAb,onDelete:renderAb}); }));
+    document.querySelectorAll('#abList .ab-it').forEach(b=>b.addEventListener('click',()=>{ const e=A.list().find(x=>x.id===b.dataset.id); if(e&&!geoBlocked()) A.open({entry:e,hideVeh:true,onSave:renderAb,onDelete:renderAb}); }));
     document.getElementById('abNew').innerHTML='<i data-lucide="fuel"></i> '+(l.length?'Registrar outro abastecimento':'Registrar abastecimento');
     if(window.lucide) lucide.createIcons();
   }
-  document.getElementById('abNew').addEventListener('click',()=>{ if(geoBlocked())return; window.GAO_ABAST.open({onSave:renderAb,onDelete:renderAb}); });
+  document.getElementById('abNew').addEventListener('click',()=>{ if(geoBlocked())return; window.GAO_ABAST.open({hideVeh:true,onSave:renderAb,onDelete:renderAb});   /* DEV: no check-out o veículo é o da viagem (escolhido no início), por isso o campo Veículo não aparece */ });
   renderAb();
 
   /* ---------- GPS / geofence ---------- */

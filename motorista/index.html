@@ -26,6 +26,7 @@
       <div class="section-row"><h3>Suas rotas de hoje</h3><div class="sr-right"><span id="routeCount">2 disponíveis</span><div class="gk-datechip jsdate sr-date">—</div></div></div>
       <div id="routes"></div>
       <button class="proto-toggle" id="protoToggle" type="button">Protótipo: ver como folguista (sem rota)</button>
+      <button class="proto-toggle" id="protoReset" type="button" style="margin-top:10px">Protótipo: reiniciar viagem (voltar à escolha de clientes)</button>
     </div>
     <button class="fab" id="fabExtra" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Iniciar rota extra</button>
   </section>
@@ -33,9 +34,10 @@
   <!-- ============ INÍCIO DE ROTA ============ -->
   <section class="view" id="viewStart">
     <div class="nav">
-      <button class="back" data-back="viewHome" aria-label="Voltar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button class="back" id="vsBack" aria-label="Voltar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
       <div><h1>Vamos iniciar a rota</h1><p>Confirme o veículo da viagem</p></div>
     </div>
+    <div class="gao-flow" id="stFlow"></div>
     <div class="content">
       <div class="two">
         <div class="field"><label>Motorista</label><div class="box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6" stroke-linecap="round"/></svg> Ronaldo Araújo</div></div>
@@ -56,10 +58,23 @@
     </div>
   </section>
 
+  <!-- ============ ESCOLHA DE CLIENTES ============ -->
+  <section class="view" id="viewClientes">
+    <div class="nav">
+      <button class="back" data-back="viewHome" aria-label="Voltar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div><h1>Escolha os clientes</h1><p>Marque quem você vai atender nesta rota</p></div>
+    </div>
+    <div class="gao-flow" id="clFlow"></div>
+    <div class="content">
+      <div class="section-row"><h3 id="clCount">0 selecionados</h3><button type="button" class="cl-all" id="clAll">Selecionar todos</button></div>
+      <div id="clList"></div>
+    </div>
+  </section>
+
   <!-- ============ CHECK-IN ============ -->
   <section class="view" id="viewCheckin">
     <div class="nav">
-      <button class="back" data-back="viewStart" aria-label="Voltar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button class="back" id="ckBack" aria-label="Voltar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
       <div><h1>Registre as condições</h1><p>Faça o registro antes de consultar as rotas</p></div>
     </div>
     <div class="gao-flow" id="ckFlow"></div>
@@ -153,6 +168,21 @@
   </div>
 </div>
 
+<!-- ENTREGA SEM MOTORISTA (modal) -->
+<div class="sheet-wrap" id="clWarnWrap">
+  <div class="sheet">
+    <div class="sheet-top">
+      <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg></div>
+      <button class="sheet-x" id="clWarnClose" aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <h2>Entrega sem motorista</h2>
+    <p class="sub">Ninguém assumiu estes clientes</p>
+    <div id="clWarnList" style="margin-top:18px"></div>
+    <button class="cta" id="clWarnBack">Voltar e escolher</button>
+    <button class="cta cta-2" id="clWarnGo">Continuar</button>
+  </div>
+</div>
+
 <div class="toast" id="toast"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span id="toastMsg"></span></div>
 
 <script src="https://cdn.jsdelivr.net/npm/lucide@1.60.0/dist/umd/lucide.min.js"></script>
@@ -163,15 +193,30 @@
   const CAM='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>';
 
   const routes=[
-    {name:"Rota Hospitalar", comandas:2, entregas:2, coletas:3, gaiolas:11},
-    {name:"Rota Rio Verde", comandas:2, entregas:1, coletas:0, gaiolas:7},
-    {name:"Rota Sul", comandas:2, entregas:0, coletas:2, gaiolas:0, soColeta:true},   // só coletas: comandas Aguardando coleta, sem carregamento
+    /* cli = clientes da rota, com as comandas de entrega e/ou coleta; taken = já assumido pelo outro motorista da rota.
+       Três casos de rota (o menu de etapas muda conforme as comandas escolhidas):
+       - mista (Rota Hospitalar): entregas e coletas → menu completo
+       - só entregas (Rota Centro): sem etapa "Coleta" (a não ser que o motorista registre uma coleta ao confirmar a entrega)
+       - só coletas (Rota Leste): sem Carregamento, Rota e Entregas; o check-in leva direto à rota de coleta */
+    {name:"Rota Hospitalar", comandas:6, entregas:3, coletas:3, gaiolas:16, cli:[
+      {name:'Hospital Albert Einstein', entrega:{id:'#7643', n:4}, coleta:null},
+      {name:'Materno Infantil',         entrega:{id:'#0987', n:7}, coleta:{id:'#0951'}},
+      {name:'HMAP',                     entrega:null,              coleta:{id:'#6102'}},
+      {name:'HEAPA',                    entrega:{id:'#8120', n:5}, coleta:{id:'#7598'}, taken:'Marcos'}
+    ]},
+    {name:"Rota Centro", comandas:2, entregas:2, coletas:0, gaiolas:7, cli:[
+      {name:'Maternidade Santa Lúcia', entrega:{id:'#2214', n:3}, coleta:null},
+      {name:'Clínica São Vicente',     entrega:{id:'#2231', n:4}, coleta:null}
+    ]},
+    {name:"Rota Leste", comandas:1, entregas:0, coletas:1, gaiolas:0, cli:[
+      {name:'Hospital São Marcos',     entrega:null, coleta:{id:'#3305'}}
+    ]},
   ];
   let pendingRoute=null;
   let PROTO_EMPTY=false;  // protótipo: simula motorista sem rota fixa (estado vazio)
   const routesEl=document.getElementById('routes');
   /* rotas extras montadas pelo motorista (persistidas) */
-  function loadExtras(){ try{ return (window.GAO&&GAO.load&&GAO.load('gao_rotas_extra'))||[]; }catch(e){ return []; } }
+  function loadExtras(){ try{ return ((window.GAO&&GAO.load&&GAO.load('gao_rotas_extra'))||[]).filter(x=>!(x.clientes||[]).some(c=>c.cliente==='Le Jardim'));   /* some a rota extra antiga com cliente que não existe */ }catch(e){ return []; } }
   function saveExtras(a){ try{ if(window.GAO&&GAO.save) GAO.save('gao_rotas_extra', a); }catch(e){} }
   function allRoutes(){ return PROTO_EMPTY ? [] : routes.concat(loadExtras()); }
   function trip(){ return (window.GAO&&GAO.getTrip)?GAO.getTrip():null; }
@@ -198,11 +243,9 @@
       const tag='';   // o próprio nome já é "Rota extra"
       const isDone = isDoneI(i);
       const active = t && t.route===i;
-      const stats=r.soColeta ? `<div class="route-stats" style="justify-content:center">
-          <div class="rstat"><b>${r.coletas}</b><small>${r.coletas===1?"coleta":"coletas"}</small></div>
-        </div>` : `<div class="route-stats">
+      const stats=`<div class="route-stats">
           <div class="rstat"><b>${r.entregas}</b><small>${r.entregas===1?"entrega":"entregas"}</small></div>
-          <div class="rstat"><b>${r.coletas}</b><small>${r.coletas===1?"coleta":"coletas"}</small></div>
+          ${r.coletas!=null?`<div class="rstat"><b>${r.coletas}</b><small>${r.coletas===1?"coleta":"coletas"}</small></div>`:''}
           <div class="rstat"><b>${r.gaiolas}</b><small>${r.gaiolas===1?"gaiola":"gaiolas"}</small></div>
         </div>`;
       if(isDone){
@@ -225,13 +268,19 @@
     routesEl.querySelectorAll('[data-route]').forEach(b=>b.addEventListener('click',()=>{
       const i=+b.dataset.route, t=trip();
       if(t && t.route===i){ const P={carregar:'carregar.html',rota:'rota.html',entrega:'entrega.html',coletas:'coleta-rota.html',checkout:'checkout.html',resumo:'resumo.html',acidente:'acidente.html'}; window.location.href = P[t.step]||'carregar.html'; }
-      else { pendingRoute=i; showView('viewStart'); }
+      else { pendingRoute=i; clSel=new Set(); clRoute=i; showView(routeHasSel()?'viewClientes':'viewStart'); }
     }));
     routesEl.querySelectorAll('[data-resumo]').forEach(b=>b.addEventListener('click',()=>{ window.location.href='resumo.html'; }));
     if(window.lucide&&lucide.createIcons)lucide.createIcons();
   }
+  /* viagem iniciada com uma versão antiga do protótipo (seleção sem as comandas atuais): zera para não misturar dados velhos */
+  try{ const _s0=GAO.load('gao_selecao'); if(_s0&&_s0.v!==2){ ['gao_selecao','gao_cargo','gao_entregas','gao_extras','gao_coletas','gao_ent_state','gao_col_state','gao_checkin','gao_veiculo','gao_done','gao_acidente','gao_active_extra'].forEach(k=>GAO.remove(k)); GAO.clearTrip(); } }catch(e){}
   renderRoutes();
   if(window.GAO&&GAO.renderFlow) GAO.renderFlow(document.getElementById('ckFlow'),'checkin');
+  document.getElementById('protoReset').addEventListener('click',function(){   // protótipo: zera a viagem para testar a escolha de clientes de novo
+    if(window.GAO){ if(GAO.clearTrip) GAO.clearTrip(); if(GAO.remove) ['gao_selecao','gao_checkin','gao_veiculo','gao_cargo','gao_extras','gao_entregas','gao_coletas','gao_ent_state','gao_col_state','gao_acidente','gao_done','gao_active_extra'].forEach(k=>GAO.remove(k)); }
+    window.location.reload();
+  });
   document.getElementById('protoToggle').addEventListener('click',function(){
     PROTO_EMPTY=!PROTO_EMPTY;
     this.textContent = PROTO_EMPTY ? 'Protótipo: ver como Ronaldo (com rotas)' : 'Protótipo: ver como folguista (sem rota)';
@@ -240,7 +289,7 @@
 
   /* ---------- Rota extra: montar (ler/digitar comandas) e criar ---------- */
   const EX_POOL=[
-    {cliente:'Le Jardim',                origem:'Rota Hotel',   gaiolas:3},
+    {cliente:'Hospital São Marcos',    origem:'Rota Leste',   gaiolas:6},
     {cliente:'Hospital Albert Einstein', origem:'Rota Leste',   gaiolas:4},
     {cliente:'Maternidade Santa Lúcia',  origem:'Rota Sul',     gaiolas:2},
     {cliente:'Clínica São Vicente',      origem:'Rota Centro',  gaiolas:3}
@@ -300,6 +349,9 @@
     {plate:'GSM3B14', model:'Renault Master',    type:'Van',      cap:8}
   ];
   var vehSel=-1;
+  /* o veículo escolhido fica salvo: ao voltar pelo menu de etapas ele continua selecionado */
+  function saveVeh(){ try{ if(window.GAO&&GAO.save) GAO.save('gao_veiculo', vehSel<0?null:VEHICLES[vehSel]); }catch(e){} }
+  try{ var _sv=GAO.load('gao_veiculo'); if(_sv&&_sv.plate){ var _ix=VEHICLES.findIndex(function(v){return v.plate===_sv.plate;}); if(_ix<0){ VEHICLES.push(_sv); _ix=VEHICLES.length-1; } vehSel=_ix; } }catch(e){}
   function renderVehCard(){
     var ct=document.getElementById('vehChangeTxt');
     if(vehSel<0){
@@ -321,7 +373,7 @@
         +'<span class="veh-tx"><b>'+v.plate+'</b><small>'+(v.model||'Sem modelo')+(v.cap!=null?(', '+v.cap+' gaiolas'):'')+'</small></span>'
         +'<span class="veh-rb"></span></button>';
     }).join('');
-    el.querySelectorAll('[data-veh]').forEach(function(b){ b.addEventListener('click',function(){ vehSel=+b.dataset.veh; renderVehCard(); updateStartGate(); closeVeh(); }); });
+    el.querySelectorAll('[data-veh]').forEach(function(b){ b.addEventListener('click',function(){ vehSel=+b.dataset.veh; saveVeh(); renderVehCard(); updateStartGate(); closeVeh(); }); });
   }
   var vehWrap=document.getElementById('vehWrap');
   function openVeh(){ var f=document.getElementById('vehAddForm'); f.hidden=true; document.getElementById('vehPlate').value=''; document.getElementById('vehModel').value=''; renderVehList(); vehWrap.classList.add('open'); }
@@ -340,7 +392,7 @@
   vehAddBtn.addEventListener('click',function(){
     var p=vehPlate.value.trim(); if(!p) return;
     VEHICLES.push({plate:p, model:document.getElementById('vehModel').value.trim()||'', type:'', cap:null, added:true});
-    vehSel=VEHICLES.length-1; renderVehCard(); updateStartGate(); closeVeh();
+    vehSel=VEHICLES.length-1; saveVeh(); renderVehCard(); updateStartGate(); closeVeh();
   });
   renderVehCard();
 
@@ -370,10 +422,19 @@
     if(name==='viewStart'){
       footer.classList.add('show'); footBtn.disabled=(vehSel<0); footBtn.classList.toggle('off',vehSel<0);
       var _RR=allRoutes(), _r=_RR[pendingRoute!=null?pendingRoute:0]||{gaiolas:0,comandas:0};
-      document.getElementById('vehGaiolas').textContent=_r.gaiolas;
-      document.getElementById('vehComandas').textContent=_r.comandas;
+      var _rs=_RR[pendingRoute!=null?pendingRoute:0], _g=_r.gaiolas, _c=_r.comandas;
+      if(_rs&&_rs.cli&&clSel.size){ _g=0; _c=0; _rs.cli.forEach((c,i)=>{ if(!clSel.has(i)) return; if(c.entrega){ _g+=c.entrega.n; _c++; } if(c.coleta) _c++; }); }   // só o que ele escolheu
+      document.getElementById('vehGaiolas').textContent=_g;
+      document.getElementById('vehComandas').textContent=_c;
       footBtn.innerHTML='Confirmar e iniciar check-in '+ARROW;
-      footBtn.onclick=()=>{ if(vehSel<0){ openVeh(); return; } showView('viewCheckin'); };
+      footBtn.onclick=()=>{ if(vehSel<0){ openVeh(); return; } saveVeh(); showView('viewCheckin'); };
+      if(window.GAO&&GAO.renderFlow) GAO.renderFlow(document.getElementById('stFlow'),'inicio');
+    } else if(name==='viewClientes'){
+      footer.classList.add('show'); footBtn.disabled=false;
+      footBtn.innerHTML='Continuar '+ARROW;
+      if(window.GAO&&GAO.renderFlow) GAO.renderFlow(document.getElementById('clFlow'),'clientes');
+      footBtn.onclick=attemptStartCheckin;
+      renderClientes();
     } else if(name==='viewCheckin'){
       footer.classList.add('show'); footBtn.disabled=false;
       footBtn.innerHTML='Concluir check-in '+ARROW;
@@ -386,7 +447,75 @@
   }
   document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.back)));
 
+  /* ---------- Escolha de clientes (entre a confirmação do veículo e o check-in) ---------- */
+  const CL_CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+  const CL_PKG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>';
+  const CL_INB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.45-6.89A2 2 0 0016.76 4H7.24a2 2 0 00-1.79 1.11z"/></svg>';
+  let clSel=new Set(), clRoute=null;
+  const clWarnWrap=document.getElementById('clWarnWrap');
+  const plural=(n,a,b)=>n+' '+(n===1?a:b);
+  function curRoute(){ return allRoutes()[pendingRoute!=null?pendingRoute:0]; }
+  function routeHasSel(){ const r=curRoute(); return !!(r&&r.cli); }
+  /* o menu de etapas encolhe conforme o que foi escolhido: sem entrega não há Carregamento/Rota/Entregas; sem coleta não há etapa Coleta */
+  function flowOpt(){ const r=curRoute(); if(!(r&&r.cli&&r.cli.length)) return null; let L=r.cli; if(clSel&&clSel.size) L=r.cli.filter((c,i)=>clSel.has(i)); return {entrega:L.some(c=>!!c.entrega), coleta:L.some(c=>!!c.coleta)}; }
+  function renderClientes(){
+    const r=curRoute(); if(!r||!r.cli) return;
+    try{ if(window.GAO&&GAO.renderFlow) GAO.renderFlow(document.getElementById('clFlow'),'clientes',flowOpt()); }catch(e){}
+    if(clRoute!==pendingRoute){ clSel=new Set(); clRoute=pendingRoute; }
+    const list=document.getElementById('clList');
+    const order=r.cli.map((c,i)=>i).sort((a,b)=>(!!r.cli[a].taken)-(!!r.cli[b].taken));   // quem já foi assumido por outro motorista vai para o fim
+    list.innerHTML=order.map(i=>{
+      const c=r.cli[i], taken=!!c.taken, on=clSel.has(i);
+      const tag=taken ? '<span class="cl-tag">Com '+c.taken+'</span>' : '';
+      const cms=(c.entrega ? '<span class="cl-cm"><span class="cl-ty">'+CL_PKG+'<b>Entrega</b></span><span class="cl-cd">'+c.entrega.id+'</span><span class="cl-n">'+plural(c.entrega.n,'gaiola','gaiolas')+'</span></span>' : '')
+        +(c.coleta ? '<span class="cl-cm"><span class="cl-ty">'+CL_INB+'<b>Coleta</b></span><span class="cl-cd">'+(c.coleta.id||'')+'</span></span>' : '');
+      const cb=taken ? '' : '<span class="cl-cb">'+CL_CHK+'</span>';
+      return '<button type="button" class="cl-card'+(on?' sel':'')+(taken?' taken':'')+'" data-cl="'+i+'"'+(taken?' disabled':'')+'>'
+        +'<span class="cl-head"><span class="cl-av">'+GAO.cliAvatar(c.name)+'</span><span class="cl-nm">'+c.name+'</span>'+tag+cb+'</span>'
+        +'<span class="cl-rows">'+cms+'</span></button>';
+    }).join('');
+    list.querySelectorAll('[data-cl]').forEach(b=>b.addEventListener('click',()=>{ const i=+b.dataset.cl; if(clSel.has(i)) clSel.delete(i); else clSel.add(i); renderClientes(); }));
+    const selectable=r.cli.map((c,i)=>i).filter(i=>!r.cli[i].taken);
+    const allOn=selectable.length>0&&selectable.every(i=>clSel.has(i));
+    document.getElementById('clCount').textContent=clSel.size+' de '+selectable.length+' selecionados';
+    const all=document.getElementById('clAll');
+    all.textContent=allOn?'Limpar':'Selecionar todos';
+    all.onclick=()=>{ if(allOn) clSel.clear(); else selectable.forEach(i=>clSel.add(i)); renderClientes(); };
+    footBtn.disabled=(clSel.size===0); footBtn.classList.toggle('off',clSel.size===0);
+  }
+  function openClWarn(orphans){
+    document.getElementById('clWarnList').innerHTML=orphans.map(c=>'<div class="ex-item"><div class="cl-av">'+GAO.cliAvatar(c.name)+'</div><div class="ex-tx"><b>'+c.name+'</b><small>Entrega '+c.entrega.id+', '+plural(c.entrega.n,'gaiola','gaiolas')+'</small></div></div>').join('');
+    clWarnWrap.classList.add('open');
+  }
+  function closeClWarn(){ clWarnWrap.classList.remove('open'); }
+  function clConfirm(){
+    const r=curRoute(); if(!r||!r.cli) return;
+    const chosen=r.cli.filter((c,i)=>clSel.has(i)).map(c=>({name:c.name, entrega:c.entrega||null, coleta:c.coleta||null}));
+    try{ const old=GAO.load('gao_selecao'); const key=a=>(a&&a.clientes?a.clientes.map(c=>c.name).join('|'):''); if(old&&key(old)!==key({clientes:chosen})) ['gao_cargo','gao_entregas','gao_extras','gao_coletas','gao_ent_state','gao_col_state'].forEach(k=>GAO.remove(k)); }catch(e){}   // trocou os clientes: o carregamento começa de novo
+    if(window.GAO&&GAO.save) GAO.save('gao_selecao',{v:2, route:(pendingRoute!=null?pendingRoute:0), name:r.name, clientes:chosen});
+    closeClWarn(); showView('viewStart');
+  }
+  function attemptStartCheckin(){
+    const r=curRoute(); if(!r||!r.cli||clSel.size===0) return;
+    const orphans=r.cli.filter((c,i)=>!c.taken && !clSel.has(i) && c.entrega);
+    if(orphans.length){ openClWarn(orphans); return; }
+    clConfirm();
+  }
+  document.getElementById('clWarnBack').addEventListener('click',closeClWarn);
+  document.getElementById('clWarnClose').addEventListener('click',closeClWarn);
+  document.getElementById('clWarnGo').addEventListener('click',clConfirm);
+  clWarnWrap.addEventListener('click',e=>{ if(e.target===clWarnWrap) closeClWarn(); });
+  document.getElementById('ckBack').addEventListener('click',()=>showView('viewStart'));
+  document.getElementById('vsBack').addEventListener('click',()=>showView(routeHasSel()?'viewClientes':'viewHome'));
+
   const slots={};
+  /* a foto é reduzida (JPEG, no máx. 900px) antes de guardar, para caber no localStorage e voltar pronta ao reabrir o check-in pelo menu de etapas */
+  function shrinkPhoto(src,cb){
+    const im=new Image();
+    im.onload=function(){ try{ const k=Math.min(1,900/Math.max(im.width,im.height)); const c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height); cb(c.toDataURL('image/jpeg',0.7)); }catch(e){ cb(src); } };
+    im.onerror=function(){ cb(src); };
+    im.src=src;
+  }
   function mountSlot(el){
     const key=el.dataset.key;
     el.innerHTML=`<div class="pslot">
@@ -398,7 +527,7 @@
     const open=()=>{ if(geoBlocked())return; input.click(); };
     empty.addEventListener('click',open);
     el.querySelector('.pslot-replace').addEventListener('click',open);
-    input.addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{img.src=r.result;slots[key]=r.result;empty.hidden=true;filled.hidden=false;el.classList.remove('err');if(el.previousElementSibling)el.previousElementSibling.classList.remove('err');checkValid();};r.readAsDataURL(f);input.value='';});
+    input.addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{shrinkPhoto(r.result,function(src){img.src=src;slots[key]=src;empty.hidden=true;filled.hidden=false;el.classList.remove('err');if(el.previousElementSibling)el.previousElementSibling.classList.remove('err');checkValid();saveCk();});};r.readAsDataURL(f);input.value='';});
   }
   document.querySelectorAll('.slot-mount').forEach(mountSlot);
   if(window.lucide&&lucide.createIcons)lucide.createIcons();
@@ -406,7 +535,8 @@
   const CK_KEY='gao_checkin';
   let avaria=null, ckDone=false;
   const avariaExtra=document.getElementById('avariaExtra'), avariaDesc=document.getElementById('avariaDesc');
-  function saveCk(){ if(window.GAO&&GAO.save) GAO.save(CK_KEY,{km:document.getElementById('kmInput').value,avaria:avaria,desc:avariaDesc.value,done:ckDone}); }
+  /* tudo que o motorista preencheu no check-in fica salvo (km, avaria, descrição e as fotos): ao voltar pelo menu de etapas aparece como ele deixou */
+  function saveCk(){ try{ if(window.GAO&&GAO.save) GAO.save(CK_KEY,{km:document.getElementById('kmInput').value,avaria:avaria,desc:avariaDesc.value,done:ckDone,fotos:Object.assign({},slots)}); }catch(e){} }
   document.querySelectorAll('#avariaSeg button').forEach(b=>b.addEventListener('click',()=>{
     avaria=b.dataset.av;
     document.querySelectorAll('#avariaSeg button').forEach(x=>x.classList.toggle('sel',x===b));
@@ -448,12 +578,18 @@
       const route = pendingRoute==null ? (((window.GAO&&GAO.getTrip&&GAO.getTrip())||{}).route||0) : pendingRoute;
       const _rd=allRoutes()[route]; if(window.GAO){ if(_rd&&_rd.extra&&GAO.save)GAO.save('gao_active_extra',{name:_rd.name,clientes:_rd.clientes||[]}); else if(GAO.remove)GAO.remove('gao_active_extra'); }
       const prev = window.GAO&&GAO.getTrip&&GAO.getTrip();
-      if(!prev || prev.route!==route){ if(window.GAO&&GAO.remove)GAO.remove('gao_cargo'); }  // viagem nova = carregamento zerado
-      if(window.GAO&&GAO.remove){GAO.remove('gao_extras');GAO.remove('gao_entregas');GAO.remove('gao_coletas');GAO.remove('gao_acidente');}  // coletas extras e resultados pertencem a esta viagem: começa zerado
+      const _mesma = !!(prev && prev.route===route);   /* voltou pelo menu de etapas e concluiu o check-in de novo: a viagem segue, nada é apagado */
+      if(!_mesma){
+        if(window.GAO&&GAO.remove)GAO.remove('gao_cargo');  // viagem nova = carregamento zerado
+        if(window.GAO&&GAO.remove){GAO.remove('gao_extras');GAO.remove('gao_entregas');GAO.remove('gao_coletas');GAO.remove('gao_ent_state');GAO.remove('gao_col_state');GAO.remove('gao_acidente');}  // coletas extras e resultados pertencem a esta viagem: começa zerado
+      }
       ckDone=true; saveCk();
       /* rota só de coletas (comandas Aguardando coleta): não há carregamento, o check-in leva direto à rota de coleta */
-      if(_rd&&_rd.soColeta){ if(window.GAO&&GAO.setTrip)GAO.setTrip({route:route,step:'coletas'}); window.location.href='coleta-rota.html'; return; }
-      if(window.GAO&&GAO.setTrip)GAO.setTrip({route:route,step:'carregar'});
+      if(_rd&&_rd.extra&&window.GAO&&GAO.remove)GAO.remove('gao_selecao');  // rota extra: o motorista monta a própria lista, sem escolha de clientes
+      const _selo=(window.GAO&&GAO.load)?GAO.load('gao_selecao'):null;
+      const _soCol=!!(_rd&&_rd.soColeta) || !!(_selo&&_selo.route===route&&_selo.clientes&&!_selo.clientes.some(c=>c.entrega));  // sem nenhuma entrega escolhida: viagem só de coleta
+      if(_soCol){ if(window.GAO&&GAO.setTrip)GAO.setTrip({route:route,step:'coletas'}); window.location.href='coleta-rota.html'; return; }
+      if(window.GAO&&GAO.setTrip)GAO.setTrip({route:route,step:(_mesma&&prev.step)?prev.step:'carregar'});
       window.location.href='carregar.html'; return;
     }
     clearErrors();
@@ -472,8 +608,28 @@
         if(saved.desc) avariaDesc.value=saved.desc;
       }
       ckDone=!!saved.done;
+      if(saved.fotos) Object.keys(saved.fotos).forEach(function(k){
+        const el=slotEls[k], src=saved.fotos[k]; if(!el||!src) return;
+        slots[k]=src; el.querySelector('img').src=src; el.querySelector('.pslot-empty').hidden=true; el.querySelector('.pslot-filled').hidden=false;
+      });
     }
-    if(location.hash==='#checkin') showView('viewCheckin');
+    /* o mapa de etapas leva de volta a cada etapa (também vindo das outras telas, pelo #) */
+    function restoreSel(){
+      let s=null,t=null; try{ s=GAO.load('gao_selecao'); t=GAO.getTrip&&GAO.getTrip(); }catch(e){}
+      if(pendingRoute==null) pendingRoute=s?s.route:(t?t.route:0);
+      const r=curRoute(); clRoute=pendingRoute; clSel=new Set();
+      if(s&&r&&r.cli&&s.route===pendingRoute) r.cli.forEach((c,i)=>{ if(s.clientes.some(x=>x.name===c.name)) clSel.add(i); });
+    }
+    function goHash(h){
+      if(h!=='#clientes'&&h!=='#inicio'&&h!=='#checkin') return;
+      restoreSel();
+      if(h==='#checkin') showView('viewCheckin');
+      else if(h==='#inicio') showView('viewStart');
+      else showView(routeHasSel()?'viewClientes':'viewStart');
+    }
+    window.addEventListener('hashchange',()=>goHash(location.hash));
+    document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('a.gf-step[href^="index.html#"]'); if(!a) return; e.preventDefault(); goHash(a.getAttribute('href').replace('index.html','')); });
+    goHash(location.hash);
   })();
 
 </script>

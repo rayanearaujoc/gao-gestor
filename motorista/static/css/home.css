@@ -164,3 +164,29 @@ textarea.f-area::placeholder{color:var(--ph)}
 }
 /* desktop: a saudação "Olá, Ronaldo" (com o chip de data) fica no conteúdo;
    o cabeçalho agora é só o breadcrumb, então não duplica a data na section-row */
+
+/* escolha de clientes (entre a confirmação do veículo e o check-in) */
+.cl-card{display:block;width:100%;text-align:left;font-family:inherit;color:var(--fg);background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;cursor:pointer}
+.cl-card.sel{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 6%,var(--card))}
+.cl-card.taken{cursor:default}
+.cl-card.taken .cl-head > :not(.cl-tag),.cl-card.taken .cl-rows{opacity:.55}
+.cl-head{display:flex;align-items:center;gap:12px}
+.cl-rows{display:block;margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.cl-cm{display:flex;align-items:center;gap:14px;font-size:12.5px;padding:5px 0;color:var(--muted)}
+.cl-cm .cl-ty{flex:1}   /* tipo à esquerda; código da comanda e gaiolas ficam juntos à direita (coleta não tem gaiolas: só o código) */
+.cl-cd{flex:none;text-align:right;font-variant-numeric:tabular-nums}
+.cl-ty{display:flex;align-items:center;gap:8px;min-width:0}
+.cl-ty svg{width:15px;height:15px;flex:none}
+.cl-ty b{font-weight:600;color:var(--fg)}
+.cl-cm .cl-n{flex:none;text-align:right;font-weight:600;color:var(--fg);font-variant-numeric:tabular-nums}
+.cl-cb.off{visibility:hidden}
+.cl-av{width:40px;height:40px;border-radius:11px;overflow:hidden;background:var(--info-bg);color:var(--read);display:grid;place-items:center;flex:none;font-size:13px;font-weight:700}
+.cl-av img{width:100%;height:100%;object-fit:cover;display:block}
+.cl-nm{display:block;flex:1;min-width:0;font-size:14px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl-tag{flex:none;font-size:11px;font-weight:600;border-radius:20px;padding:5px 12px;white-space:nowrap;background:var(--row);color:var(--muted)}
+.cl-cb{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;color:#fff}
+.cl-cb svg{width:13px;height:13px;display:none}
+.cl-card.sel .cl-cb{background:var(--primary);border-color:var(--primary)}
+.cl-card.sel .cl-cb svg{display:block}
+.cta.cta-2{background:var(--card);color:var(--fg);border:1px solid var(--line);margin-top:10px}
+.cl-all{border:none;background:none;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--read);cursor:pointer;padding:4px 0}

@@ -126,9 +126,8 @@
   // lastDelivery = quanto a GAO entregou da última vez a esse cliente.
   // coleta fixa só existe na rota cadastrada; na rota extra vêm só as registradas nas entregas
   let _isExtra=false; try{ var _ex=GAO.load('gao_active_extra'); _isExtra=!!(_ex&&_ex.clientes&&_ex.clientes.length); }catch(e){}
-  const base=_isExtra ? [] : [
-    {name:"Hospital São Marcos", id:"#4120", lastDelivery:8, requested:9},
-  ];
+  let _sel=null; try{ _sel=GAO.load('gao_selecao'); }catch(e){}   // clientes escolhidos antes do check-in: os que já têm comanda Aguardando coleta
+  const base=(!_isExtra&&_sel&&_sel.clientes) ? _sel.clientes.filter(c=>c.coleta).map(c=>({name:c.name, id:(c.coleta&&c.coleta.id)||'', lastDelivery:(c.entrega?c.entrega.n:null), requested:null})) : [];
   // coletas registradas na entrega — já vêm com a quantidade informada lá
   let registradas=[];
   try{ registradas=(window.GAO&&GAO.load&&GAO.load('gao_extras'))||[]; }catch(e){ registradas=[]; }
@@ -141,8 +140,21 @@
   const ordersEl=document.getElementById('orders');
   const goBtn=document.getElementById('goBtn');
 
+  /* progresso salvo: ao voltar pelo menu de etapas, as coletas feitas continuam feitas (com "Revisar coleta") */
+  const COL_KEY='gao_col_state';
+  const colSig=data.map(function(o){return o.name+'|'+o.id;}).join(';');
+  function saveCol(){ try{ if(!orders.length||!window.GAO||!GAO.save) return; GAO.save(COL_KEY,{sig:colSig,orders:orders.map(function(o){return {done:o.done,failed:o.failed,failReason:o.failReason,qty:o.qty,setor:o.setor};})}); }catch(e){} }
+  function restoreCol(){ try{
+    var s=GAO.load(COL_KEY); if(!s||s.sig!==colSig||!s.orders||s.orders.length!==orders.length) return;
+    var cl=GAO.load('gao_coletas')||[];
+    orders.forEach(function(o,i){ var r=s.orders[i]; if(!r) return;
+      ['done','failed','failReason','qty','setor'].forEach(function(k){ if(k==='qty'&&o.isReg&&!r.done) return; if(r[k]!==undefined) o[k]=r[k]; });   /* coleta ainda não confirmada segue a quantidade registrada na entrega */
+      var e=cl.find(function(x){return x.name===o.name;}); if(e&&e.foto&&o.done) o.photos=[e.foto];
+    });
+  }catch(e){} }
   function build(){
     orders=data.map(o=>({...o, done:false, failed:false, failReason:null, qty:(o.isReg?(o.regQty||0):0), setor:'', photos:[]}));
+    restoreCol();
     ordersEl.innerHTML=orders.map((o,i)=>orderHTML(o,i)).join('');
     orders.forEach((o,i)=>{
       ordersEl.querySelector(`[data-confirmopen="${i}"]`).addEventListener('click',()=>{ if(geoBlocked())return; openConfirm(i); });
@@ -190,7 +202,7 @@
       if(o.failed){ const lbl=el.querySelector(`[data-analbl="${i}"]`); if(lbl) lbl.textContent=o.failReason||'Não coletada'; }
     });
     const allDone=orders.length>0 && orders.every(o=>o.done||o.failed);
-    goBtn.disabled=!allDone; goBtn.classList.toggle('ready',allDone);
+    goBtn.disabled=!allDone; goBtn.classList.toggle('ready',allDone); saveCol();
   }
 
   /* ---------- CONFIRMAR COLETA ---------- */

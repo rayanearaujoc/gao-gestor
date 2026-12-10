@@ -149,6 +149,11 @@
         <button type="button" class="photo-add" id="photoMore" hidden><i data-lucide="plus"></i> Adicionar outra foto</button>
       </div>
 
+      <!-- NOTA PARA O DEV (Henrique): REGRA DA COLETA NA ENTREGA
+           Este bloco ("Coleta deste cliente" + contador de gaiolas) só existe para o cliente que NÃO tem comanda de coleta "Aguardando coleta".
+           Se o cliente já tem uma comanda de coleta aberta, o bloco NÃO é renderizado no modal de confirmar entrega
+           e o link "Adicionar coleta" do card também some. Quem decide é o flag colExist = "o cliente tem comanda de coleta aberta"
+           (no sistema real: existe comanda do cliente com status "Aguardando coleta"). Neste protótipo vem de gao_selecao (c.coleta). -->
       <div class="coleta-reg">
         <p class="f-label" style="margin-top:0">Coleta deste cliente</p>
         <div class="e-note coleta-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><p>A coleta deve ser realizada <b>depois</b>, para evitar a contaminação com o enxoval limpo.</p></div>
@@ -210,12 +215,15 @@
   const WA_CHEGUEI='https://wa.me/?text='+encodeURIComponent(MSG_CHEGUEI);
 
   const DATA_DEMO=[
-    {name:"Materno Infantil", id:"#0987", n:7},
+    {name:"Materno Infantil", id:"#0987", n:7, colExist:true},
     {name:"Hospital Albert Einstein", id:"#7643", n:4},
   ];
   const data0=(function(){
     try{ var ex=window.GAO&&GAO.load&&GAO.load('gao_active_extra');
       if(ex&&ex.clientes&&ex.clientes.length) return ex.clientes.map(function(c,i){ return {name:c.cliente, id:c.comanda?('#'+c.comanda):('#'+(1000+i)), n:c.gaiolas}; });
+    }catch(e){}
+    try{ var sl=window.GAO&&GAO.load&&GAO.load('gao_selecao');   /* clientes escolhidos antes do check-in */
+      if(sl&&sl.clientes&&sl.clientes.length){ var se=sl.clientes.filter(function(c){return c.entrega;}).map(function(c){return {name:c.name,id:c.entrega.id,n:c.entrega.n,colExist:!!c.coleta /* DEV: cliente já com comanda de coleta aberta → esconde "Adicionar coleta" e o bloco de coleta do modal */};}); if(se.length) return se; }
     }catch(e){}
     return DATA_DEMO;
   })();
@@ -233,10 +241,26 @@
   const pend=o=>o.cages.filter(c=>c.status==='pendente');
   const resolved=o=>pend(o).length===0;
 
+  /* progresso salvo: ao voltar pelo menu de etapas, as entregas feitas continuam feitas (com "Revisar entrega") e as coletas criadas seguem salvas */
+  const ENT_KEY='gao_ent_state';
+  const entSig=data.map(function(o){return o.name+'|'+o.id+'|'+o.n;}).join(';');
+  function saveEnt(){ try{ if(!orders.length||!window.GAO||!GAO.save) return; GAO.save(ENT_KEY,{sig:entSig,orders:orders.map(function(o){return {delivered:o.delivered,deliveredQty:o.deliveredQty,reason:o.reason,reasonText:o.reasonText,recebeu:o.recebeu,nome:o.nome,coletaQty:o.coletaQty,failed:o.failed,failReason:o.failReason,failSel:o.failSel,failText:o.failText,leitura:o.leitura||[],cages:o.cages.map(function(c){return c.status;})};})}); }catch(e){} }
+  function restoreEnt(){ try{
+    var s=GAO.load(ENT_KEY); if(!s||s.sig!==entSig||!s.orders||s.orders.length!==orders.length) return;
+    var ent=GAO.load('gao_entregas')||[];
+    orders.forEach(function(o,i){ var r=s.orders[i]; if(!r) return;
+      ['delivered','deliveredQty','reason','reasonText','recebeu','nome','coletaQty','failed','failReason','failSel','failText'].forEach(function(k){ if(r[k]!==undefined) o[k]=r[k]; });
+      o.leitura=r.leitura||[];
+      if(r.cages&&r.cages.length===o.cages.length) o.cages.forEach(function(c,j){ if(r.cages[j]) c.status=r.cages[j]; });
+      var e=ent.find(function(x){return x.name===o.name;}); if(e&&e.foto&&o.delivered) o.photos=[e.foto];
+      o._col=resolved(o); o._failcol=!!o.failed; o.listOpen=!(resolved(o)||o.failed)&&i===orders.findIndex(function(x){return !resolved(x)&&!x.failed;});
+    });
+  }catch(e){} }
   function build(){
     orders=data.map((o,i)=>({...o, listOpen:i===0, delivered:false, deliveredQty:null, reason:null, reasonText:'', recebeu:'', nome:'', photos:[], coletaQty:0, _col:false,
       failed:false, failReason:null, failSel:null, failText:'', _failcol:false, leitura:[],
       cages:Array.from({length:o.n},(_,j)=>({status:j<(o.prob||0)?'problema':'pendente'}))}));   /* problema de leitura do carregamento já vem marcado com X */
+    restoreEnt();
     activeIdx=0;
     ordersEl.innerHTML=orders.map((o,i)=>orderHTML(o,i)).join('');
     orders.forEach((o,i)=>{
@@ -300,7 +324,7 @@
       el.querySelector(`[data-confirmopen="${i}"]`).hidden=!(done&&!conf)||failed;
       el.querySelector(`[data-revise="${i}"]`).hidden=!conf||failed;
       const cc=el.querySelector(`[data-colcard="${i}"]`);
-      if(cc){ cc.hidden=!done||failed||(allProb&&!conf); cc.textContent=o.coletaQty>0?('Coleta, '+o.coletaQty+' '+(o.coletaQty>1?'gaiolas':'gaiola')):'Adicionar coleta'; }
+      if(cc){ cc.hidden=!done||failed||(allProb&&!conf)||!!o.colExist;   /* cliente que já tem coleta aguardando não recebe outra */ cc.textContent=o.coletaQty>0?('Coleta, '+o.coletaQty+' '+(o.coletaQty>1?'gaiolas':'gaiola')):'Adicionar coleta'; }
       const an=el.querySelector(`[data-analise="${i}"]`); if(an)an.hidden=!failed;
       if(failed){ const lbl=el.querySelector(`[data-analbl="${i}"]`); if(lbl) lbl.textContent=o.failReason||'Não entregue'; }
       o.cages.forEach((c,j)=>{
@@ -312,7 +336,7 @@
       });
     });
     const allDone=orders.every(o=>o.delivered || o.failed);
-    goBtn.disabled=!allDone; goBtn.classList.toggle('ready',allDone);
+    goBtn.disabled=!allDone; goBtn.classList.toggle('ready',allDone); saveEnt();
   }
 
   /* ---------- SCAN ---------- */
@@ -473,6 +497,8 @@
     photos=[...(o.photos||[])];
     document.getElementById('confirmSub').textContent=`${o.name}, ${o.id}`;
     document.getElementById('confirmForm').hidden=false; document.getElementById('confirmSuccess').hidden=true;
+    /* DEV: regra da coleta. Cliente com comanda de coleta aberta (colExist) não vê o bloco "Coleta deste cliente" ao confirmar a entrega; os demais podem registrar uma coleta nova aqui. */
+    var _cr=document.querySelector('.coleta-reg'); if(_cr) _cr.style.display=o.colExist?'none':'';
     renderPhotos(); renderConfirm(); renderColetaStep(); confirmWrap.classList.add('open');
     sigImg.removeAttribute('src'); sign.classList.remove('has');
   }
@@ -578,7 +604,7 @@
   function geoBlocked(){ if(!atClient){ showToast('Você precisa estar a até 2 km do cliente para registrar a entrega.'); return true; } return false; }
 
   /* ---------- Coleta deste cliente — dois lugares, mesmo o.coletaQty ---------- */
-  function saveColetas(){ try{ if(window.GAO&&GAO.save) GAO.save('gao_extras', orders.filter(o=>o.coletaQty>0).map(o=>({client:o.name,id:o.id,gaiolas:o.coletaQty}))); }catch(e){} }
+  function saveColetas(){ try{ if(window.GAO&&GAO.save) GAO.save('gao_extras', orders.filter(o=>o.coletaQty>0).map(o=>({client:o.name,id:o.id,gaiolas:o.coletaQty}))); var _fl=document.querySelector('.gao-flow'); if(_fl&&GAO.renderFlow) GAO.renderFlow(_fl,'entregas'); }catch(e){} }   /* coleta criada → o menu de etapas ganha a etapa Coleta */
 
   /* (1) inline no modal de confirmar entrega (pré-preenchida com o.coletaQty) */
   let colQty=0;
@@ -614,7 +640,10 @@
 
   /* footer / navegação */
   const okWrap=document.getElementById('okWrap');
-  goBtn.addEventListener('click',()=>{ if(!goBtn.disabled){ if(window.GAO&&GAO.setTrip){var t=(GAO.getTrip&&GAO.getTrip())||{route:0};t.step='coletas';GAO.setTrip(t);} window.location.href='coleta-rota.html'; } });
+  goBtn.addEventListener('click',()=>{ if(!goBtn.disabled){ var ex=[]; try{ ex=(window.GAO&&GAO.load&&GAO.load('gao_extras'))||[]; }catch(e){}   /* sem coleta registrada nas entregas, vai direto para o encerramento */
+    var hasCol=ex.length>0;
+    try{ var sl2=GAO.load('gao_selecao'); if(sl2&&sl2.clientes&&sl2.clientes.some(function(c){return c.coleta;})) hasCol=true; }catch(e){}
+    if(window.GAO&&GAO.setTrip){var t=(GAO.getTrip&&GAO.getTrip())||{route:0};t.step=hasCol?'coletas':'checkout';GAO.setTrip(t);} window.location.href=hasCol?'coleta-rota.html':'checkout.html'; } });
   document.getElementById('okBtn').addEventListener('click',()=>okWrap.classList.remove('open'));
   okWrap.addEventListener('click',e=>{if(e.target===okWrap)okWrap.classList.remove('open');});
   document.getElementById('backBtn').addEventListener('click',()=>{window.location.href='index.html';});

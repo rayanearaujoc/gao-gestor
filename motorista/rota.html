@@ -66,20 +66,20 @@
   const ADDR={
     'Materno Infantil':'Av. T-9, 1200, Setor Bueno',
     'Hospital Albert Einstein':'Av. Brasil, 850, Centro',
-    'Hospital São Marcos':'Rua 84, 420, Setor Sul',
-    'SJ Hotel':'Av. Anhanguera, 77, Centro'
+    'Hospital São Marcos':'Rua 84, 420, Setor Sul'
   };
   const addrOf=n=>ADDR[n]||'Endereço cadastrado do cliente';
   function ld(k){ try{ return (window.GAO&&GAO.load&&GAO.load(k))||null; }catch(e){ return null; } }
   const ex=ld('gao_active_extra');
   const isExtra=!!(ex&&ex.clientes&&ex.clientes.length);
-  const baseNames=isExtra ? ex.clientes.map(c=>c.cliente) : ['Materno Infantil','Hospital Albert Einstein'];
+  const sel=ld('gao_selecao');   // clientes escolhidos antes do check-in (mesma ordem do carregamento)
+  const baseNames=isExtra ? ex.clientes.map(c=>c.cliente) : ((sel&&sel.clientes&&sel.clientes.length) ? sel.clientes.filter(c=>c.entrega).map(c=>c.name) : ['Materno Infantil','Hospital Albert Einstein']);
   const cargo=ld('gao_cargo')||[];
   const loaded=baseNames.filter((n,i)=>cargo[i]&&cargo[i].confirmed&&!cargo[i].reported);
   const notLoaded=baseNames.length-loaded.length;
   if(!loaded.length){ window.location.replace('carregar.html'); }   // sem carregamento confirmado não há rota
   // coletas fixas só existem na rota cadastrada; na rota extra elas entram quando registradas durante as entregas
-  const coletaNames=isExtra ? [] : ['Hospital São Marcos','SJ Hotel'];
+  const coletaNames=isExtra ? [] : ((sel&&sel.clientes) ? sel.clientes.filter(c=>c.coleta).map(c=>c.name) : []);   // clientes escolhidos que já têm comanda Aguardando coleta
   document.getElementById('navSub').textContent='Rota otimizada, '+((ex&&ex.name)||'Rota Hospitalar')+(notLoaded>0?', '+loaded.length+' de '+baseNames.length+' clientes carregados':'');
   const stops=[{type:'hub', kind:'Partida', name:'GAO Lavanderia', addr:'Saída do centro de distribuição'}]
     .concat(loaded.map(n=>({type:'e', kind:'Entrega', name:n, addr:addrOf(n)})))
