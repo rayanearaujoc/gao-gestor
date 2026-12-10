@@ -189,4 +189,5 @@ textarea.f-area::placeholder{color:var(--ph)}
 .cl-card.sel .cl-cb{background:var(--primary);border-color:transparent}
 .cl-card.sel .cl-cb svg{display:block}
 .cta.cta-2{background:var(--card);color:var(--fg);border:1px solid var(--line);margin-top:10px}
+#clCount{font-size:13px;line-height:20px;font-weight:600}   /* "X de X selecionados" */
 .cl-all{border:none;background:none;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--read);cursor:pointer;padding:4px 0}
