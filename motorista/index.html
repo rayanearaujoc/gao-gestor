@@ -505,8 +505,8 @@
   document.getElementById('clWarnClose').addEventListener('click',closeClWarn);
   document.getElementById('clWarnGo').addEventListener('click',clConfirm);
   clWarnWrap.addEventListener('click',e=>{ if(e.target===clWarnWrap) closeClWarn(); });
-  document.getElementById('ckBack').addEventListener('click',()=>showView('viewStart'));
-  document.getElementById('vsBack').addEventListener('click',()=>showView(routeHasSel()?'viewClientes':'viewHome'));
+  document.getElementById('ckBack').addEventListener('click',()=>showView('viewHome'));
+  document.getElementById('vsBack').addEventListener('click',()=>showView('viewHome'));
 
   const slots={};
   /* a foto é reduzida (JPEG, no máx. 900px) antes de guardar, para caber no localStorage e voltar pronta ao reabrir o check-in pelo menu de etapas */
@@ -622,6 +622,7 @@
     }
     function goHash(h){
       if(h!=='#clientes'&&h!=='#inicio'&&h!=='#checkin') return;
+      if(h==='#clientes' && window.GAO && GAO.clientesTravados && GAO.clientesTravados()){ showView('viewHome'); return; }   // já carregou: escolha de clientes não pode ser alterada
       restoreSel();
       if(h==='#checkin') showView('viewCheckin');
       else if(h==='#inicio') showView('viewStart');

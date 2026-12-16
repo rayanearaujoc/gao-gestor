@@ -79,7 +79,8 @@
       var cls = i<cur ? 'done' : (i===cur ? 'cur' : 'pending');
       var mk = i<cur ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>' : String(i+1);   /* concluída = check, as outras = número */
       var inner = '<span class="gf-mk">'+mk+'</span><span class="gf-name">'+LABELS[i]+'</span>';
-      if(i<cur){ steps += '<a class="gf-step '+cls+'" href="'+(FLOW_HREF[KEYS[i]]||'#')+'">'+inner+'</a>'; }
+      if(i<cur && KEYS[i]==='clientes' && clientesTravados()){ steps += '<div class="gf-step '+cls+' locked" aria-disabled="true">'+inner+'</div>'; }   /* depois de carregar, a escolha de clientes não pode mais ser alterada */
+      else if(i<cur){ steps += '<a class="gf-step '+cls+'" href="'+(FLOW_HREF[KEYS[i]]||'#')+'">'+inner+'</a>'; }
       else { steps += '<div class="gf-step '+cls+'">'+inner+'</div>'; }
     }
     return '<div class="gf-track">'+steps+'</div>';
@@ -430,6 +431,8 @@
 
   var TRIP_KEY='gao_trip';
   function getTrip(){ return load(TRIP_KEY); }
+  /* a viagem já passou do carregamento (step diferente de 'carregar'): a escolha de clientes fica travada */
+  function clientesTravados(){ var t=load(TRIP_KEY); return !!(t && t.step && t.step!=='carregar'); }
   function setTrip(t){ save(TRIP_KEY,t); }
   function clearTrip(){ remove(TRIP_KEY); }
 
@@ -450,7 +453,7 @@
   /* avatar do cliente: foto quando o cadastro tem, senão as iniciais */
   var FOTOS={'Hospital Albert Einstein':'../static/img/albert-einstein.jpg','HMAP':'../static/img/hmap.png','HEAPA':'../static/img/heapa.jpg'};
   function cliAvatar(nome){ var f=FOTOS[nome]; if(f) return '<img src="'+f+'" alt="">'; var p=String(nome||'').split(' ').filter(function(x){ return x&&!/^(de|da|do|das|dos|e)$/i.test(x); }); return '<span class="ini">'+((p.length>1?p[0][0]+p[1][0]:String(nome||'').slice(0,2)).toUpperCase())+'</span>'; }
-  window.GAO = { cliAvatar:cliAvatar, open:openMenu, close:closeMenu, icons:icons, renderFlow:renderFlow, flowHTML:flowHTML, getTrip:getTrip, setTrip:setTrip, clearTrip:clearTrip, save:save, load:load, remove:remove, shrink:shrink, startCamera:startCamera, truck:TRUCK_SVG };
+  window.GAO = { cliAvatar:cliAvatar, open:openMenu, close:closeMenu, icons:icons, renderFlow:renderFlow, flowHTML:flowHTML, getTrip:getTrip, clientesTravados:clientesTravados, setTrip:setTrip, clearTrip:clearTrip, save:save, load:load, remove:remove, shrink:shrink, startCamera:startCamera, truck:TRUCK_SVG };
 
   // sem animação de layout na montagem (evita o conteúdo/menu "deslizando" a cada troca de página)
   document.documentElement.classList.add('gao-boot');
