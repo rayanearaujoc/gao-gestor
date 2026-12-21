@@ -1,6 +1,8 @@
 /* GAO Kit — kit.css: tokens (gerados de tokens.json) + bundle.css. Não editar aqui; editar no design system GAO Kit. */
 :root,[data-theme="light"]{--primary:#2563eb;--primary-hover:#1d4ed8;--primary-soft:#eaf1fe;--primary-ink:#1e3a8a;--read:#14359b;--bg:#f1f2f3;--card:#ffffff;--row:#f3f5f9;--fg:#0f172a;--muted:#667085;--ph:#9aa4b2;--line:#e7eaef;--line-strong:#cfd5de;--ok:#16a34a;--ok-bg:#dcfce7;--ok-ink:#15803d;--warn:#d97706;--warn-bg:#fef3c7;--warn-ink:#b45309;--bad:#dc2626;--bad-bg:#fee2e2;--bad-ink:#b91c1c;--scrim:#0f172a80;--shadow-card:0 1px 2px rgba(16,24,40,0.06),0 3px 10px rgba(16,24,40,0.04);--shadow-pop:0 8px 24px rgba(16,24,40,0.12);--shadow-panel:0 12px 40px rgba(16,24,40,0.18);}
-[data-theme="dark"]{--primary:#3b82f6;--primary-hover:#60a5fa;--primary-soft:#182742;--primary-ink:#c4d6ff;--read:#4d76e6;--bg:#0f1319;--card:#181d25;--row:#1f2630;--fg:#e9eef5;--muted:#9ba8b9;--ph:#6c7785;--line:#2a3140;--line-strong:#3a4356;--ok:#22c55e;--ok-bg:#15291d;--ok-ink:#5ce08a;--warn:#f59e0b;--warn-bg:#2e2410;--warn-ink:#fbbf24;--bad:#f87171;--bad-bg:#2e1719;--bad-ink:#fca5a5;--scrim:#00000099;--shadow-card:0 6px 24px rgba(0,0,0,0.35);--shadow-pop:0 8px 24px rgba(0,0,0,0.5);--shadow-panel:0 12px 40px rgba(0,0,0,0.6);}
+[data-theme="dark"]{--primary:#3a75d6;--primary-hover:#4f88e6;--primary-soft:#1d2635;--primary-ink:#b9cbef;--read:#3a75d6;--bg:#15171b;--card:#1b1e23;--row:#22262c;--fg:#e6e8eb;--muted:#99a0aa;--ph:#6b727c;--line:#2d323a;--line-strong:#3d434d;--ok:#4fa06c;--ok-bg:#1c2a21;--ok-ink:#8cc5a0;--warn:#c9963f;--warn-bg:#2d2618;--warn-ink:#ddb878;--bad:#d46a6a;--bad-bg:#2e1d1d;--bad-ink:#e5a0a0;--scrim:#00000099;--shadow-card:0 6px 24px rgba(0,0,0,0.3);--shadow-pop:0 8px 24px rgba(0,0,0,0.5);--shadow-panel:0 12px 40px rgba(0,0,0,0.6);}
+/* escuro: banner em azul fechado e liso (sem o degradê vivo) */
+[data-theme="dark"] .gk-hero{background:#2b4a85}
 :root{--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--radius-sm:4px;--radius-md:6px;--radius-lg:12px;--radius-full:999px;--ctl-sm:32px;--ctl-md:40px;--ctl-lg:44px;--icon-sm:14px;--icon-md:16px;--icon-lg:18px;--row-h:64px;--row-h-sm:56px;--side-w:248px;--side-col:76px;--drawer-w:480px;--modal-w:440px;--modal-lg-w:560px;--font-sans:"Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;}
 /* ============================================================
    GAO Kit — bundle.css
@@ -351,7 +353,7 @@ svg.lucide,.gk-ic{width:var(--icon-md);height:var(--icon-md);stroke-width:1.75;f
 .gk-ms-chip button:hover{opacity:1;background:rgba(0,0,0,.06)}
 .gk-ms-chip button .gk-ic{width:12px;height:12px}
 .gk-ms-chev{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
-.gk-ms .gk-pop{left:0;right:0;min-width:0;top:auto;bottom:calc(100% + var(--space-1))}
+.gk-ms .gk-pop{left:0;right:0;min-width:0;top:calc(100% + var(--space-1));bottom:auto}
 /* foto com selo de câmera */
 .gk-photo-slot{position:relative;overflow:visible}
 .gk-photo-slot img{border-radius:var(--radius-full)}
@@ -387,9 +389,8 @@ svg.lucide,.gk-ic{width:var(--icon-md);height:var(--icon-md);stroke-width:1.75;f
 .gk-modal.is-form .gk-status-row .gk-inline{flex-wrap:nowrap}
 
 .gk-modal-sub{font-size:12px;line-height:16px;color:var(--muted);margin-top:2px}
-.gk-ms.is-up .gk-pop{top:auto;bottom:calc(100% + var(--space-1))}
 .gk-ms-search{padding:var(--space-2);border-bottom:1px solid var(--line)}
-.gk-ms-list{max-height:132px;overflow:auto;padding:var(--space-1)}
+.gk-ms-list{max-height:176px;overflow:auto;padding:var(--space-1)}
 .gk-ms-empty{padding:var(--space-3);font-size:12px;color:var(--muted);text-align:center}
 .gk-photo-actions .gk-caption{margin-top:2px}
 
@@ -1351,3 +1352,26 @@ body.gk-login-page{padding:0;background:var(--card)}
   .gk-table-wrap>.gk-toolbar,.gk-table-wrap>.gk-tfoot,.gk-table-wrap>.gk-empty{position:sticky;left:0}
   .gk-table-wrap>.gk-toolbar{z-index:3}
 }
+
+/* Cadastro de cliente: mapa com pin */
+.gk-mapbox{position:relative;border:1px solid var(--line-strong);border-radius:var(--radius-md);overflow:hidden;background:#e8ecf1}
+.gk-mapbox #clMapa{height:320px;width:100%}
+.gk-mapbox .leaflet-container{font-family:inherit;background:#e8ecf1;cursor:crosshair;outline:0}
+.gk-mapbox .leaflet-dragging .leaflet-container,.gk-mapbox .leaflet-marker-draggable{cursor:grab}
+.gk-mapbox .leaflet-control-zoom{border:0;box-shadow:0 1px 4px rgba(16,24,40,.18);border-radius:10px;overflow:hidden;margin:0 12px 12px 0}
+.gk-mapbox .leaflet-control-zoom a{width:36px;height:36px;line-height:36px;color:#1f2937;background:#fff;border:0}
+.gk-mapbox .leaflet-control-zoom a+a{border-top:1px solid var(--line)}
+.gk-pin{background:none;border:0}
+.gk-rua{background:none;border:0}
+.gk-rua span{position:absolute;left:0;top:10px;transform-origin:0 0;white-space:nowrap;font-size:11px;font-weight:600;color:#5b6472;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;translate:-50% 0}
+.gk-pin svg{display:block;filter:drop-shadow(0 2px 3px rgba(16,24,40,.3))}
+@media(max-width:899px){.gk-mapbox #clMapa{height:280px}}
+.gk-field.is-error .gk-ss-menu .gk-input{border-color:var(--line-strong)}
+
+/* Cabeçalho fixo: título e ações das páginas do menu; nas subpáginas, só o botão Voltar */
+:root{--stick-top:0px;--gp-pt:24px;--gp-pl:24px;--gp-pr:32px}
+@media(max-width:899px){:root{--stick-top:46px}}
+@media(max-width:720px){:root{--gp-pt:20px;--gp-pl:16px;--gp-pr:16px}}
+.gpage>.gk-page-head{position:sticky;top:calc(var(--stick-top) + 8px - var(--gp-pt));z-index:30;background:var(--bg);margin:calc(-1*var(--gp-pt)) calc(-1*var(--gp-pr)) 8px calc(-1*var(--gp-pl));padding:var(--gp-pt) var(--gp-pr) 12px var(--gp-pl)}
+.gk-stick{display:flex;position:sticky;top:var(--stick-top);z-index:30;background:var(--bg);margin:-8px calc(-1*var(--gp-pr)) 0 calc(-1*var(--gp-pl));padding:8px var(--gp-pr) var(--space-4) var(--gp-pl)}
+.gk-stick .gk-back{margin:0}

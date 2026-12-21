@@ -58,8 +58,14 @@ window.GK={
     }
     return { test:test, active:function(){return key!=='all';}, reset:function(){ set('all'); } };
   },
+  /* Toda lista suspensa (filtros das tabelas e campos de formulário: seleção, busca, múltipla escolha) abre para baixo, com a busca no topo. Se faltar espaço embaixo, a tela rola um pouco e, se ainda não couber, a lista encolhe. */
+  fitPop:function(field,menu){ var list=menu.querySelector('.gk-ms-list'); list.style.maxHeight='176px';
+    var need=Math.min(menu.offsetHeight,236)+12, r=field.getBoundingClientRect(), room=window.innerHeight-r.bottom-12;
+    if(room<need){ var sc=field.parentElement; while(sc&&sc!==document.body){ var oy=getComputedStyle(sc).overflowY; if((oy==='auto'||oy==='scroll')&&sc.scrollHeight>sc.clientHeight) break; sc=sc.parentElement; }
+      if(sc&&sc!==document.body){ var t0=sc.scrollTop; sc.scrollTop=t0+Math.min(need-room,sc.scrollHeight-sc.clientHeight-t0); } r=field.getBoundingClientRect(); room=window.innerHeight-r.bottom-12; }
+    if(menu.offsetHeight>room) list.style.maxHeight=Math.max(72,176-(menu.offsetHeight-room))+'px'; return r; },
   msHTML:function(id,ph,sp,items,up){
-    return '<div class="gk-ms'+(up?' is-up':'')+'" id="'+id+'"><div class="gk-ms-field"><span class="gk-ms-ph">'+ph+'</span></div><i data-lucide="chevron-down" class="gk-ic gk-ms-chev"></i>'
+    return '<div class="gk-ms" id="'+id+'"><div class="gk-ms-field"><span class="gk-ms-ph">'+ph+'</span></div><i data-lucide="chevron-down" class="gk-ic gk-ms-chev"></i>'
       +'<div class="gk-pop gk-menu"><div class="gk-ms-search"><div class="gk-input-wrap"><i data-lucide="search" class="gk-ic"></i><input class="gk-input gk-input-sm" placeholder="'+sp+'" autocomplete="off"></div></div>'
       +'<div class="gk-ms-list">'+items.map(function(i){ return '<label class="gk-check gk-menu-item" data-t="'+i[1].toLowerCase()+'"><input type="checkbox" value="'+i[0]+'" data-nm="'+i[1]+'">'+i[1]+'</label>'; }).join('')+'<div class="gk-ms-empty" hidden>Nenhum resultado</div></div></div></div>';
   },
@@ -71,10 +77,9 @@ window.GK={
   searchSelect:function(root,onChange){
     var btn=root.querySelector('.gk-ss-btn'), val=root.querySelector('.gk-ss-val'), menu=root.querySelector('.gk-ss-menu'), q=root.querySelector('.gk-ms-search input'), empty=root.querySelector('.gk-ms-empty'), ph=val.textContent, cur='';
     function filtrar(){ var v=q.value.toLowerCase().trim(), n=0; root.querySelectorAll('[data-t]').forEach(function(b){ var ok=!v||b.getAttribute('data-t').indexOf(v)>=0; b.hidden=!ok; if(ok) n++; }); empty.hidden=n>0; }
-    function pos(){ var r=btn.getBoundingClientRect(), h=menu.offsetHeight||240, up=r.top>h+16||r.top>window.innerHeight-r.bottom;
+    function pos(){ var r=GK.fitPop(btn,menu);
       var m=root.closest('.gk-modal'), o=m?m.getBoundingClientRect():{left:0,top:0,bottom:window.innerHeight};
-      menu.style.left=(r.left-o.left)+'px'; menu.style.width=r.width+'px';
-      if(up){ menu.style.top='auto'; menu.style.bottom=(o.bottom-r.top+4)+'px'; } else { menu.style.bottom='auto'; menu.style.top=(r.bottom-o.top+4)+'px'; } }
+      menu.style.left=(r.left-o.left)+'px'; menu.style.width=r.width+'px'; menu.style.bottom='auto'; menu.style.top=(r.bottom-o.top+4)+'px'; }
     function set(v){ cur=v||''; val.textContent=cur||ph; val.classList.toggle('is-ph',!cur); root.querySelectorAll('.gk-menu-item').forEach(function(b){ b.classList.toggle('is-selected',b.getAttribute('data-v')===cur); }); }
     btn.addEventListener('click',function(e){ e.stopPropagation(); if(btn.disabled) return; document.querySelectorAll('.gk-pop.is-open').forEach(function(o){ if(o!==menu) o.classList.remove('is-open'); });
       menu.classList.toggle('is-open'); if(menu.classList.contains('is-open')){ q.value=''; filtrar(); pos(); setTimeout(function(){ q.focus(); },0); } });
@@ -95,7 +100,7 @@ window.GK={
     }
     function filtrar(){ var v=q.value.toLowerCase().trim(), n=0; root.querySelectorAll('label[data-t]').forEach(function(l){ var ok=!v||l.getAttribute('data-t').indexOf(v)>=0; l.hidden=!ok; if(ok) n++; }); empty.hidden=n>0; }
     field.addEventListener('click',function(e){ if(e.target.closest('.gk-ms-chip')) return; e.stopPropagation(); document.querySelectorAll('.gk-pop.is-open').forEach(function(o){ if(o!==menu) o.classList.remove('is-open'); });
-      menu.classList.toggle('is-open'); q.value=''; filtrar(); setTimeout(function(){ if(menu.classList.contains('is-open')) q.focus(); },0); });
+      menu.classList.toggle('is-open'); q.value=''; filtrar(); if(menu.classList.contains('is-open')) GK.fitPop(field,menu); setTimeout(function(){ if(menu.classList.contains('is-open')) q.focus(); },0); });
     menu.addEventListener('click',function(e){ e.stopPropagation(); });
     menu.addEventListener('change',function(){ render(); if(onChange) onChange(); });
     q.addEventListener('input',filtrar);

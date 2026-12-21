@@ -11,7 +11,7 @@
   +'<div class="gk-modal-head"><div class="gk-modal-title"><span class="gk-title-ic">'+ic('route')+'</span><h2 class="gk-h2" id="rtTitle">Cadastrar rota</h2></div><button class="gk-btn gk-btn-secondary gk-btn-icon gk-btn-sm" data-close="ovRota" aria-label="Fechar">'+ic('x')+'</button></div>'
   +'<div class="gk-modal-body" style="border-top:1px solid var(--line)"><form class="gk-form" id="rtForm" onsubmit="return false">'
   +'<div class="gk-field"><label class="gk-label" for="rtNome">Nome da rota<span class="gk-req">*</span></label><input class="gk-input" id="rtNome" placeholder="Ex.: Rota Hospitalar"><span class="gk-error" hidden>Dê um nome à rota.</span></div>'
-  +'<div class="gk-field"><label class="gk-label">Clientes atendidos</label>'+GK.msHTML('rtCli','Selecione os clientes','Buscar cliente',CLI,true)+'</div>'
+  +'<div class="gk-field"><label class="gk-label">Clientes atendidos</label>'+GK.msHTML('rtCli','Selecione os clientes','Buscar cliente',CLI)+'</div>'
   +'<div class="gk-field"><label class="gk-label">Motoristas designados</label>'+GK.msHTML('rtMot','Selecione os motoristas','Buscar motorista',MOT,true)+'<span class="gk-help">Vários motoristas podem fazer a mesma rota.</span></div>'
   +'<div class="gk-logrow" id="rtLog" hidden><span>'+ic('clock')+'Rota criada em 22/10/2026</span><span>'+ic('clock')+'Última edição em 10/11/2026</span></div>'
   +'</form></div>'

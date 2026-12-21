@@ -365,3 +365,9 @@ body.gao-crumb{padding-top:0}
 .cta.cta-danger{display:flex;align-items:center;justify-content:center;gap:var(--space-2);background:var(--card);color:var(--bad-ink);border:1px solid var(--bad)}
 .cta.cta-danger svg{width:16px;height:16px;flex:none}
 .cta.cta-danger.arm{background:var(--bad);color:#fff}
+
+/* Modo escuro do app do motorista: contraste de links, placeholders, avisos e miniaturas */
+:root[data-theme="dark"]{--read:#7da0f2;--accent:#7da0f2;--ph:#8a95a5}
+[data-theme="dark"] .gk-login-link{color:var(--read)}
+[data-theme="dark"] .acc-banner{color:var(--bad-ink)}
+[data-theme="dark"] .thumb{background:linear-gradient(135deg,#252a32,#1d2127);color:#6b727c}

@@ -39,6 +39,6 @@
 .p-abast .tr-v{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;flex:none}
 .p-abast .content{padding-bottom:96px}
 .ab-sheet h2,.ab-sheet .sub{text-align:left}
-.ab-sheet .cta.cta-danger{margin-top:var(--space-3)}
+.ab-sheet .ab-foot .cta.cta-danger{margin-top:0}
 .p-abast .tr-end{display:flex;flex-direction:column;align-items:flex-end;gap:var(--space-1);flex:none}
 .in-err{margin:6px 0 0;font-size:12px;line-height:16px;color:var(--bad)}.in-err[hidden]{display:none}
