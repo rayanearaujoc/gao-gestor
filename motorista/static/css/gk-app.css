@@ -43,12 +43,12 @@ input.txt:focus,textarea.f-area:focus,.sup-select:focus,.sup-area:focus{border-c
 .sec-head{margin-bottom:var(--space-4);gap:var(--space-3)}
 .sec-head h4,.route-top h4,.vehicle-top h4{font-size:13px;line-height:20px;font-weight:600;letter-spacing:0}
 .sec-head p,.route-top .cm,.vehicle-top .mo{font-size:12px;line-height:16px;color:var(--muted)}
-.sec-num{width:22px;height:22px;font-size:11px;background:var(--primary)}
+.sec-num{width:22px;height:22px;font-size:12px;background:var(--primary)}
 .route-ic,.vehicle-ic,.veh-ic,.re-ic{border-radius:var(--radius-md);background:var(--primary-soft);color:var(--primary)}
 .route-ic{width:36px;height:36px}
 .route-stats{border-radius:var(--radius-md)}
-.rstat b{font-size:15px}
-.rstat small{font-size:11px}
+.rstat b{font-size:16px}
+.rstat small{font-size:12px}
 .pslot-empty,.photo-big{border:1px dashed var(--line-strong);border-radius:var(--radius-md);background:var(--row);padding:var(--space-5)}
 .pslot-empty .pt,.photo-big .pt{font-size:13px;font-weight:500;color:var(--fg)}
 .pslot-empty .ps,.photo-big .ps{font-size:12px}
@@ -65,7 +65,7 @@ input.txt:focus,textarea.f-area:focus,.sup-select:focus,.sup-area:focus{border-c
 
 /* ---- modais (sheets) ---- */
 .sheet{border-radius:var(--radius-lg) var(--radius-lg) 0 0}
-.sheet h2{font-size:15px;line-height:24px;font-weight:600}
+.sheet h2{font-size:16px;line-height:24px;font-weight:600}
 .sheet .sub,.sup-sub{font-size:12px;line-height:16px}
 .sheet-x,.sup-x{border-radius:var(--radius-md);border:1px solid var(--line-strong)}
 .sup-ico,.sheet-top .ico{border-radius:var(--radius-md);background:var(--primary-soft);color:var(--primary)}
@@ -73,7 +73,7 @@ input.txt:focus,textarea.f-area:focus,.sup-select:focus,.sup-area:focus{border-c
 @media(min-width:640px){.sheet{border-radius:var(--radius-lg)}}
 
 /* ---- selos de status (kit: 20px, raio pequeno) ---- */
-.rt-status{border-radius:var(--radius-sm);padding:0 var(--space-2);height:20px;font-size:11px;font-weight:500;background:var(--primary)}
+.rt-status{border-radius:var(--radius-sm);padding:0 var(--space-2);height:20px;font-size:12px;font-weight:500;background:var(--primary)}
 
 /* ---- menu: hambúrguer em escadinha no começo do cabeçalho (celular e desktop) ---- */
 .gk-menu-btn{display:inline-flex;margin-left:-8px;margin-right:0}
@@ -120,7 +120,7 @@ input.txt:focus,textarea.f-area:focus,.sup-select:focus,.sup-area:focus{border-c
 .htbl thead th{background:var(--row);color:var(--muted);font-weight:500;border-bottom:1px solid var(--line)}
 .act-eye{border-radius:var(--radius-md);color:var(--muted)}
 .act-eye:hover{background:var(--row);color:var(--fg)}
-.hpill{height:20px;padding:0 var(--space-2);border-radius:var(--radius-sm);font-size:11px;font-weight:500}
+.hpill{height:20px;padding:0 var(--space-2);border-radius:var(--radius-sm);font-size:12px;font-weight:500}
 .hpill.bad{color:var(--bad-ink)}
 .trip-list,.empty{border-radius:var(--radius-lg);box-shadow:var(--shadow-card)}
 .trip-row{padding:var(--space-3) var(--space-4)}
@@ -175,9 +175,9 @@ input.txt:focus,textarea.f-area:focus,.sup-select:focus,.sup-area:focus{border-c
 /* ---- "Suas rotas de hoje" e textos dos cards maiores ---- */
 .section-row h3{font-size:16px;font-weight:600}
 .section-row span{font-size:13px}
-.route-top h4{font-size:15px}
+.route-top h4{font-size:16px}
 .route-top .cm{font-size:13px}
-.rstat b{font-size:17px}
+.rstat b{font-size:16px}
 .rstat small{font-size:13px}
 
 /* ---- animações de entrada (modais, sheets, menus) ---- */
@@ -197,7 +197,7 @@ input.txt:focus,textarea.f-area:focus,.sup-select:focus,.sup-area:focus{border-c
 .route-stats{margin:var(--space-5) 0}
 .route-stats .rstat{display:flex;flex-direction:column;align-items:center;gap:var(--space-1);padding:var(--space-4) var(--space-2);text-align:center}
 .rstat + .rstat{padding-left:var(--space-2)}
-.rstat b{display:block;margin:0;font-size:18px;line-height:24px}
+.rstat b{display:block;margin:0;font-size:20px;line-height:24px}
 .rstat small{display:block;font-size:12px;line-height:16px}
 
 /* ---- números mais nítidos nos cards de rota + botões menores no desktop ---- */
@@ -209,7 +209,7 @@ input.txt:focus,textarea.f-area:focus,.sup-select:focus,.sup-area:focus{border-c
     min-height:var(--ctl-md);padding-left:var(--space-4);padding-right:var(--space-4);font-size:13px}
   .route-stats{margin:var(--space-4) 0}
   .route-stats .rstat{padding:var(--space-3) var(--space-2)}
-  .rstat b{font-size:17px}
+  .rstat b{font-size:16px}
 }
 
 /* ---- desktop: fontes menores (os aumentos ficam só no celular) ---- */
@@ -219,24 +219,24 @@ input.txt:focus,textarea.f-area:focus,.sup-select:focus,.sup-area:focus{border-c
   .route-top h4{font-size:13px}
   .route-top .cm{font-size:12px}
   .route-top{gap:var(--space-3);margin-bottom:var(--space-3)}
-  .rstat b{font-size:15px;line-height:20px}
-  .rstat small{font-size:11px;line-height:14px}
+  .rstat b{font-size:16px;line-height:20px}
+  .rstat small{font-size:12px;line-height:14px}
   .route-stats .rstat{padding:var(--space-2)}
-  .hello-t{font-size:18px}
+  .hello-t{font-size:20px}
   .hello-t .gk-wave{width:18px;height:22px}
   .route-ic{width:36px;height:36px}
-  .route-btn{font-size:12.5px}
+  .route-btn{font-size:12px}
 }
 
 /* ---- números dos cards de rota menores (mobile e desktop) ---- */
 .rstat b{font-size:14px;line-height:20px;font-weight:600}
 .rstat small{font-size:12px}
-@media(min-width:700px){.rstat b{font-size:13px;line-height:18px}.rstat small{font-size:11px}}
+@media(min-width:700px){.rstat b{font-size:13px;line-height:18px}.rstat small{font-size:12px}}
 
 /* ---- estado sem rota (folguista): mais respiro ---- */
 .route.route-empty,.route-empty{padding:var(--space-10,56px) var(--space-8) var(--space-10,56px)}
 .re-ic{margin-bottom:var(--space-5)}
-.route-empty h4{margin-bottom:var(--space-2);font-size:15px}
+.route-empty h4{margin-bottom:var(--space-2);font-size:16px}
 .route-empty p{font-size:13px;line-height:20px;max-width:320px}
 @media(min-width:700px){.route-empty{padding:72px var(--space-8)}.route-empty h4{font-size:14px}.route-empty p{font-size:12px}}
 .tr-sub{white-space:normal;line-height:18px}.tr-sub .gk-sep{margin:0 var(--space-2)}
@@ -244,7 +244,7 @@ input.txt:focus,textarea.f-area:focus,.sup-select:focus,.sup-area:focus{border-c
 /* ---- "Iniciar rota extra": bem maior e fácil de tocar no celular ---- */
 @media(max-width:699px){
   .fab{left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));
-    justify-content:center;min-height:60px;padding:0 var(--space-6);border-radius:var(--radius-lg);font-size:15px;font-weight:600;gap:var(--space-3);box-shadow:var(--shadow-pop)}
+    justify-content:center;min-height:60px;padding:0 var(--space-6);border-radius:var(--radius-lg);font-size:16px;font-weight:600;gap:var(--space-3);box-shadow:var(--shadow-pop)}
   .fab svg{width:20px;height:20px}
   #viewHome .content{padding-bottom:112px}
 }
@@ -255,11 +255,11 @@ input.txt:focus,textarea.f-area:focus,.sup-select:focus,.sup-area:focus{border-c
 .rstat + .rstat{border-left:1px solid var(--line);padding-left:var(--space-2)}
 .rstat b{font-size:16px;line-height:22px;font-weight:600}
 .rstat small{font-size:12px}
-@media(min-width:700px){.route-stats .rstat{padding:var(--space-3) var(--space-2)}.rstat b{font-size:14px;line-height:20px}.rstat small{font-size:11px}}
+@media(min-width:700px){.route-stats .rstat{padding:var(--space-3) var(--space-2)}.rstat b{font-size:14px;line-height:20px}.rstat small{font-size:12px}}
 
 /* ---- "Iniciar rota extra": continua sendo FAB (pílula no canto), só maior no celular ---- */
 @media(max-width:699px){
-  .fab{left:auto;right:max(16px,env(safe-area-inset-right,0px));min-height:60px;padding:0 var(--space-6) 0 var(--space-5);border-radius:999px;font-size:15px;gap:var(--space-3);box-shadow:var(--shadow-pop)}
+  .fab{left:auto;right:max(16px,env(safe-area-inset-right,0px));min-height:60px;padding:0 var(--space-6) 0 var(--space-5);border-radius:999px;font-size:16px;gap:var(--space-3);box-shadow:var(--shadow-pop)}
 }
 
 /* ---- rodapé GAO Sistemas ---- */
@@ -294,7 +294,7 @@ input.txt:focus,textarea.f-area:focus,.sup-select:focus,.sup-area:focus{border-c
 .hello-t{white-space:normal;align-items:center;line-height:26px}
 .hello-t .gk-wave{width:30px;height:36px;margin-right:var(--space-3);flex:none}
 .hello-tx{display:flex;flex-direction:column;font-size:20px;line-height:26px;font-weight:600}
-@media(min-width:700px){.hello-tx{font-size:18px;line-height:24px}.hello-t .gk-wave{width:26px;height:32px}}
+@media(min-width:700px){.hello-tx{font-size:20px;line-height:24px}.hello-t .gk-wave{width:26px;height:32px}}
 
 /* celular: menu e data na mesma linha; embaixo "Olá, Ronaldo" numa linha só */
 @media(max-width:699px){
@@ -302,7 +302,7 @@ input.txt:focus,textarea.f-area:focus,.sup-select:focus,.sup-area:focus{border-c
   .hello-head>.gk-menu-btn{grid-row:1;grid-column:1}
   .hello-head>.gk-datechip{grid-row:1;grid-column:2;justify-self:end}
   .hello-head>div:not(.gk-datechip){grid-row:2;grid-column:1 / -1;margin:0}
-  .hello-tx{flex-direction:row;gap:6px;font-size:22px;line-height:28px;white-space:nowrap}
+  .hello-tx{flex-direction:row;gap:6px;font-size:20px;line-height:28px;white-space:nowrap}
   .hello-t .gk-wave{width:24px;height:30px;margin-right:var(--space-3)}
 }
 
@@ -354,7 +354,7 @@ body.gao-crumb{padding-top:0}
 .gf-mk svg{width:8px;height:8px;fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
 .gf-step.done .gf-mk{background:var(--read);border-color:var(--read);color:#fff}
 .gf-step.cur .gf-mk{background:var(--primary);border-color:var(--primary);color:#fff}
-.gf-name{margin-top:0;font-size:12.5px;line-height:1;color:inherit;font-weight:500}
+.gf-name{margin-top:0;font-size:12px;line-height:1;color:inherit;font-weight:500}
 .gf-step.done .gf-name{color:var(--fg)}
 .gf-step.cur{border-bottom-color:var(--primary)}
 .gf-step.cur .gf-name{color:var(--fg);font-weight:600}
@@ -371,3 +371,25 @@ body.gao-crumb{padding-top:0}
 [data-theme="dark"] .gk-login-link{color:var(--read)}
 [data-theme="dark"] .acc-banner{color:var(--bad-ink)}
 [data-theme="dark"] .thumb{background:linear-gradient(135deg,#252a32,#1d2127);color:#6b727c}
+
+/* ---- alinhamento com o app real (escala 12/13/14/16/20, controles de 44px no celular) ---- */
+@media(max-width:699px){
+  .foot-btn,.route-btn,.cta,.sup-send,.sd-close,.sim,.av-go,.lg-btn,.go-btn,.ex-val,.p-rota .sheet>button,.btn,.pf-btn,.manual button,.avisar-sheet .av-go,.gk-btn{
+    min-height:var(--ctl-lg);padding-left:var(--space-4);padding-right:var(--space-4);font-size:14px;font-weight:600}
+  input.txt,.manual input,.sup-select,.field .box{height:var(--ctl-lg);min-height:var(--ctl-lg);font-size:16px}
+  textarea.f-area,.sup-area{font-size:16px}
+  .fil-pill{height:var(--ctl-lg)}
+  .sheet h2{font-size:16px}
+  .section-row span{font-size:12px;font-weight:400}
+  .route-top .cm{font-size:12px}
+  .fab{min-height:52px;font-size:16px}
+  .gk-input{font-size:16px}
+  .gk-tab{font-size:14px}
+  .tr-rota{font-size:14px}
+  .ab-date-v{height:var(--ctl-lg);font-size:16px}
+  .sheet-x,.sup-x,.avisar-sheet .sheet-x{width:var(--ctl-lg);height:var(--ctl-lg)}
+}
+@media(max-width:899px){
+  .gao-nav{height:var(--ctl-lg);font-size:14px}
+  .gao-sh{font-size:12px;font-weight:700;letter-spacing:.1em}
+}

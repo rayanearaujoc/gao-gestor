@@ -2,7 +2,7 @@
 
 /* título da página — agora no conteúdo, na mesma linha dos filtros */
 .h-head{margin:0;min-width:0}
-.h-head h2{margin:0;font-size:18px;font-weight:600;letter-spacing:-.02em}
+.h-head h2{margin:0;font-size:16px;font-weight:600;letter-spacing:-.02em}
 .h-head p{margin:2px 0 0;font-size:12px;color:var(--muted)}
 
 /* ===== Barra de filtros: Limpar à esquerda · filtros compactos à direita ===== */
@@ -17,7 +17,7 @@
 .fil-pill input{font-variant-numeric:tabular-nums}
 .fil-pill select:focus,.fil-pill input:focus{outline:none}
 .fil-pill select{appearance:none;-webkit-appearance:none;padding-right:16px;background-repeat:no-repeat;background-position:right center;background-size:12px 12px;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="%230F172A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>')}
-.fil-clear{border:none;background:none;color:var(--read);font-size:12.5px;font-weight:600;cursor:pointer;padding:6px 2px;margin-right:6px}
+.fil-clear{border:none;background:none;color:var(--read);font-size:12px;font-weight:600;cursor:pointer;padding:6px 2px;margin-right:6px}
 .fil-clear:hover{text-decoration:underline}
 
 /* mobile: filtros ocupam a largura toda, empilhados; "Limpar" full-width embaixo */
@@ -34,8 +34,8 @@
 .sc{position:relative;background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column}
 .sc-ic{position:absolute;top:16px;right:16px;width:26px;height:26px;border-radius:8px;background:var(--info-bg);color:var(--read);display:grid;place-items:center}
 .sc-ic svg{width:14px;height:14px}
-.sc small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:.03em;text-transform:uppercase;padding-right:38px}
-.sc b{display:block;font-size:22px;font-weight:700;margin-top:auto;padding-top:8px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.sc small{display:block;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.03em;text-transform:uppercase;padding-right:38px}
+.sc b{display:block;font-size:20px;font-weight:700;margin-top:auto;padding-top:8px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 /* cards brancos (viagens/km): sem subtítulo, então centraliza o conteúdo verticalmente */
 .sc:not(.aprov){justify-content:center}
 .sc:not(.aprov) b{margin-top:0;padding-top:10px}
@@ -43,7 +43,7 @@
 .sc.aprov .sc-ic{background:rgba(255,255,255,.18);color:#fff}
 .sc.aprov small{color:rgba(255,255,255,.78)}
 .sc.aprov b{font-size:28px;margin-top:10px;padding-top:0}
-.sc.aprov .sub{font-size:11.5px;color:rgba(255,255,255,.85);margin-top:7px;font-weight:500}
+.sc.aprov .sub{font-size:12px;color:rgba(255,255,255,.85);margin-top:7px;font-weight:500}
 @media(max-width:640px){
   .sum-grid{grid-template-columns:1fr 1fr}
   .sc.aprov{grid-column:1 / -1}
@@ -84,7 +84,7 @@ table.htbl{width:100%;border-collapse:collapse;font-size:13px;min-width:580px;ta
 .act-eye svg{width:18px;height:18px;display:block}
 .acts .off{color:var(--ph)}
 
-.hpill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;border-radius:20px;padding:4px 10px;white-space:nowrap}
+.hpill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;border-radius:20px;padding:4px 10px;white-space:nowrap}
 .hpill.ok{background:var(--ok-bg);color:var(--ok-ink)}
 .hpill.bad{background:var(--bad-bg);color:var(--bad)}
 
@@ -95,7 +95,7 @@ table.htbl{width:100%;border-collapse:collapse;font-size:13px;min-width:580px;ta
 .trip-row:last-child{border-bottom:none}
 .trip-row.clickable{cursor:pointer}
 .tr-main{flex:1;min-width:0}
-.tr-rota{font-size:14.5px;font-weight:600;color:var(--fg)}
+.tr-rota{font-size:14px;font-weight:600;color:var(--fg)}
 .tr-sub{font-size:12px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
 .tr-chev{width:18px;height:18px;color:var(--ph);flex:none}
 .tr-chev.off{color:var(--line)}
@@ -109,7 +109,7 @@ table.htbl{width:100%;border-collapse:collapse;font-size:13px;min-width:580px;ta
 /* estado vazio */
 .empty{text-align:center;color:var(--muted);padding:46px 24px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;align-items:center}
 .empty h4{margin:16px 0 6px;font-size:16px;font-weight:600;color:var(--fg)}
-.empty p{margin:0;font-size:13.5px;line-height:1.5;max-width:300px}
+.empty p{margin:0;font-size:14px;line-height:1.5;max-width:300px}
 
 /* ≥900px a topbar branca aparece: título vai pra ela e sai do conteúdo */
 @media(min-width:900px){
