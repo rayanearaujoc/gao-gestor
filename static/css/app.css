@@ -224,7 +224,7 @@ svg.lucide{width:20px;height:20px;stroke-width:2;flex:none}
 .gao-avatar{width:32px;height:32px;border-radius:50%;background:var(--read);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;flex:none}
 .gao-pt{flex:1;min-width:0;text-align:left}
 .gao-pt b{display:block;color:var(--fg);font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gao-pt small{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:3px}
+.gao-pt small{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:3px}
 .gao-pc-cx{color:var(--muted);display:grid;flex:none}
 
 /* popover do perfil (Meu perfil / Sair) */
@@ -310,7 +310,7 @@ svg.lucide{width:20px;height:20px;stroke-width:2;flex:none}
 .gao-bm img{width:27px;height:27px;filter:brightness(0) invert(1)}
 .gao-bt{display:flex;flex-direction:column;line-height:1.1;color:#fff}
 .gao-bt b{font-size:17px;font-weight:800;letter-spacing:.02em}
-.gao-bt small{font-size:10.5px;font-weight:600;color:rgba(255,255,255,.62);margin-top:3px}
+.gao-bt small{font-size:12px;font-weight:600;color:rgba(255,255,255,.62);margin-top:3px}
 .gao-col .gao-bt{display:none}
 .gao-x{color:rgba(255,255,255,.7)}.gao-x:hover{background:rgba(255,255,255,.1);color:#fff}
 .gao-nav{color:rgba(255,255,255,.72)}
