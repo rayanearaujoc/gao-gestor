@@ -438,8 +438,8 @@
 
   window.GAO = { open:openMenu, close:closeMenu, icons:icons, renderFlow:renderFlow, flowHTML:flowHTML, getTrip:getTrip, setTrip:setTrip, clearTrip:clearTrip, save:save, load:load, remove:remove, shrink:shrink, startCamera:startCamera, truck:TRUCK_SVG };
 
-  // mostra a página só com o menu montado e liga as transições depois do 1º desenho (sem pulo ao trocar de página)
-  function revela(){ var h=document.documentElement; h.classList.add('gao-ready'); requestAnimationFrame(function(){ requestAnimationFrame(function(){ h.classList.add('gao-anim'); }); }); }
+  // o estado do menu já veio do <head> (gao-pre-col); aqui o body assume e as transições só ligam depois do 1º desenho
+  function revela(){ var h=document.documentElement; h.classList.remove('gao-pre-col'); h.classList.add('gao-ready'); requestAnimationFrame(function(){ requestAnimationFrame(function(){ h.classList.add('gao-anim'); }); }); }
   function inicia(){ try{ build(); } finally{ revela(); } }
   if(document.readyState !== 'loading') inicia();
   else document.addEventListener('DOMContentLoaded', inicia);
