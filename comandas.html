@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<script>try{var d=document.documentElement;if(JSON.parse(localStorage.getItem("gao_theme")||"null")==="dark")d.setAttribute("data-theme","dark");if(JSON.parse(localStorage.getItem("gao_side_collapsed")||"null"))d.classList.add("gao-pre-col")}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>GAO Gestor · Comandas</title>
@@ -127,17 +128,17 @@
     {id:42415,cli:'Hospital Amparo',tipo:'Entrega',g:5,st:'Entregue na lavanderia',d:'17/11/2026'},
     {id:42414,cli:'HEMU',tipo:'Coleta',g:6,st:'Aguardando coleta',d:'17/11/2026'},
     {id:42413,cli:'Hotel Le Jardin',tipo:'Coleta',g:3,st:'Coleta realizada',d:'17/11/2026'},
-    {id:42409,cli:'Santa Casa',tipo:'Entrega',g:4,st:'Conferência realizada',d:'17/11/2026'},
-    {id:42403,cli:'Laboratório Central',tipo:'Entrega',g:2,st:'Triagem',d:'17/11/2026'},
-    {id:42398,cli:'Clínica São Lucas',tipo:'Entrega',g:3,st:'Expedição realizada',d:'17/11/2026'},
+    {id:42409,cli:'Santa Casa',tipo:'Entrega',g:4,st:'Entregue na lavanderia',d:'17/11/2026'},
+    {id:42403,cli:'Laboratório Central',tipo:'Entrega',g:2,st:'Entregue na lavanderia',d:'17/11/2026'},
+    {id:42398,cli:'Clínica São Lucas',tipo:'Entrega',g:3,st:'Entregue na lavanderia',d:'17/11/2026'},
     {id:42391,cli:'Hotel Le Jardin',tipo:'Entrega',g:4,st:'Em trânsito',d:'17/11/2026'},
     {id:42390,cli:'Albert Einstein',tipo:'Entrega',g:5,st:'Em trânsito',d:'17/11/2026'},
     {id:42383,cli:'Hospital Dia',tipo:'Entrega',g:4,st:'Entregue',d:'17/11/2026'},
     {id:42364,cli:'Hospital Amparo',tipo:'Entrega',g:4,st:'Entregue',d:'15/11/2026'}
   ];
   var EXTRA=[];
-  var BADGE={'Liberada':'gk-badge gk-badge-info','Aguardando coleta':'gk-badge gk-badge-warn','Coleta realizada':'gk-badge gk-badge-info','Entregue na lavanderia':'gk-badge gk-badge-info','Conferência realizada':'gk-badge gk-badge-info','Triagem':'gk-badge gk-badge-info','Expedição realizada':'gk-badge gk-badge-info','Em trânsito':'gk-badge gk-badge-info','Entregue':'gk-badge gk-badge-ok','Coletada':'gk-badge gk-badge-ok'};
-  var STS=['Liberada','Aguardando coleta','Coleta realizada','Entregue na lavanderia','Conferência realizada','Triagem','Expedição realizada','Em trânsito','Entregue','Coletada'];
+  var BADGE={'Liberada':'gk-badge gk-badge-info','Aguardando coleta':'gk-badge gk-badge-warn','Coleta realizada':'gk-badge gk-badge-info','Entregue na lavanderia':'gk-badge gk-badge-info','Em trânsito':'gk-badge gk-badge-info','Entregue':'gk-badge gk-badge-ok','Coletada':'gk-badge gk-badge-ok'};
+  var STS=['Liberada','Aguardando coleta','Coleta realizada','Entregue na lavanderia','Em trânsito','Entregue','Coletada'];
   var plano=(location.hash==='#sem-crm')?'sem':'crm', M=[], nextId=2049;
   var state={q:'',cli:[],st:[],page:1}, PAGE=10, shown=[];
   function ini(n){ var w=n.split(' ').filter(function(x){ return x&&!/^(de|da|do|das|dos|e)$/i.test(x); }); return (w.length>1?w[0][0]+w[1][0]:n.slice(0,2)).toUpperCase(); }
