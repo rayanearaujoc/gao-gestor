@@ -367,10 +367,10 @@ body.gao-crumb{padding-top:0}
 .cta.cta-danger.arm{background:var(--bad);color:#fff}
 
 /* Modo escuro do app do motorista: contraste de links, placeholders, avisos e miniaturas */
-:root[data-theme="dark"]{--read:#7da0f2;--accent:#7da0f2;--ph:#8a95a5}
+:root[data-theme="dark"]{--read:#6b9bff;--accent:#6b9bff;--ph:#66738b}
 [data-theme="dark"] .gk-login-link{color:var(--read)}
 [data-theme="dark"] .acc-banner{color:var(--bad-ink)}
-[data-theme="dark"] .thumb{background:linear-gradient(135deg,#252a32,#1d2127);color:#6b727c}
+[data-theme="dark"] .thumb{background:linear-gradient(135deg,#17223a,#111a2c);color:#66738b}
 
 /* ---- alinhamento com o app real (escala 12/13/14/16/20, controles de 44px no celular) ---- */
 @media(max-width:699px){

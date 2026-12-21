@@ -22,14 +22,14 @@
 
 /* ===== DARK MODE (toggle via [data-theme="dark"] no <html>) ===== */
 :root[data-theme="dark"]{
-  --primary:#3a75d6; --read:#3a75d6; --accent:#3a75d6;
-  --info-bg:#1d2635; --info-ink:#b9cbef;
-  --ok:#4fa06c; --ok-ink:#8cc5a0; --ok-bg:#1c2a21;
-  --coleta:#c9963f; --coleta-ink:#ddb878;
-  --bad:#d46a6a; --bad-bg:#2e1d1d;
-  --bg:#15171b; --card:#1b1e23; --row:#22262c;
-  --fg:#e6e8eb; --muted:#99a0aa; --line:#2d323a; --ph:#6b727c;
-  --shadow:0 2px 6px -1px rgba(0,0,0,.35),0 12px 30px -6px rgba(0,0,0,.45);
+  --primary:#3b82f6; --read:#6b9bff; --accent:#3b82f6;
+  --info-bg:#14233f; --info-ink:#bcd0ff;
+  --ok:#34b36a; --ok-ink:#7fd6a2; --ok-bg:#0f2a1f;
+  --coleta:#d9a040; --coleta-ink:#e8c27a;
+  --bad:#e5666b; --bad-bg:#2d1519;
+  --bg:#0b1220; --card:#111a2c; --row:#17223a;
+  --fg:#e8edf6; --muted:#9aa7bd; --line:#18243d; --ph:#66738b;
+  --shadow:none;
   --pop-shadow:0 10px 34px rgba(0,0,0,.55);
   color-scheme:dark;
 }
@@ -332,8 +332,8 @@ svg.lucide{width:20px;height:20px;stroke-width:2;flex:none}
 .gao-pop-item .pii{background:rgba(255,255,255,.1);color:rgba(255,255,255,.85)}
 .gao-pop-item.me .pii{background:var(--primary);color:#fff}
 .gao-pop-dv{background:rgba(255,255,255,.14)}
-[data-theme="dark"] .gao-side{--sb:#111316;border-right:1px solid #262a31}
-[data-theme="dark"] .gao-pop{background:#1b1e23}
+[data-theme="dark"] .gao-side{--sb:#0f1d3d;border-right:1px solid #18243d}
+[data-theme="dark"] .gao-pop{background:#111a2c}
 [data-theme="dark"] .gao-nav.active{background:rgba(255,255,255,.08)}
 
 
@@ -343,7 +343,7 @@ svg.lucide{width:20px;height:20px;stroke-width:2;flex:none}
   .gao-topbar .gao-burger,.gao-topbar .gao-top-back,.gao-topbar .gao-top-title b,.gao-topbar .gbc-seg:last-child,.gao-topbar .gao-top-greet .gtg-hi,.gao-topbar .gao-top-greet .gtg-name{color:#fff}
   .gao-topbar .gao-burger:hover{background:rgba(255,255,255,.1)}
   .gao-topbar .gao-top-back svg,.gao-topbar .gbc-seg,.gao-topbar .gbc-ic,.gao-topbar .gao-top-title small,.gao-topbar .gbc-sep{color:rgba(255,255,255,.7)}
-  [data-theme="dark"] .gao-topbar{background:#111316;border-bottom:1px solid #262a31}
+  [data-theme="dark"] .gao-topbar{background:#0f1d3d;border-bottom:1px solid #18243d}
   body:has(.gao-topbar) #gaoTheme{color:rgba(255,255,255,.8)}
 }
 

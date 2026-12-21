@@ -22,21 +22,21 @@
 
 /* ===== DARK MODE (toggle via [data-theme="dark"] no <html>) ===== */
 :root[data-theme="dark"]{
-  --primary:#3B82F6; --read:#4D76E6; --accent:#3B82F6;
-  --info-bg:#182742; --info-ink:#C4D6FF;
-  --ok:#22C55E; --ok-ink:#5CE08A; --ok-bg:#15291D;
-  --coleta:#F59E0B; --coleta-ink:#FBBF24;
-  --bad:#F87171; --bad-bg:#2E1719;
-  --bg:#0F1319; --card:#181D25; --row:#1F2630;
-  --fg:#E9EEF5; --muted:#9BA8B9; --line:#2A3140; --ph:#6C7785;
-  --shadow:0 2px 6px -1px rgba(0,0,0,.35),0 12px 30px -6px rgba(0,0,0,.45);
+  --primary:#3b82f6; --read:#6b9bff; --accent:#3b82f6;
+  --info-bg:#14233f; --info-ink:#bcd0ff;
+  --ok:#34b36a; --ok-ink:#7fd6a2; --ok-bg:#0f2a1f;
+  --coleta:#d9a040; --coleta-ink:#e8c27a;
+  --bad:#e5666b; --bad-bg:#2d1519;
+  --bg:#0b1220; --card:#111a2c; --row:#17223a;
+  --fg:#e8edf6; --muted:#9aa7bd; --line:#18243d; --ph:#66738b;
+  --shadow:none;
   --pop-shadow:0 10px 34px rgba(0,0,0,.55);
   color-scheme:dark;
 }
 /* dark: cores fixas (não-token) que precisam de ajuste */
 [data-theme="dark"] .pslot-empty .pt,[data-theme="dark"] .photo-big .pt{color:var(--fg)}
 [data-theme="dark"] .acc-note p{color:#FCA5A5}
-[data-theme="dark"] .htbl thead th{background:#1C2434;color:#A9BAD9}
+[data-theme="dark"] .htbl thead th{background:var(--row);color:var(--muted)}
 *{box-sizing:border-box}
 html,body{height:auto;min-height:100%;margin:0}
 body{background:var(--bg);color:var(--fg);font-family:var(--f-sans);line-height:1.45;font-size:13px;transition:padding-left .22s ease}
