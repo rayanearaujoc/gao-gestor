@@ -1375,3 +1375,10 @@ body.gk-login-page{padding:0;background:var(--card)}
 .gpage>.gk-page-head{position:sticky;top:calc(var(--stick-top) + 8px - var(--gp-pt));z-index:30;background:var(--bg);margin:calc(-1*var(--gp-pt)) calc(-1*var(--gp-pr)) 8px calc(-1*var(--gp-pl));padding:var(--gp-pt) var(--gp-pr) 12px var(--gp-pl)}
 .gk-stick{display:flex;position:sticky;top:var(--stick-top);z-index:30;background:var(--bg);margin:-8px calc(-1*var(--gp-pr)) 0 calc(-1*var(--gp-pl));padding:8px var(--gp-pr) var(--space-4) var(--gp-pl)}
 .gk-stick .gk-back{margin:0}
+
+/* Foco dos campos: só o stroke fica azul, sem sombra nem brilho */
+.gk-input:focus,.gk-select:focus,.gk-textarea:focus,
+.ginput:focus,.gsel:focus,.gsel-full:focus,.gsearch input:focus,.gt-fi:focus,.gt-fs:focus,.gfilter:focus,.gct-search input:focus,.minput:focus,.gms-search input:focus{outline:none;border-color:var(--primary);box-shadow:none}
+.gk-ms:focus-within .gk-ms-field,.gk-ms-field:focus-within{border-color:var(--primary)}
+.gk-field.is-error .gk-input:focus,.gk-field.is-error .gk-select:focus,.gk-field.is-error .gk-textarea:focus{border-color:var(--bad)}
+.gk-field.is-error .gk-ss-menu .gk-input:focus{border-color:var(--primary)}
