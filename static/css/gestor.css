@@ -855,3 +855,8 @@ button.gao-pop-item{width:100%;background:none;border:0;cursor:pointer;text-alig
   .mform-1col{display:block}
   .mform-1col .mgrid{grid-template-columns:1fr}
 }
+
+/* Abertura da página sem pulo: esconde até o menu estar montado e só liga as transições depois do 1º desenho */
+html:not(.gao-ready) body{visibility:hidden;animation:gaoShow 0s 1.5s forwards}
+@keyframes gaoShow{to{visibility:visible}}
+html:not(.gao-anim) *,html:not(.gao-anim) *::before,html:not(.gao-anim) *::after{transition:none!important}

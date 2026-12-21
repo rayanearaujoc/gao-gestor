@@ -438,8 +438,11 @@
 
   window.GAO = { open:openMenu, close:closeMenu, icons:icons, renderFlow:renderFlow, flowHTML:flowHTML, getTrip:getTrip, setTrip:setTrip, clearTrip:clearTrip, save:save, load:load, remove:remove, shrink:shrink, startCamera:startCamera, truck:TRUCK_SVG };
 
-  if(document.readyState !== 'loading') build();
-  else document.addEventListener('DOMContentLoaded', build);
+  // mostra a página só com o menu montado e liga as transições depois do 1º desenho (sem pulo ao trocar de página)
+  function revela(){ var h=document.documentElement; h.classList.add('gao-ready'); requestAnimationFrame(function(){ requestAnimationFrame(function(){ h.classList.add('gao-anim'); }); }); }
+  function inicia(){ try{ build(); } finally{ revela(); } }
+  if(document.readyState !== 'loading') inicia();
+  else document.addEventListener('DOMContentLoaded', inicia);
 })();
 
 /* ?novo=1 abre o modal de cadastro da tela (usado pelos Primeiros passos do Início) */
