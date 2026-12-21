@@ -152,7 +152,7 @@ a{color:inherit}
 .ds-toast-s .gk-toast{animation:none}
 
 .ds-msst .gk-ms .gk-pop{display:block}
-.ds-msst .ds-stage-r:last-child{padding-top:220px}
+.ds-msst .ds-stage-r:last-child{padding-bottom:250px}
 
 /* telas reais em iframe */
 .ds-scr-bar{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap}
@@ -196,3 +196,34 @@ a{color:inherit}
   .ds-spc-r{grid-template-columns:72px 48px minmax(0,1fr);padding:var(--space-3) var(--space-4)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ds-side{transition:none}}
+
+/* modo escuro: princípios, comparação e contraste */
+.ds-pr{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--space-3)}
+.ds-pr-i{display:flex;flex-direction:column;gap:var(--space-1);padding:var(--space-4);border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--card)}
+.ds-pr-i b{font-weight:600}
+.ds-pr-i span{color:var(--muted)}
+.ds-tm-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
+.ds-tm{display:flex;flex-direction:column;gap:var(--space-3);min-width:0;padding:var(--space-4);border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--bg);color:var(--fg)}
+.ds-tm-t{font-size:12px;line-height:16px;font-weight:500;color:var(--muted)}
+.ds-tm-c{display:flex;flex-direction:column;padding:var(--space-2) var(--space-4)}
+.ds-tm-r{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:var(--space-3) 0;border-top:1px solid var(--line)}
+.ds-tm-r:first-child{border-top:0}
+.ds-tm-b{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.ds-trow-ct{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr)}
+.ds-ct{display:flex;align-items:center;gap:var(--space-3)}
+.ds-ct b{font-weight:600;min-width:64px}
+@media(max-width:860px){.ds-tm-g{grid-template-columns:minmax(0,1fr)}.ds-trow-ct{grid-template-columns:minmax(0,1fr)}}
+
+/* como usar e novidades */
+.ds-steps{margin:0 0 var(--space-4);padding:0;list-style:none;counter-reset:ds;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--space-3)}
+.ds-steps li{counter-increment:ds;display:flex;flex-direction:column;gap:var(--space-1);padding:var(--space-4);border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--card)}
+.ds-steps li::before{content:counter(ds);width:24px;height:24px;margin-bottom:var(--space-2);border-radius:var(--radius-full);background:var(--primary-soft);color:var(--primary-ink);display:grid;place-items:center;font-size:12px;line-height:16px;font-weight:600}
+.ds-steps b{font-weight:600}
+.ds-steps span{color:var(--muted)}
+.ds-log-r{display:grid;grid-template-columns:104px minmax(0,1fr);gap:var(--space-4);padding:var(--space-3) var(--space-5);border-top:1px solid var(--line)}
+.ds-log-r:first-child{border-top:0}
+.ds-log-r span{color:var(--muted)}
+@media(max-width:560px){.ds-log-r{grid-template-columns:minmax(0,1fr);gap:var(--space-1)}}
+
+/* abertura no escuro: mesmo azul liso da faixa do app */
+[data-theme="dark"] .ds-hero{background:#1d3f8f}

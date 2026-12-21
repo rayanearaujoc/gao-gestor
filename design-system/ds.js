@@ -22,16 +22,17 @@
   var CORES=[
     ['Ação e marca',['primary','primary-hover','primary-soft','primary-ink','read']],
     ['Superfícies, texto e bordas',['bg','card','row','fg','muted','ph','line','line-strong','scrim']],
-    ['Status',['ok','ok-bg','ok-ink','warn','warn-bg','warn-ink','bad','bad-bg','bad-ink']]
+    ['Status',['ok','ok-bg','ok-ink','warn','warn-bg','warn-ink','bad','bad-bg','bad-ink']],
+    ['Menu lateral',['menu','menu-pop']]
   ];
   function secCores(){
-    var by={}; T.color.forEach(function(c){ by[c.name]=c; });
+    var by={}; T.color.forEach(function(c){ by[c.name]=c; }); T.menu.tokens.forEach(function(c){ c.menu=true; by[c.name]=c; });
     return CORES.map(function(g){
-      return '<div class="ds-sub"><h3 class="gk-h3">'+g[0]+'</h3><div class="ds-sw-grid">'+g[1].map(function(n){
-        var c=by[n];
-        return '<button class="ds-sw" type="button" data-copy="var(--'+n+')" title="'+esc(c.usage)+'">'
-          +'<span class="ds-sw-c" style="background:var(--'+n+')"></span>'
-          +'<span class="ds-sw-b"><b>--'+n+'</b><code class="ds-sw-u">claro '+c.value.light+'</code><code>escuro '+c.value.dark+'</code></span></button>';
+      return '<div class="ds-sub"><h3 class="gk-h3">'+g[0]+'</h3>'+(g[0]==='Menu lateral'?'<p class="gk-caption ds-note">'+esc(T.menu.note)+'</p>':'')+'<div class="ds-sw-grid">'+g[1].map(function(n){
+        var c=by[n], m=c.menu;
+        return '<button class="ds-sw" type="button" data-copy="'+(m?c.value.light:'var(--'+n+')')+'" title="'+esc(c.usage)+'">'
+          +'<span class="ds-sw-c" style="background:'+(m?'linear-gradient(90deg,'+c.value.light+' 50%,'+c.value.dark+' 50%)':'var(--'+n+')')+'"></span>'
+          +'<span class="ds-sw-b"><b>'+(m?'':'--')+n+'</b><code class="ds-sw-u">claro '+c.value.light+'</code><code>escuro '+c.value.dark+'</code></span></button>';
       }).join('')+'</div></div>';
     }).join('');
   }
@@ -70,9 +71,86 @@
       +box('is-blue','../static/img/flor.svg','Flor em branco','width:56px;height:56px;filter:brightness(0) invert(1)')
       +box('is-card','../static/img/flor.svg','Flor em azul','width:56px;height:56px')+'</div>';
   }
+  /* ---- modo escuro: comparação lado a lado e contraste ---- */
+  function lum(h){ h=h.replace('#',''); if(h.length===3) h=h.replace(/(.)/g,'$1$1'); var c=[0,2,4].map(function(i){ var v=parseInt(h.substr(i,2),16)/255; return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4); }); return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]; }
+  function ratio(a,b){ var x=lum(a), y=lum(b); if(x<y){ var t=x; x=y; y=t; } return (x+0.05)/(y+0.05); }
+  function tok(n,th){ if(n.charAt(0)==='#') return n; var c=T.color.filter(function(k){ return k.name===n; })[0]; return c.value[th]; }
+  var CONTRASTE=[['Texto principal','fg','card',4.5],['Texto secundário','muted','card',4.5],['Texto secundário sobre o fundo da página','muted','bg',4.5],['Placeholder do campo','ph','card',4.5],['Link e item ativo','primary','card',4.5],['Texto do botão primário','#ffffff','primary',4.5],['Badge de sucesso','ok-ink','ok-bg',4.5],['Badge de atenção','warn-ink','warn-bg',4.5],['Badge de erro','bad-ink','bad-bg',4.5],['Borda de campo e botão','line-strong','card',3]];
+  function secContraste(){
+    var h='<div class="ds-tbl">';
+    CONTRASTE.forEach(function(r){
+      var cel=['light','dark'].map(function(th){ var v=ratio(tok(r[1],th),tok(r[2],th)); var ok=v>=r[3];
+        return '<div class="ds-ct"><b>'+v.toFixed(1).replace('.',',')+' : 1</b><span class="gk-badge gk-badge-plain '+(ok?'gk-badge-ok':'gk-badge-warn')+'">'+(ok?'Passa':'Abaixo')+'</span></div>'; });
+      h+='<div class="ds-trow ds-trow-ct"><div class="ds-trow-m"><b>'+r[0]+'</b><span>'+(r[1].charAt(0)==='#'?'branco':'--'+r[1])+' sobre --'+r[2]+' – mínimo '+String(r[3]).replace('.',',')+' : 1</span></div>'+cel[0]+cel[1]+'</div>';
+    });
+    return h+'</div><p class="gk-caption ds-note">Taxa de contraste calculada a partir dos valores dos tokens (WCAG 2.1). Texto pede 4,5 : 1 e borda de controle 3 : 1.</p>';
+  }
+  function miniTema(th){
+    return '<div class="ds-tm" data-theme="'+th+'"><b class="ds-tm-t">'+(th==='dark'?'Escuro':'Claro')+'</b>'
+      +snip('inicio:hero')
+      +'<div class="gk-card ds-tm-c"><div class="ds-tm-r"><b>Entregas de hoje</b><span class="gk-badge gk-badge-info">Em rota</span></div>'
+      +'<div class="ds-tm-r"><span>Hospital Albert Einstein</span><span class="gk-badge gk-badge-ok">Entregue</span></div>'
+      +'<div class="ds-tm-r"><span>Laboratório Central</span><span class="gk-badge gk-badge-warn">Aguardando coleta</span></div>'
+      +'<div class="ds-tm-r"><span>Clínica Vida Plena</span><span class="gk-badge gk-badge-bad">Atrasada</span></div></div>'
+      +'<div class="gk-input-wrap">'+ic('search')+'<input class="gk-input" placeholder="Busque por cliente ou rota"></div>'
+      +'<div class="ds-tm-b"><button class="gk-btn gk-btn-primary" type="button">Cadastrar</button><button class="gk-btn gk-btn-secondary" type="button">Cancelar</button><button class="gk-btn gk-btn-danger" type="button">'+ic('trash-2')+'Excluir</button></div></div>';
+  }
+  function secModoEscuro(){
+    var h='<div class="ds-sub"><div class="ds-pr">'
+      +[['Neutros azulados','Fundo, card e linhas usam o azul-marinho da marca. Nada de cinza puro nem preto.'],
+        ['Sem sombra nos cards','Card, tabela e stat se separam do fundo pela borda, não pela sombra.'],
+        ['Stroke discreto','A linha de divisão (line) quase some; só o controle (line-strong) tem borda visível.'],
+        ['Status mais suaves','Fundo bem escuro com texto claro da mesma cor, em vez do fundo pastel do claro.'],
+        ['Menu mais escuro','O menu lateral fica mais escuro que o conteúdo e ganha uma borda fina.'],
+        ['Faixa de destaque','A faixa azul do topo usa um azul liso (#1d3f8f), sem degradê.']].map(function(p){
+        return '<div class="ds-pr-i"><b>'+p[0]+'</b><span>'+p[1]+'</span></div>'; }).join('')+'</div></div>'
+      +'<div class="ds-sub"><h3 class="gk-h3">Claro e escuro lado a lado</h3><div class="ds-tm-g">'+miniTema('light')+miniTema('dark')+'</div></div>'
+      +'<div class="ds-sub"><h3 class="gk-h3">Contraste</h3>'+secContraste()+'</div>';
+    return h;
+  }
+  /* ---- app do motorista no celular ---- */
+  function secCelular(){
+    var M=T.mobile;
+    var h='<p class="gk-caption ds-note">'+esc(M.note)+'</p><div class="ds-sub"><h3 class="gk-h3">Escala de fontes</h3><div class="ds-tbl">';
+    M.type.forEach(function(s){
+      var w=parseInt(s.weight.split('/').pop());
+      h+='<div class="ds-trow"><div class="ds-trow-m"><b>'+s.name+' px</b><span>peso '+s.weight+'</span></div>'
+        +'<div style="font-size:'+s.name+'px;line-height:'+(+s.name+8)+'px;font-weight:'+w+'">Rota Hospitalar</div>'
+        +'<div class="ds-trow-u">'+esc(s.usage)+'</div></div>';
+    });
+    h+='</div></div><div class="ds-sub"><h3 class="gk-h3">Tamanhos de toque</h3><div class="ds-tbl">';
+    M.controls.forEach(function(s){
+      h+='<div class="ds-trow"><div class="ds-trow-m"><b>'+s.name+'</b></div><div><span class="gk-badge gk-badge-plain">'+s.value.replace('px',' px')+'</span></div><div class="ds-trow-u">'+esc(s.usage)+'</div></div>';
+    });
+    return h+'</div></div>';
+  }
+  /* ---- como usar e novidades ---- */
+  function secComoUsar(){
+    return '<ol class="ds-steps">'
+      +'<li><b>Importe o kit.</b><span>Um único CSS traz os tokens e todos os componentes <code class="ds-code-i">gk-</code>.</span></li>'
+      +'<li><b>Use as variáveis.</b><span>Cor, espaço, raio e altura vêm de <code class="ds-code-i">var(--token)</code>. Valor solto no CSS da tela não entra.</span></li>'
+      +'<li><b>Ligue o modo escuro.</b><span>Atributo <code class="ds-code-i">data-theme="dark"</code> no <code class="ds-code-i">&lt;html&gt;</code>. Os tokens trocam sozinhos.</span></li>'
+      +'<li><b>Falta um componente?</b><span>Fale com a gente para ele entrar no kit e valer para todas as telas.</span></li></ol>'
+      +'<pre class="ds-code">&lt;link rel="stylesheet" href="static/css/kit.css"&gt;\n&lt;script src="static/js/kit-icons.js"&gt;&lt;/script&gt;\n&lt;script src="static/js/kit-ui.js"&gt;&lt;/script&gt;\n\n&lt;html lang="pt-BR" data-theme="dark"&gt;</pre>';
+  }
+  var NOVIDADES=[
+    ['21/12/2026','Link de acompanhamento nas Telas, com todos os estados, a ajuda e o link expirado.'],
+    ['21/12/2026','Modo escuro refeito em azul-marinho: neutros da marca, cards sem sombra e stroke mais discreto.'],
+    ['21/12/2026','App do motorista com a escala de fontes (12, 13, 14, 16 e 20) e os tamanhos de toque do app em produção.'],
+    ['21/12/2026','Fontes do gestor na escala do app em produção e padding lateral das células da tabela em 12 px.'],
+    ['21/12/2026','Stroke dos controles mais escuro no claro (line-strong #b4bcc9), para melhorar o contraste.'],
+    ['21/12/2026','Foco dos campos só com o stroke azul, sem sombra nem anel.'],
+    ['21/12/2026','Cabeçalho da página fixo ao rolar; em subpáginas fica fixo o Voltar.'],
+    ['21/12/2026','Menu e tema aplicados antes do primeiro desenho, sem piscar nem pular ao trocar de página.'],
+    ['08/12/2026','Primeira versão do design system.']];
+  function secNovidades(){
+    return '<div class="ds-tbl">'+NOVIDADES.map(function(n){ return '<div class="ds-log-r"><span>'+n[0]+'</span><div>'+esc(n[1])+'</div></div>'; }).join('')+'</div>';
+  }
   var FUNDAMENTOS=[
-    {id:'cores',title:'Cores',kw:'cor paleta token tema primary status',render:secCores},
+    {id:'cores',title:'Cores',kw:'cor paleta token tema primary status menu',render:secCores},
+    {id:'modo-escuro',title:'Modo escuro',kw:'tema escuro dark contraste acessibilidade azul marinho wcag',render:secModoEscuro},
     {id:'tipografia',title:'Tipografia',kw:'fonte manrope texto título tamanho peso',render:secTipografia},
+    {id:'celular',title:'App do motorista no celular',kw:'mobile celular toque 44 fonte 16 zoom iphone motorista tamanho',render:secCelular},
     {id:'icones',title:'Ícones',kw:'icone lucide traço',render:secIcones},
     {id:'espacamento',title:'Espaçamento, raios e sombras',kw:'espaço raio sombra altura controle tamanho',render:secEspaco},
     {id:'logo',title:'Logo e marca',kw:'marca identidade flor logotipo',render:secLogo}
@@ -99,17 +177,24 @@
   var vazioBusca=function(){ return snip('veiculos:vazio-busca',function(d){ var e=d.querySelector('.gk-empty'); if(e) e.removeAttribute('hidden'); }); };
 
   /* ===== Navegação ===== */
-  add({id:'menu-lateral',group:'Navegação',title:'Menu lateral',kw:'menu sidebar navegação recolher gaveta perfil',
-    desc:'Menu da plataforma do gestor: aberto, recolhido só com ícones, com o menu do perfil, ou gaveta no celular.',
+  add({id:'menu-lateral',group:'Navegação',title:'Menu lateral',kw:'menu sidebar navegação recolher gaveta perfil azul escuro tema',
+    desc:'Menu da plataforma do gestor, azul-marinho nos dois temas: aberto, recolhido só com ícones, com o menu do perfil, no modo escuro ou como gaveta no celular.',
     screen:{pages:[{k:'inicio',l:'Início',src:'../inicio.html'}],
-      states:[{l:'Aberto',view:'d'},{l:'Recolhido',view:'d',act:function(w){ var b=w.document.getElementById('gaoTg'); if(b) b.click(); }},{l:'Menu do perfil',view:'d',act:function(w){ var b=w.document.getElementById('gaoPc'); if(b) b.click(); }},{l:'Celular',view:'m'},{l:'Gaveta no celular',view:'m',act:function(w){ var b=w.document.querySelector('.gao-burger'); if(b) b.click(); }}]},
-    uso:['Desktop (a partir de 1024 px): menu aberto com 248 px; o botão de menu no cabeçalho da página recolhe para 76 px, só ícones.','Abaixo de 1024 px: menu escondido, abre como gaveta por cima do conteúdo com o fundo escurecido.','Seções recolhíveis; a seção da página atual fica sempre aberta.','Rodapé com o usuário: abre Meu perfil, Modo escuro e Sair.'],
-    evitar:['Breadcrumb no desktop.','Menu fixo aberto no celular.']});
+      states:[{l:'Aberto',view:'d'},{l:'Recolhido',view:'d',act:function(w){ var b=w.document.getElementById('gaoTg'); if(b) b.click(); }},{l:'Menu do perfil',view:'d',act:function(w){ var b=w.document.getElementById('gaoPc'); if(b) b.click(); }},{l:'Escuro',view:'d',act:function(w){ w.document.documentElement.setAttribute('data-theme','dark'); }},{l:'Celular',view:'m'},{l:'Gaveta no celular',view:'m',act:function(w){ var b=w.document.querySelector('.gao-burger'); if(b) b.click(); }}]},
+    uso:['Desktop (a partir de 900 px): menu aberto com 248 px; o botão de menu no cabeçalho da página recolhe para 76 px, só ícones.','Recolhido, abre por cima ao passar o mouse, sem empurrar a página.','Abaixo de 900 px: menu escondido, abre como gaveta por cima do conteúdo com o fundo escurecido. A barra superior também é azul-marinho.','Azul-marinho nos dois temas (#14264d no claro, #0f1d3d no escuro), sempre mais escuro que o conteúdo. Item ativo com fundo branco translúcido e barra azul à direita.','Seções recolhíveis; a seção da página atual fica sempre aberta.','Rodapé com o usuário: abre Meu perfil, Modo escuro e Sair.','Tema e estado do menu são aplicados antes do primeiro desenho, sem piscar ao trocar de página.'],
+    evitar:['Breadcrumb nas páginas principais (só nas subpáginas).','Menu fixo aberto no celular.']});
 
   add({id:'cabecalho',group:'Navegação',title:'Cabeçalho de página',kw:'título página header voltar breadcrumb periodo',
     desc:'Título da página, com ações à direita. Em subpáginas entra o Voltar e o caminho.',
     rows:[snip('veiculos:page-head'),snip('inicio:head-periodo',function(d){ var p=d.querySelector('.gk-pop'); if(p) p.remove(); }),snip('motorista:subhead')+snip('motorista:back')],
-    uso:['Um título por página, sem subtítulo explicativo.','Subpágina: Voltar com seta e texto, sempre para a tela de onde a pessoa veio.','Ações da página ficam à direita.']});
+    uso:['Um título por página, sem subtítulo explicativo.','Subpágina: Voltar com seta e texto, sempre para a tela de onde a pessoa veio.','Ações da página ficam à direita.','Fica fixo ao rolar a página; em subpáginas, o que fica fixo é o Voltar.']});
+
+  add({id:'cabecalho-fixo',group:'Navegação',title:'Cabeçalho fixo ao rolar',kw:'sticky fixo rolar scroll cabeçalho voltar topo',
+    desc:'O cabeçalho da página acompanha a rolagem. Nas subpáginas, o Voltar é que fica no topo.',
+    screen:{pages:[{k:'comandas',l:'Lista (Comandas)',src:'../comandas.html'},{k:'viagem',l:'Subpágina (Viagem)',src:'../viagem.html?v=1047'},{k:'motorista',l:'Subpágina (Motorista)',src:'../motorista.html'}],
+      states:[{l:'Desktop',view:'d',act:function(w){ w.scrollTo(0,600); }},{l:'Celular',view:'m',act:function(w){ w.scrollTo(0,600); }}]},
+    uso:['Título e ações da página não saem da tela ao rolar a lista.','Subpágina: o Voltar fica fixo no topo e o título rola com o conteúdo.','O fundo do cabeçalho é o da página (bg), para o conteúdo passar por baixo sem aparecer.'],
+    evitar:['Cabeçalho alto que roube espaço da lista.','Mais de uma barra fixa no topo.']});
 
   add({id:'abas',white:true,group:'Navegação',title:'Abas',kw:'tabs abas contador',
     desc:'Troca de visão dentro da mesma página.',
@@ -188,13 +273,13 @@
   function msEx(open){
     var items=['Hospital Santa Clara','Clínica Vida','Laboratório Central','Hotel Bela Vista','Maternidade São José'];
     var chips=open?['Hospital Santa Clara','Clínica Vida']:[];
-    return '<div class="gk-ms is-up" style="width:100%;max-width:420px"><div class="gk-ms-field">'+(chips.length?chips.map(function(n){ return '<span class="gk-ms-chip">'+n+'<button type="button" aria-label="Remover">'+ic('x')+'</button></span>'; }).join(''):'<span class="gk-ms-ph">Selecione os clientes</span>')+'</div>'+ic('chevron-down','gk-ms-chev')
+    return '<div class="gk-ms" style="width:100%;max-width:420px"><div class="gk-ms-field">'+(chips.length?chips.map(function(n){ return '<span class="gk-ms-chip">'+n+'<button type="button" aria-label="Remover">'+ic('x')+'</button></span>'; }).join(''):'<span class="gk-ms-ph">Selecione os clientes</span>')+'</div>'+ic('chevron-down','gk-ms-chev')
       +(open?'<div class="gk-pop gk-menu"><div class="gk-ms-search"><div class="gk-input-wrap">'+ic('search')+'<input class="gk-input gk-input-sm" placeholder="Busque o cliente" autocomplete="off"></div></div><div class="gk-ms-list">'+items.map(function(n,i){ return '<label class="gk-check gk-menu-item"><input type="checkbox"'+(i<2?' checked':'')+'>'+n+'</label>'; }).join('')+'</div></div>':'')+'</div>';
   }
   add({id:'selecao-multipla',white:true,group:'Formulário',title:'Seleção múltipla',kw:'multiselect chips busca lista rotas',
     desc:'Várias opções num campo, com busca e chips.',msst:true,
     rows:[msEx(false),msEx(true)],
-    uso:['A lista abre para cima, com a busca no topo e até 4 itens visíveis.','Itens escolhidos viram chips azuis dentro do campo.','Texto de exemplo em 12 px, igual ao dos inputs.']});
+    uso:['A lista abre sempre para baixo, com a busca no topo e até 4 itens visíveis.','Itens escolhidos viram chips azuis dentro do campo.','Texto de exemplo em 12 px, igual ao dos inputs.']});
 
   add({id:'controles',white:true,group:'Formulário',title:'Checkbox, opção única e interruptor',kw:'checkbox radio switch interruptor segmento seg',
     desc:'Escolhas de marcar, de uma só opção e de ligar e desligar.',
@@ -348,6 +433,8 @@
   var TELAS=[
     {id:'telas-gestor',group:'Telas',title:'Plataforma do gestor',desc:'Telas reais do protótipo, interativas.',kw:'telas gestor login início operação viagens',screen:{pages:GESTOR.map(function(p){ return {k:p[0],l:p[1],src:'../'+p[0]+'.html'}; }),views:true},uso:['Alterne Desktop e Celular para ver a responsividade.','O tema segue o botão Modo escuro do menu.']},
     {id:'telas-motorista',group:'Telas',title:'App do motorista',desc:'Telas reais do app, em tamanho de celular.',kw:'telas motorista app mobile entrega coleta',screen:{pages:MOTORISTA.map(function(p){ return {k:p[0],l:p[1],src:'../motorista/'+p[0]+'.html'}; }),mobileOnly:true},uso:['Interativas: dá para navegar pelo fluxo dentro do quadro.']}
+    ,{id:'telas-rastreio',group:'Telas',title:'Link de acompanhamento',desc:'Página pública que o cliente recebe pelo WhatsApp: mapa e painel de status. Fica fora do kit, com CSS próprio.',kw:'telas rastreio acompanhamento link cliente mapa whatsapp entrega coleta expirado ajuda',screen:{pages:[['caminho','A caminho'],['chegando','Chegando'],['chegou','Chegou'],['entregue','Entregue'],['semposicao','Sem posição'],['socoleta','Coleta: a caminho'],['coletachegando','Coleta: chegando'],['coletachegou','Coleta: chegou'],['coletada','Coleta: coletada'],['entregacoleta','Entrega e coleta: coleta a fazer'],['entregacoletada','Entrega e coleta: coletada'],['expirado','Link expirado']].map(function(p){ return {k:p[0],l:p[1],src:'../acompanhamento/index.html#'+p[0]}; }),
+      states:[{l:'Desktop',view:'d'},{l:'Celular',view:'m'},{l:'Ajuda no celular',view:'m',act:function(w){ var b=w.document.getElementById(w.document.body.classList.contains('is-exp')?'helpBtn2':'helpBtn'); if(b) b.click(); }},{l:'Ajuda no desktop',view:'d',act:function(w){ var b=w.document.getElementById(w.document.body.classList.contains('is-exp')?'helpBtn2':'helpBtn'); if(b) b.click(); }}]},uso:['Sem modo escuro: é uma página pública, sempre clara.','No desktop o painel fica à esquerda (400 px); no celular, o mapa ocupa a tela e o painel é uma folha embaixo.','Composta por: mapa com marcador do caminhão (azul, cinza sem sinal), origem, pino de destino (verde ao entregar) e rota (sólida no percorrido, 40% no restante); botões Ajuda, centralizar e zoom; painel com status, título, barra, motorista (WhatsApp), comprovante e linha do tempo.']}
   ];
 
   /* ---------------- Montagem ---------------- */
@@ -411,8 +498,8 @@
     }
     function load(){
       size(); var src=st.page.src, act=st.state&&st.state.act;
-      fr.onload=function(){ themeTo(fr.contentWindow); try{ var cd=fr.contentWindow.document, st=cd.createElement('style'); st.textContent='.trocar-proto{display:none!important}'; cd.head.appendChild(st); }catch(e){} if(act){ setTimeout(function(){ try{ act(fr.contentWindow); }catch(e){} },500); } };
-      if(fr.getAttribute('src')===src){ try{ fr.contentWindow.location.reload(); }catch(e){ fr.src=src; } } else fr.src=src;
+      fr.onload=function(){ themeTo(fr.contentWindow); try{ var cd=fr.contentWindow.document, st=cd.createElement('style'); st.textContent='.trocar-proto,.proto{display:none!important}'; cd.head.appendChild(st); }catch(e){} if(act){ setTimeout(function(){ try{ act(fr.contentWindow); }catch(e){} },500); } };
+      var cur=fr.getAttribute('src')||''; if(cur===src){ try{ fr.contentWindow.location.reload(); }catch(e){ fr.src=src; } } else if(cur.split('#')[0]===src.split('#')[0]){ fr.src=src; setTimeout(function(){ try{ fr.contentWindow.location.reload(); }catch(e){} },60); } else fr.src=src;
     }
     screens.push({fr:fr,size:size,host:host,started:false,start:function(){ if(this.started) return; this.started=true; load(); }});
   }
@@ -422,7 +509,7 @@
   var entries=[];
   var heroHtml='<section class="ds-hero"><small>Plataforma do gestor e app do motorista</small><h1>Design System</h1>'
     +'<p>Fundamentos, componentes em todos os estados e as telas reais da GAO Logística.</p>'
-    +'<div class="ds-hero-n"><div><b>'+FUNDAMENTOS.length+'</b><span>fundamentos</span></div><div><b>'+C.length+'</b><span>componentes</span></div><div><b>'+(GESTOR.length+MOTORISTA.length)+'</b><span>telas</span></div><div><b>Manrope</b><span>fonte</span></div></div></section>';
+    +'<div class="ds-hero-n"><div><b>'+FUNDAMENTOS.length+'</b><span>fundamentos</span></div><div><b>'+C.length+'</b><span>componentes</span></div><div><b>'+(GESTOR.length+MOTORISTA.length+1)+'</b><span>telas</span></div><div><b>Manrope</b><span>fonte</span></div></div></section>';
   root.appendChild(el('div',null,heroHtml).firstChild);
 
   var nav=document.getElementById('dsNav');
@@ -437,6 +524,9 @@
     entries.push({id:it.id,title:it.title,group:group,kw:(it.kw||''),sec:sec,link:a});
   }
 
+  var gC=addGroup('Começar');
+  addEntry(gC,'Começar',{id:'como-usar',title:'Como usar',kw:'instalar importar kit css tokens começar data-theme'},secComoUsar());
+  addEntry(gC,'Começar',{id:'novidades',title:'Novidades',kw:'novidades changelog histórico versão mudanças atualizações'},secNovidades());
   var gF=addGroup('Fundamentos');
   FUNDAMENTOS.forEach(function(f){ addEntry(gF,'Fundamentos',f,f.render()); });
   GRUPOS.concat(['Telas']).forEach(function(gn){
